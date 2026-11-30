@@ -1,0 +1,43 @@
+name: Daily NSE 100D RVOL Screener
+
+on:
+  schedule:
+    # 13:30 UTC = 7:00 PM IST (Monday to Friday, after NSE Bhavcopy & MCAP release)
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch: # Allows 1-click manual run anytime from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  run-screener:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore cached NSE Bhavcopy OHLCV (speeds up daily run to <10s)
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/ohlcv_mcap1000
+            data/mcap_gt_1000cr.csv
+          key: nse-mcap1000-v1-${{ github.run_id }}
+          restore-keys: |
+            nse-mcap1000-v1-
+
+      - name: Sync latest NSE Bhavcopy and build live website data
+        run: python3 build_web_data.py
+
+      - name: Commit updated website data to GitHub Pages
+        run: |
+          git config user.name "NSE RVOL Bot"
+          git config user.email "actions@github.com"
+          git add docs/data/latest.json docs/data/red_pause_latest.csv docs/data/rvol_positive_latest.csv
+          git diff --staged --quiet || git commit -m "Auto-update NSE RVOL Screener ($(date -u +'%Y-%m-%d'))"
+          git push

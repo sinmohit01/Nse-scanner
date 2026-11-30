@@ -1,0 +1,9 @@
+# Keep GitHub repo lightweight; OHLCV cache is auto-restored in GitHub Actions
+data/ohlcv/
+data/ohlcv_top300/
+data/ohlcv_mcap1000/
+output/
+__pycache__/
+*.pyc
+.DS_Store
+Bulk-Deals-*.csv

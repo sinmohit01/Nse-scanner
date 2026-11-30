@@ -1,0 +1,56 @@
+//@version=6
+indicator("Continuous Green RVOL (100D) + Red Candle Breakout", "RVOL-RedBO", overlay = true)
+
+import TradingView/ta/7
+
+// --- User Exact Settings (1D, Length 100) ---
+anchorTfInput    = input.timeframe("1D", "Anchor Timeframe")
+lengthInput      = input.int(100, "RVOL Length", minval = 10)
+calcModeInput    = input.string("Cumulative", "Calculation Mode", options = ["Cumulative", "Regular"])
+adjustRtInput    = input.bool(true, "Adjust Unconfirmed")
+minPriorDays     = input.int(2, "Min Prior Continuous Green RVOL Days", minval = 1)
+minPeakRvol      = input.float(2.0, "Min Peak RVOL in Streak", step = 0.1)
+
+// --- 100-Day Relative Volume at Time ---
+[curVol, pastVol, _] = ta.relativeVolume(lengthInput, anchorTfInput, calcModeInput == "Cumulative", adjustRtInput)
+rvol = pastVol > 0 ? curVol / pastVol : 0.0
+isRvolGreen = rvol > 1.0
+
+// --- Detect Continuous Green RVOL + Red Pause Candle (e.g. 4 Nov on AERPACE) ---
+// Bar [1] is the Red Pause Candle; bars [2..minPriorDays+1] had continuous Green RVOL
+bool priorStreakGreen = true
+bool hadGreenImpulse  = false
+float peakRvolInStreak = rvol[1]
+
+for k = 2 to minPriorDays + 1
+    if rvol[k] <= 1.0
+        priorStreakGreen := false
+    if close[k] > open[k]
+        hadGreenImpulse := true
+    peakRvolInStreak := math.max(peakRvolInStreak, rvol[k])
+
+isRedPauseBar = close[1] < open[1] and rvol[1] > 1.0 and priorStreakGreen and hadGreenImpulse and peakRvolInStreak >= minPeakRvol
+
+// --- Entry Trigger (e.g. 5 Nov breaks above 4 Nov Red Candle High while RVOL stays Green) ---
+buySignal = isRedPauseBar and high > high[1] and isRvolGreen
+
+// --- Track Entry Trigger & Red Candle Low SL ---
+var float lastTriggerHi = na
+var float lastSlLow     = na
+
+if buySignal
+    lastTriggerHi := high[1]
+    lastSlLow     := low[1]
+
+// Highlight the Red Pause Candle when triggered
+barcolor(buySignal ? color.new(color.lime, 0) : na)
+
+plotshape(buySignal, title = "BUY (Red Bar High Break)", style = shape.labelup, location = location.belowbar,
+     color = color.new(color.lime, 0), textcolor = color.black, text = "BUY\nRVOL+", size = size.small)
+
+plot(lastTriggerHi, "Entry Level (Red Candle High)", color = color.new(color.aqua, 30), style = plot.style_linebr, linewidth = 1)
+plot(lastSlLow, "Stop Loss (Red Candle Low)", color = color.new(color.red, 20), style = plot.style_linebr, linewidth = 2)
+
+// --- TradingView Alert ---
+alertcondition(buySignal, title = "Continuous Green RVOL + Red Candle High Breakout",
+     message = "BUY Signal on {{ticker}}: Broke Red Candle High ({{plot_0}}) with Continuous Green 100D RVOL! SL below Red Candle Low ({{plot_1}}).")

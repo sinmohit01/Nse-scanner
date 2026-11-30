@@ -1,0 +1,52 @@
+//@version=6
+indicator("NSE Minervini VCP + 100D RVOL Swing (v2)", "VCP+RVOL100", overlay = true)
+
+import TradingView/ta/7
+
+// --- User Inputs (Matches Your 1D + 100-Day RVOL Setup) ---
+anchorTfInput   = input.timeframe("1D", "RVOL Anchor Timeframe")
+rvolLenInput    = input.int(100, "RVOL Length (Days)", minval = 20)
+rvolMinInput    = input.float(2.0, "Min Relative Volume Ratio", step = 0.1)
+calcModeInput   = input.string("Cumulative", "Calculation Mode", options = ["Cumulative", "Regular"])
+adjustRtInput   = input.bool(true, "Adjust Unconfirmed Volume")
+maxSlPctInput   = input.float(7.0, "Max Stop Loss %", step = 0.5)
+
+// --- 100-Day Relative Volume at Time ---
+[curVol, pastVol, _] = ta.relativeVolume(rvolLenInput, anchorTfInput, calcModeInput == "Cumulative", adjustRtInput)
+rvolRatio = pastVol > 0 ? curVol / pastVol : 0.0
+
+// --- Stage-2 Trend & Volatility Contraction (Minervini VCP) ---
+ema20 = ta.ema(close, 20)
+sma50 = ta.sma(close, 50)
+hi60  = ta.highest(high, 60)[1]
+hi20  = ta.highest(high, 20)[1]
+
+barRangePct = (high - low) / close
+rng5  = ta.sma(barRangePct, 5)[1]
+rng15 = ta.sma(barRangePct, 15)[6]
+rangePos = (high - low) > 0 ? (close - low) / (high - low) : 0.5
+dayChgPct = close[1] > 0 ? (close - close[1]) / close[1] * 100.0 : 0.0
+
+isStage2       = close > sma50 and ema20 > sma50 and close >= hi60 * 0.88
+isContracting  = rng15 > 0 and rng5 <= rng15 * 0.85
+isBreakout     = close > hi20 and close > open and rangePos >= 0.60 and dayChgPct <= 14.0
+isRvolConfirm  = rvolRatio >= rvolMinInput
+
+buySignal = isStage2 and isContracting and isBreakout and isRvolConfirm
+
+// --- Plot MAs, Signals & Risk Levels ---
+plot(ema20, "20 EMA (Trail)", color = color.new(color.aqua, 0), linewidth = 2)
+plot(sma50, "50 SMA (Trend)", color = color.new(color.orange, 0), linewidth = 2)
+
+plotshape(buySignal, title = "VCP + RVOL100 BUY", style = shape.labelup, location = location.belowbar,
+     color = color.new(color.lime, 0), textcolor = color.black, text = "BUY\nVCP+2x", size = size.small)
+
+var float activeSl = na
+if buySignal
+    activeSl := math.max(low * 0.995, close * (1.0 - maxSlPctInput / 100.0))
+
+plot(activeSl, "Last Signal SL", color = color.new(color.red, 35), style = plot.style_linebr, linewidth = 1)
+
+// --- Alert Condition ---
+alertcondition(buySignal, title = "VCP + 100D RVOL Buy Signal",
+     message = "VCP + 100D RVOL (>=2x) BUY Signal on {{ticker}} at {{close}}")

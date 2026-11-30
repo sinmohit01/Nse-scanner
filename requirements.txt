@@ -1,0 +1,3 @@
+# Optional: Install curl_cffi for reliable live NSE API access (Akamai TLS bypass).
+# The core scanner and backtester run on pure Python 3.9+ standard library with zero required packages.
+curl_cffi>=0.7.0
