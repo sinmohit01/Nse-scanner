@@ -1,7 +1,7 @@
 {
   "trade_date": "2026-11-30",
   "trade_date_display": "30 Nov 2026",
-  "updated_ist": "30 Nov 2026, 07:59 PM IST",
+  "updated_ist": "30 Nov 2026, 10:12 PM IST",
   "min_mcap_cr": 1000.0,
   "stats": {
     "red_pause_count": 23,
@@ -14,6 +14,7 @@
     {
       "symbol": "VSTTILLERS",
       "mcap_cr": 2913.1,
+      "indices": [],
       "close": 3366.7,
       "rvol": 1.79,
       "peak_rvol": 2.31,
@@ -27,6 +28,7 @@
     {
       "symbol": "SANDUMA",
       "mcap_cr": 7745.1,
+      "indices": [],
       "close": 159.33,
       "rvol": 5.52,
       "peak_rvol": 5.52,
@@ -40,6 +42,9 @@
     {
       "symbol": "KFINTECH",
       "mcap_cr": 16941.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 980.0,
       "rvol": 1.26,
       "peak_rvol": 4.43,
@@ -53,6 +58,7 @@
     {
       "symbol": "KCP",
       "mcap_cr": 1876.7,
+      "indices": [],
       "close": 145.57,
       "rvol": 2.2,
       "peak_rvol": 2.2,
@@ -66,6 +72,9 @@
     {
       "symbol": "TITAGARH",
       "mcap_cr": 10096.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 749.7,
       "rvol": 1.67,
       "peak_rvol": 4.89,
@@ -79,6 +88,7 @@
     {
       "symbol": "GOKEX",
       "mcap_cr": 5821.5,
+      "indices": [],
       "close": 794.45,
       "rvol": 4.43,
       "peak_rvol": 9.96,
@@ -94,6 +104,7 @@
     {
       "symbol": "THOMASCOOK",
       "mcap_cr": 5851.5,
+      "indices": [],
       "close": 124.4,
       "rvol": 1.25,
       "peak_rvol": 73.66,
@@ -107,6 +118,9 @@
     {
       "symbol": "JWL",
       "mcap_cr": 9108.1,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 213.12,
       "rvol": 3.38,
       "peak_rvol": 43.93,
@@ -120,6 +134,7 @@
     {
       "symbol": "JLHL",
       "mcap_cr": 10887.2,
+      "indices": [],
       "close": 332.1,
       "rvol": 6.74,
       "peak_rvol": 41.55,
@@ -133,6 +148,7 @@
     {
       "symbol": "PRAJIND",
       "mcap_cr": 4517.9,
+      "indices": [],
       "close": 245.79,
       "rvol": 6.44,
       "peak_rvol": 41.53,
@@ -146,6 +162,7 @@
     {
       "symbol": "SGFIN",
       "mcap_cr": 4118.4,
+      "indices": [],
       "close": 625.0,
       "rvol": 1.58,
       "peak_rvol": 16.79,
@@ -159,6 +176,9 @@
     {
       "symbol": "HEGAM",
       "mcap_cr": 9147.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 277.37,
       "rvol": 1.32,
       "peak_rvol": 12.17,
@@ -174,6 +194,9 @@
     {
       "symbol": "ITCHOTELS",
       "mcap_cr": 40874.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "prev_red_date": "27 Nov",
       "trigger_high": 187.64,
       "today_close": 196.23,
@@ -186,6 +209,10 @@
     {
       "symbol": "PRESTIGE",
       "mcap_cr": 81489.9,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "prev_red_date": "27 Nov",
       "trigger_high": 1858.66,
       "today_close": 1891.9,
@@ -198,6 +225,7 @@
     {
       "symbol": "GREAVESCOT",
       "mcap_cr": 7789.4,
+      "indices": [],
       "prev_red_date": "27 Nov",
       "trigger_high": 336.99,
       "today_close": 334.38,
@@ -210,6 +238,7 @@
     {
       "symbol": "SHALBY",
       "mcap_cr": 1441.1,
+      "indices": [],
       "prev_red_date": "27 Nov",
       "trigger_high": 132.13,
       "today_close": 133.42,
@@ -222,6 +251,7 @@
     {
       "symbol": "SHAILY",
       "mcap_cr": 15757.0,
+      "indices": [],
       "prev_red_date": "27 Nov",
       "trigger_high": 3424.42,
       "today_close": 3425.8,
@@ -234,6 +264,12 @@
     {
       "symbol": "HINDUNILVR",
       "mcap_cr": 504386.8,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "prev_red_date": "27 Nov",
       "trigger_high": 2148.95,
       "today_close": 2146.7,
@@ -248,6 +284,10 @@
     {
       "symbol": "BANKINDIA",
       "mcap_cr": 74563.6,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 163.78,
       "rvol": 1.28,
       "peak_rvol": 3.08,
@@ -261,6 +301,7 @@
     {
       "symbol": "VSTTILLERS",
       "mcap_cr": 2913.1,
+      "indices": [],
       "close": 3366.7,
       "rvol": 1.79,
       "peak_rvol": 2.31,
@@ -274,6 +315,7 @@
     {
       "symbol": "PRAJIND",
       "mcap_cr": 4517.9,
+      "indices": [],
       "close": 245.79,
       "rvol": 6.44,
       "peak_rvol": 41.53,
@@ -287,6 +329,7 @@
     {
       "symbol": "GOKEX",
       "mcap_cr": 5821.5,
+      "indices": [],
       "close": 794.45,
       "rvol": 4.43,
       "peak_rvol": 9.96,
@@ -300,6 +343,9 @@
     {
       "symbol": "KPRMILL",
       "mcap_cr": 41506.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1214.3,
       "rvol": 1.21,
       "peak_rvol": 5.17,
@@ -313,6 +359,11 @@
     {
       "symbol": "BRITANNIA",
       "mcap_cr": 120308.9,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4994.8,
       "rvol": 3.63,
       "peak_rvol": 3.63,
@@ -326,6 +377,10 @@
     {
       "symbol": "HEROMOTOCO",
       "mcap_cr": 114720.9,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 5732.0,
       "rvol": 2.08,
       "peak_rvol": 2.08,
@@ -339,6 +394,7 @@
     {
       "symbol": "JLHL",
       "mcap_cr": 10887.2,
+      "indices": [],
       "close": 332.1,
       "rvol": 6.74,
       "peak_rvol": 41.55,
@@ -352,6 +408,7 @@
     {
       "symbol": "THOMASCOOK",
       "mcap_cr": 5851.5,
+      "indices": [],
       "close": 124.4,
       "rvol": 1.25,
       "peak_rvol": 73.66,
@@ -365,6 +422,7 @@
     {
       "symbol": "SGFIN",
       "mcap_cr": 4118.4,
+      "indices": [],
       "close": 625.0,
       "rvol": 1.58,
       "peak_rvol": 16.79,
@@ -378,6 +436,10 @@
     {
       "symbol": "POLICYBZR",
       "mcap_cr": 53216.6,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1150.0,
       "rvol": 1.16,
       "peak_rvol": 3.05,
@@ -391,6 +453,9 @@
     {
       "symbol": "JWL",
       "mcap_cr": 9108.1,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 213.12,
       "rvol": 3.38,
       "peak_rvol": 43.93,
@@ -404,6 +469,9 @@
     {
       "symbol": "HEGAM",
       "mcap_cr": 9147.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 277.37,
       "rvol": 1.32,
       "peak_rvol": 12.17,
@@ -417,6 +485,7 @@
     {
       "symbol": "TCI",
       "mcap_cr": 5573.7,
+      "indices": [],
       "close": 725.45,
       "rvol": 8.04,
       "peak_rvol": 9.2,
@@ -430,6 +499,9 @@
     {
       "symbol": "TITAGARH",
       "mcap_cr": 10096.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 749.7,
       "rvol": 1.67,
       "peak_rvol": 4.89,
@@ -443,6 +515,7 @@
     {
       "symbol": "TEXRAIL",
       "mcap_cr": 4957.2,
+      "indices": [],
       "close": 121.84,
       "rvol": 2.58,
       "peak_rvol": 3.76,
@@ -456,6 +529,11 @@
     {
       "symbol": "GODREJCP",
       "mcap_cr": 93785.9,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 916.5,
       "rvol": 1.48,
       "peak_rvol": 2.6,
@@ -469,6 +547,7 @@
     {
       "symbol": "SANDUMA",
       "mcap_cr": 7745.1,
+      "indices": [],
       "close": 159.33,
       "rvol": 5.52,
       "peak_rvol": 5.52,
@@ -482,6 +561,9 @@
     {
       "symbol": "TTML",
       "mcap_cr": 6300.7,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 32.23,
       "rvol": 2.11,
       "peak_rvol": 5.26,
@@ -495,6 +577,9 @@
     {
       "symbol": "KFINTECH",
       "mcap_cr": 16941.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 980.0,
       "rvol": 1.26,
       "peak_rvol": 4.43,
@@ -508,6 +593,7 @@
     {
       "symbol": "SANATHAN",
       "mcap_cr": 4776.9,
+      "indices": [],
       "close": 565.95,
       "rvol": 2.97,
       "peak_rvol": 2.97,
@@ -521,6 +607,7 @@
     {
       "symbol": "TRIVENI",
       "mcap_cr": 5144.1,
+      "indices": [],
       "close": 233.44,
       "rvol": 2.88,
       "peak_rvol": 2.88,
@@ -534,6 +621,7 @@
     {
       "symbol": "KCP",
       "mcap_cr": 1876.7,
+      "indices": [],
       "close": 145.57,
       "rvol": 2.2,
       "peak_rvol": 2.2,
@@ -549,6 +637,12 @@
     {
       "symbol": "HINDALCO",
       "mcap_cr": 208385.3,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 927.3,
       "chg_pct": 0.47,
       "rvol": 1.59,
@@ -560,6 +654,7 @@
     {
       "symbol": "KMEW",
       "mcap_cr": 8946.0,
+      "indices": [],
       "close": 705.4,
       "chg_pct": 2.14,
       "rvol": 1.21,
@@ -571,6 +666,7 @@
     {
       "symbol": "MENONBE",
       "mcap_cr": 1875.7,
+      "indices": [],
       "close": 334.7,
       "chg_pct": 10.54,
       "rvol": 4.97,
@@ -582,6 +678,11 @@
     {
       "symbol": "TATAPOWER",
       "mcap_cr": 103225.4,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 323.05,
       "chg_pct": 0.94,
       "rvol": 1.47,
@@ -593,6 +694,7 @@
     {
       "symbol": "JAYBARMARU",
       "mcap_cr": 1393.6,
+      "indices": [],
       "close": 128.74,
       "chg_pct": 0.36,
       "rvol": 1.07,
@@ -604,6 +706,9 @@
     {
       "symbol": "URBANCO",
       "mcap_cr": 31982.0,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 187.86,
       "chg_pct": 7.4,
       "rvol": 4.19,
@@ -615,6 +720,7 @@
     {
       "symbol": "GREAVESCOT",
       "mcap_cr": 7789.4,
+      "indices": [],
       "close": 334.38,
       "chg_pct": 3.62,
       "rvol": 2.14,
@@ -626,6 +732,12 @@
     {
       "symbol": "BAJAJ-AUTO",
       "mcap_cr": 289918.0,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 10550.0,
       "chg_pct": 0.62,
       "rvol": 2.36,
@@ -637,6 +749,12 @@
     {
       "symbol": "TITAN",
       "mcap_cr": 418591.2,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4715.0,
       "chg_pct": 0.85,
       "rvol": 1.68,
@@ -648,6 +766,10 @@
     {
       "symbol": "NATIONALUM",
       "mcap_cr": 57532.5,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 313.25,
       "chg_pct": 2.86,
       "rvol": 1.41,
@@ -659,6 +781,9 @@
     {
       "symbol": "ITCHOTELS",
       "mcap_cr": 40874.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 196.23,
       "chg_pct": 6.27,
       "rvol": 28.1,
@@ -670,6 +795,7 @@
     {
       "symbol": "HMAAGRO",
       "mcap_cr": 2105.2,
+      "indices": [],
       "close": 42.04,
       "chg_pct": 1.25,
       "rvol": 22.99,
@@ -681,6 +807,10 @@
     {
       "symbol": "COFORGE",
       "mcap_cr": 93021.0,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2099.9,
       "chg_pct": 1.4,
       "rvol": 12.32,
@@ -692,6 +822,10 @@
     {
       "symbol": "APLAPOLLO",
       "mcap_cr": 44530.8,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1603.8,
       "chg_pct": 6.25,
       "rvol": 8.45,
@@ -703,6 +837,7 @@
     {
       "symbol": "ARVINDFASN",
       "mcap_cr": 4749.4,
+      "indices": [],
       "close": 355.3,
       "chg_pct": 1.76,
       "rvol": 8.45,
@@ -714,6 +849,7 @@
     {
       "symbol": "QPOWER",
       "mcap_cr": 12248.6,
+      "indices": [],
       "close": 1581.6,
       "chg_pct": 5.67,
       "rvol": 1.78,
@@ -725,6 +861,9 @@
     {
       "symbol": "ENDURANCE",
       "mcap_cr": 36818.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2617.5,
       "chg_pct": 1.16,
       "rvol": 1.74,
@@ -736,6 +875,7 @@
     {
       "symbol": "PASHUPATI",
       "mcap_cr": 1365.3,
+      "indices": [],
       "close": 34.6,
       "chg_pct": 4.94,
       "rvol": 9.77,
@@ -747,6 +887,7 @@
     {
       "symbol": "AHLUCONT",
       "mcap_cr": 3620.3,
+      "indices": [],
       "close": 540.45,
       "chg_pct": 1.01,
       "rvol": 8.23,
@@ -758,6 +899,9 @@
     {
       "symbol": "SCHAEFFLER",
       "mcap_cr": 57194.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 3659.2,
       "chg_pct": 0.01,
       "rvol": 8.22,
@@ -769,6 +913,10 @@
     {
       "symbol": "PRESTIGE",
       "mcap_cr": 81489.9,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1891.9,
       "chg_pct": 5.3,
       "rvol": 1.74,
@@ -780,6 +928,7 @@
     {
       "symbol": "PERMAGN",
       "mcap_cr": 1133.3,
+      "indices": [],
       "close": 1318.05,
       "chg_pct": 4.76,
       "rvol": 3.87,
@@ -791,6 +940,10 @@
     {
       "symbol": "OBEROIRLTY",
       "mcap_cr": 72207.8,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1985.9,
       "chg_pct": 5.12,
       "rvol": 3.06,
@@ -802,6 +955,12 @@
     {
       "symbol": "SHRIRAMFIN",
       "mcap_cr": 221045.0,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 939.4,
       "chg_pct": 1.72,
       "rvol": 2.35,
@@ -813,6 +972,10 @@
     {
       "symbol": "AUROPHARMA",
       "mcap_cr": 106905.2,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1858.0,
       "chg_pct": 3.69,
       "rvol": 1.9,
@@ -824,6 +987,7 @@
     {
       "symbol": "MAHSEAMLES",
       "mcap_cr": 6366.3,
+      "indices": [],
       "close": 475.1,
       "chg_pct": 0.73,
       "rvol": 5.23,
@@ -835,6 +999,7 @@
     {
       "symbol": "SHALBY",
       "mcap_cr": 1441.1,
+      "indices": [],
       "close": 133.42,
       "chg_pct": 3.22,
       "rvol": 5.02,
@@ -846,6 +1011,12 @@
     {
       "symbol": "HINDUNILVR",
       "mcap_cr": 504386.8,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2146.7,
       "chg_pct": 1.39,
       "rvol": 3.29,
@@ -857,6 +1028,7 @@
     {
       "symbol": "ONEPOINT",
       "mcap_cr": 1973.1,
+      "indices": [],
       "close": 75.04,
       "chg_pct": 0.59,
       "rvol": 2.19,
@@ -868,6 +1040,7 @@
     {
       "symbol": "MANAKCOAT",
       "mcap_cr": 1979.0,
+      "indices": [],
       "close": 166.82,
       "chg_pct": 0.69,
       "rvol": 1.61,
@@ -879,6 +1052,10 @@
     {
       "symbol": "MCX",
       "mcap_cr": 104564.5,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4100.7,
       "chg_pct": 5.15,
       "rvol": 1.37,
@@ -890,6 +1067,9 @@
     {
       "symbol": "BERGEPAINT",
       "mcap_cr": 54825.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 470.2,
       "chg_pct": 0.72,
       "rvol": 1.21,
@@ -901,6 +1081,7 @@
     {
       "symbol": "POLYPLEX",
       "mcap_cr": 3349.3,
+      "indices": [],
       "close": 1066.9,
       "chg_pct": 1.74,
       "rvol": 1.15,
@@ -912,6 +1093,9 @@
     {
       "symbol": "WOCKPHARMA",
       "mcap_cr": 37439.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2304.1,
       "chg_pct": 2.66,
       "rvol": 1.03,
@@ -923,6 +1107,9 @@
     {
       "symbol": "SOBHA",
       "mcap_cr": 14510.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1357.0,
       "chg_pct": 5.5,
       "rvol": 5.46,
@@ -934,6 +1121,11 @@
     {
       "symbol": "ENRIN",
       "mcap_cr": 118662.9,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 3332.1,
       "chg_pct": 7.42,
       "rvol": 5.08,
@@ -945,6 +1137,12 @@
     {
       "symbol": "JSWSTEEL",
       "mcap_cr": 325832.3,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1332.4,
       "chg_pct": 0.85,
       "rvol": 4.58,
@@ -956,6 +1154,7 @@
     {
       "symbol": "IDEAFORGE",
       "mcap_cr": 4114.1,
+      "indices": [],
       "close": 827.65,
       "chg_pct": 4.87,
       "rvol": 4.37,
@@ -967,6 +1166,10 @@
     {
       "symbol": "BHARATFORG",
       "mcap_cr": 89539.1,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1832.3,
       "chg_pct": 3.46,
       "rvol": 3.47,
@@ -978,6 +1181,9 @@
     {
       "symbol": "ANGELONE",
       "mcap_cr": 35236.1,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 385.5,
       "chg_pct": 2.53,
       "rvol": 3.43,
@@ -989,6 +1195,9 @@
     {
       "symbol": "CDSL",
       "mcap_cr": 30890.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1478.0,
       "chg_pct": 1.72,
       "rvol": 2.81,
@@ -1000,6 +1209,11 @@
     {
       "symbol": "CUMMINSIND",
       "mcap_cr": 118746.9,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4283.8,
       "chg_pct": 1.86,
       "rvol": 2.3,
@@ -1011,6 +1225,11 @@
     {
       "symbol": "TORNTPHARM",
       "mcap_cr": 196901.2,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 5176.6,
       "chg_pct": 2.83,
       "rvol": 2.02,
@@ -1022,6 +1241,12 @@
     {
       "symbol": "HCLTECH",
       "mcap_cr": 389356.7,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1434.8,
       "chg_pct": 0.75,
       "rvol": 1.94,
@@ -1033,6 +1258,7 @@
     {
       "symbol": "UTLSOLAR",
       "mcap_cr": 9110.4,
+      "indices": [],
       "close": 296.85,
       "chg_pct": 4.99,
       "rvol": 1.8,
@@ -1044,6 +1270,10 @@
     {
       "symbol": "LODHA",
       "mcap_cr": 129094.1,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1291.8,
       "chg_pct": 3.2,
       "rvol": 1.69,
@@ -1055,6 +1285,11 @@
     {
       "symbol": "ZYDUSLIFE",
       "mcap_cr": 117446.1,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1177.4,
       "chg_pct": 1.77,
       "rvol": 1.68,
@@ -1066,6 +1301,7 @@
     {
       "symbol": "SUBEXLTD",
       "mcap_cr": 1137.5,
+      "indices": [],
       "close": 20.24,
       "chg_pct": 5.69,
       "rvol": 1.61,
@@ -1077,6 +1313,7 @@
     {
       "symbol": "PNBGILTS",
       "mcap_cr": 1460.1,
+      "indices": [],
       "close": 81.11,
       "chg_pct": 0.1,
       "rvol": 1.49,
@@ -1088,6 +1325,11 @@
     {
       "symbol": "WIPRO",
       "mcap_cr": 191725.9,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 193.56,
       "chg_pct": 0.76,
       "rvol": 1.47,
@@ -1099,6 +1341,7 @@
     {
       "symbol": "GATEWAY",
       "mcap_cr": 2655.1,
+      "indices": [],
       "close": 53.14,
       "chg_pct": 2.77,
       "rvol": 1.35,
@@ -1110,6 +1353,9 @@
     {
       "symbol": "ACE",
       "mcap_cr": 15997.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1343.4,
       "chg_pct": 1.34,
       "rvol": 1.34,
@@ -1121,6 +1367,9 @@
     {
       "symbol": "EMMVEE",
       "mcap_cr": 18865.0,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 272.48,
       "chg_pct": 1.48,
       "rvol": 1.32,
@@ -1132,6 +1381,7 @@
     {
       "symbol": "MAHLIFE",
       "mcap_cr": 6483.4,
+      "indices": [],
       "close": 303.85,
       "chg_pct": 0.35,
       "rvol": 1.3,
@@ -1143,6 +1393,7 @@
     {
       "symbol": "KITEX",
       "mcap_cr": 3063.9,
+      "indices": [],
       "close": 153.58,
       "chg_pct": 19.99,
       "rvol": 39.82,
@@ -1154,6 +1405,7 @@
     {
       "symbol": "SPAL",
       "mcap_cr": 2437.5,
+      "indices": [],
       "close": 969.6,
       "chg_pct": 5.18,
       "rvol": 16.04,
@@ -1165,6 +1417,9 @@
     {
       "symbol": "BEML",
       "mcap_cr": 19746.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2370.8,
       "chg_pct": 1.05,
       "rvol": 6.22,
@@ -1176,6 +1431,7 @@
     {
       "symbol": "SPORTKING",
       "mcap_cr": 3508.8,
+      "indices": [],
       "close": 264.07,
       "chg_pct": 6.04,
       "rvol": 5.6,
@@ -1187,6 +1443,9 @@
     {
       "symbol": "IGIL",
       "mcap_cr": 20350.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 470.9,
       "chg_pct": 9.6,
       "rvol": 4.79,
@@ -1198,6 +1457,7 @@
     {
       "symbol": "PGIL",
       "mcap_cr": 14095.5,
+      "indices": [],
       "close": 1525.8,
       "chg_pct": 5.91,
       "rvol": 3.77,
@@ -1209,6 +1469,11 @@
     {
       "symbol": "HAL",
       "mcap_cr": 352725.3,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 5274.2,
       "chg_pct": 3.95,
       "rvol": 3.66,
@@ -1220,6 +1485,10 @@
     {
       "symbol": "LUPIN",
       "mcap_cr": 96533.9,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2111.0,
       "chg_pct": 4.71,
       "rvol": 3.33,
@@ -1231,6 +1500,9 @@
     {
       "symbol": "GLAXO",
       "mcap_cr": 47972.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2831.8,
       "chg_pct": 2.22,
       "rvol": 2.83,
@@ -1242,6 +1514,7 @@
     {
       "symbol": "PARAS",
       "mcap_cr": 11281.4,
+      "indices": [],
       "close": 1399.9,
       "chg_pct": 7.47,
       "rvol": 2.48,
@@ -1253,6 +1526,7 @@
     {
       "symbol": "GHCLTEXTIL",
       "mcap_cr": 1478.7,
+      "indices": [],
       "close": 154.7,
       "chg_pct": 2.55,
       "rvol": 2.46,
@@ -1264,6 +1538,10 @@
     {
       "symbol": "BDL",
       "mcap_cr": 41038.5,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1119.55,
       "chg_pct": 3.9,
       "rvol": 2.43,
@@ -1275,6 +1553,11 @@
     {
       "symbol": "PNB",
       "mcap_cr": 171819.5,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 149.5,
       "chg_pct": 2.05,
       "rvol": 2.28,
@@ -1286,6 +1569,7 @@
     {
       "symbol": "TSFINV",
       "mcap_cr": 10041.3,
+      "indices": [],
       "close": 452.1,
       "chg_pct": 0.62,
       "rvol": 2.27,
@@ -1297,6 +1581,7 @@
     {
       "symbol": "SEIL",
       "mcap_cr": 3118.2,
+      "indices": [],
       "close": 193.68,
       "chg_pct": 3.73,
       "rvol": 2.19,
@@ -1308,6 +1593,9 @@
     {
       "symbol": "ALKEM",
       "mcap_cr": 63471.1,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 5308.5,
       "chg_pct": 3.48,
       "rvol": 2.14,
@@ -1319,6 +1607,11 @@
     {
       "symbol": "MAZDOCK",
       "mcap_cr": 77852.3,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1930.0,
       "chg_pct": 2.12,
       "rvol": 2.07,
@@ -1330,6 +1623,7 @@
     {
       "symbol": "EMBDL",
       "mcap_cr": 7103.4,
+      "indices": [],
       "close": 51.08,
       "chg_pct": 2.1,
       "rvol": 2.07,
@@ -1341,6 +1635,11 @@
     {
       "symbol": "BANKBARODA",
       "mcap_cr": 146349.5,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 283.0,
       "chg_pct": 2.95,
       "rvol": 2.06,
@@ -1352,6 +1651,9 @@
     {
       "symbol": "ESCORTS",
       "mcap_cr": 29112.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2602.2,
       "chg_pct": 1.01,
       "rvol": 2.04,
@@ -1363,6 +1665,10 @@
     {
       "symbol": "ABCAPITAL",
       "mcap_cr": 116942.0,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 427.15,
       "chg_pct": 4.11,
       "rvol": 2.01,
@@ -1374,6 +1680,9 @@
     {
       "symbol": "GRSE",
       "mcap_cr": 25110.9,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2192.1,
       "chg_pct": 2.24,
       "rvol": 1.91,
@@ -1385,6 +1694,9 @@
     {
       "symbol": "INDIAMART",
       "mcap_cr": 9267.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1540.9,
       "chg_pct": 0.01,
       "rvol": 1.87,
@@ -1396,6 +1708,9 @@
     {
       "symbol": "TRIDENT",
       "mcap_cr": 12082.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 23.71,
       "chg_pct": 0.13,
       "rvol": 1.83,
@@ -1407,6 +1722,10 @@
     {
       "symbol": "IDFCFIRSTB",
       "mcap_cr": 76711.7,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 88.97,
       "chg_pct": 2.5,
       "rvol": 1.68,
@@ -1418,6 +1737,7 @@
     {
       "symbol": "KOVAI",
       "mcap_cr": 7359.2,
+      "indices": [],
       "close": 6725.5,
       "chg_pct": 2.42,
       "rvol": 1.68,
@@ -1429,6 +1749,7 @@
     {
       "symbol": "NINSYS",
       "mcap_cr": 1891.5,
+      "indices": [],
       "close": 1018.25,
       "chg_pct": 1.3,
       "rvol": 1.65,
@@ -1440,6 +1761,7 @@
     {
       "symbol": "SAATVIKGL",
       "mcap_cr": 5266.6,
+      "indices": [],
       "close": 414.35,
       "chg_pct": 5.27,
       "rvol": 1.63,
@@ -1451,6 +1773,7 @@
     {
       "symbol": "E2E",
       "mcap_cr": 10764.4,
+      "indices": [],
       "close": 523.65,
       "chg_pct": 4.99,
       "rvol": 1.58,
@@ -1462,6 +1785,11 @@
     {
       "symbol": "SOLARINDS",
       "mcap_cr": 181885.0,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 20100.0,
       "chg_pct": 3.34,
       "rvol": 1.53,
@@ -1473,6 +1801,10 @@
     {
       "symbol": "SRF",
       "mcap_cr": 77713.7,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2621.7,
       "chg_pct": 2.43,
       "rvol": 1.51,
@@ -1484,6 +1816,7 @@
     {
       "symbol": "GALAXYSURF",
       "mcap_cr": 7409.0,
+      "indices": [],
       "close": 2089.7,
       "chg_pct": 0.51,
       "rvol": 1.48,
@@ -1495,6 +1828,10 @@
     {
       "symbol": "PREMIERENE",
       "mcap_cr": 37945.8,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 835.9,
       "chg_pct": 3.01,
       "rvol": 1.4,
@@ -1506,6 +1843,7 @@
     {
       "symbol": "SYNCOMF",
       "mcap_cr": 2284.2,
+      "indices": [],
       "close": 24.3,
       "chg_pct": 1.25,
       "rvol": 1.4,
@@ -1517,6 +1855,10 @@
     {
       "symbol": "COCHINSHIP",
       "mcap_cr": 29991.2,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1140.0,
       "chg_pct": 1.24,
       "rvol": 1.33,
@@ -1528,6 +1870,7 @@
     {
       "symbol": "RSL",
       "mcap_cr": 1357.4,
+      "indices": [],
       "close": 162.43,
       "chg_pct": 3.17,
       "rvol": 1.26,
@@ -1539,6 +1882,7 @@
     {
       "symbol": "IMPAL",
       "mcap_cr": 1332.9,
+      "indices": [],
       "close": 1068.0,
       "chg_pct": 2.93,
       "rvol": 1.24,
@@ -1550,6 +1894,9 @@
     {
       "symbol": "DELHIVERY",
       "mcap_cr": 34827.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 464.8,
       "chg_pct": 1.35,
       "rvol": 1.09,
@@ -1561,6 +1908,7 @@
     {
       "symbol": "PILANIINVS",
       "mcap_cr": 4864.1,
+      "indices": [],
       "close": 4393.1,
       "chg_pct": 12.63,
       "rvol": 33.39,
@@ -1572,6 +1920,7 @@
     {
       "symbol": "PDSL",
       "mcap_cr": 6761.8,
+      "indices": [],
       "close": 478.0,
       "chg_pct": 13.82,
       "rvol": 26.83,
@@ -1583,6 +1932,10 @@
     {
       "symbol": "PIIND",
       "mcap_cr": 24714.9,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1629.0,
       "chg_pct": 1.43,
       "rvol": 21.85,
@@ -1594,6 +1947,7 @@
     {
       "symbol": "NSIL",
       "mcap_cr": 2665.6,
+      "indices": [],
       "close": 5189.9,
       "chg_pct": 9.11,
       "rvol": 18.29,
@@ -1605,6 +1959,10 @@
     {
       "symbol": "GODFRYPHLP",
       "mcap_cr": 30104.5,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1930.0,
       "chg_pct": 7.4,
       "rvol": 14.69,
@@ -1616,6 +1974,7 @@
     {
       "symbol": "JSWHL",
       "mcap_cr": 12508.2,
+      "indices": [],
       "close": 11269.0,
       "chg_pct": 6.41,
       "rvol": 11.91,
@@ -1627,6 +1986,7 @@
     {
       "symbol": "DELTACORP",
       "mcap_cr": 2292.1,
+      "indices": [],
       "close": 85.6,
       "chg_pct": 19.99,
       "rvol": 11.28,
@@ -1638,6 +1998,7 @@
     {
       "symbol": "ICIL",
       "mcap_cr": 12707.2,
+      "indices": [],
       "close": 641.6,
       "chg_pct": 8.45,
       "rvol": 11.23,
@@ -1649,6 +2010,7 @@
     {
       "symbol": "JINDRILL",
       "mcap_cr": 1577.0,
+      "indices": [],
       "close": 544.15,
       "chg_pct": 9.96,
       "rvol": 10.74,
@@ -1660,6 +2022,7 @@
     {
       "symbol": "VIKRAN",
       "mcap_cr": 1390.4,
+      "indices": [],
       "close": 53.91,
       "chg_pct": 8.19,
       "rvol": 9.33,
@@ -1671,6 +2034,7 @@
     {
       "symbol": "INDOBORAX",
       "mcap_cr": 1279.8,
+      "indices": [],
       "close": 398.8,
       "chg_pct": 19.63,
       "rvol": 8.25,
@@ -1682,6 +2046,7 @@
     {
       "symbol": "FCL",
       "mcap_cr": 5576.8,
+      "indices": [],
       "close": 47.89,
       "chg_pct": 12.15,
       "rvol": 7.75,
@@ -1693,6 +2058,9 @@
     {
       "symbol": "SUNDARMFIN",
       "mcap_cr": 47833.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 4305.3,
       "chg_pct": 3.16,
       "rvol": 7.51,
@@ -1704,6 +2072,11 @@
     {
       "symbol": "BOSCHLTD",
       "mcap_cr": 156624.3,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 53100.0,
       "chg_pct": 7.99,
       "rvol": 7.13,
@@ -1715,6 +2088,10 @@
     {
       "symbol": "MRF",
       "mcap_cr": 56373.3,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 132920.0,
       "chg_pct": 3.84,
       "rvol": 6.72,
@@ -1726,6 +2103,7 @@
     {
       "symbol": "SUMMITSEC",
       "mcap_cr": 1591.4,
+      "indices": [],
       "close": 1459.8,
       "chg_pct": 9.33,
       "rvol": 6.03,
@@ -1737,6 +2115,9 @@
     {
       "symbol": "EIHOTEL",
       "mcap_cr": 21834.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 349.15,
       "chg_pct": 3.38,
       "rvol": 5.88,
@@ -1748,6 +2129,7 @@
     {
       "symbol": "BALAMINES",
       "mcap_cr": 6194.4,
+      "indices": [],
       "close": 1911.8,
       "chg_pct": 6.66,
       "rvol": 5.84,
@@ -1759,6 +2141,10 @@
     {
       "symbol": "LENSKART",
       "mcap_cr": 127691.2,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 734.15,
       "chg_pct": 2.2,
       "rvol": 5.4,
@@ -1770,6 +2156,11 @@
     {
       "symbol": "BAJAJHLDNG",
       "mcap_cr": 139762.4,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 12558.0,
       "chg_pct": 7.31,
       "rvol": 4.82,
@@ -1781,6 +2172,12 @@
     {
       "symbol": "ASIANPAINT",
       "mcap_cr": 244221.4,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2546.1,
       "chg_pct": 0.53,
       "rvol": 4.12,
@@ -1792,6 +2189,7 @@
     {
       "symbol": "NRBBEARING",
       "mcap_cr": 4588.3,
+      "indices": [],
       "close": 473.4,
       "chg_pct": 8.4,
       "rvol": 4.11,
@@ -1803,6 +2201,7 @@
     {
       "symbol": "SMCGLOBAL",
       "mcap_cr": 1745.1,
+      "indices": [],
       "close": 83.34,
       "chg_pct": 2.6,
       "rvol": 4.08,
@@ -1814,6 +2213,7 @@
     {
       "symbol": "KICL",
       "mcap_cr": 2028.6,
+      "indices": [],
       "close": 4647.0,
       "chg_pct": 7.83,
       "rvol": 3.96,
@@ -1825,6 +2225,9 @@
     {
       "symbol": "TIMKEN",
       "mcap_cr": 23434.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 3115.5,
       "chg_pct": 1.01,
       "rvol": 3.9,
@@ -1836,6 +2239,7 @@
     {
       "symbol": "LMW",
       "mcap_cr": 18154.7,
+      "indices": [],
       "close": 16994.0,
       "chg_pct": 0.12,
       "rvol": 3.57,
@@ -1847,6 +2251,10 @@
     {
       "symbol": "NYKAA",
       "mcap_cr": 103673.1,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 361.95,
       "chg_pct": 3.22,
       "rvol": 3.55,
@@ -1858,6 +2266,11 @@
     {
       "symbol": "GAIL",
       "mcap_cr": 125341.1,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 190.63,
       "chg_pct": 3.04,
       "rvol": 3.49,
@@ -1869,6 +2282,7 @@
     {
       "symbol": "ABFRL",
       "mcap_cr": 4812.5,
+      "indices": [],
       "close": 39.43,
       "chg_pct": 2.79,
       "rvol": 3.49,
@@ -1880,6 +2294,7 @@
     {
       "symbol": "IZMO",
       "mcap_cr": 1203.1,
+      "indices": [],
       "close": 803.15,
       "chg_pct": 9.95,
       "rvol": 3.47,
@@ -1891,6 +2306,7 @@
     {
       "symbol": "ASHAPURMIN",
       "mcap_cr": 3993.0,
+      "indices": [],
       "close": 418.0,
       "chg_pct": 2.09,
       "rvol": 3.42,
@@ -1902,6 +2318,12 @@
     {
       "symbol": "CIPLA",
       "mcap_cr": 117567.6,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1455.3,
       "chg_pct": 1.07,
       "rvol": 3.41,
@@ -1913,6 +2335,7 @@
     {
       "symbol": "AXISCADES",
       "mcap_cr": 8171.5,
+      "indices": [],
       "close": 1921.2,
       "chg_pct": 1.17,
       "rvol": 3.39,
@@ -1924,6 +2347,7 @@
     {
       "symbol": "PARACABLES",
       "mcap_cr": 1987.3,
+      "indices": [],
       "close": 60.73,
       "chg_pct": 6.32,
       "rvol": 3.33,
@@ -1935,6 +2359,7 @@
     {
       "symbol": "RPGLIFE",
       "mcap_cr": 4604.3,
+      "indices": [],
       "close": 2783.9,
       "chg_pct": 10.14,
       "rvol": 3.29,
@@ -1946,6 +2371,7 @@
     {
       "symbol": "CSBBANK",
       "mcap_cr": 5162.1,
+      "indices": [],
       "close": 297.55,
       "chg_pct": 0.29,
       "rvol": 3.29,
@@ -1957,6 +2383,7 @@
     {
       "symbol": "NRL",
       "mcap_cr": 1265.5,
+      "indices": [],
       "close": 183.23,
       "chg_pct": 6.49,
       "rvol": 3.13,
@@ -1968,6 +2395,7 @@
     {
       "symbol": "FINEORG",
       "mcap_cr": 17792.0,
+      "indices": [],
       "close": 5803.0,
       "chg_pct": 1.67,
       "rvol": 3.11,
@@ -1979,6 +2407,9 @@
     {
       "symbol": "SHRIPISTON",
       "mcap_cr": 19631.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 4232.2,
       "chg_pct": 4.14,
       "rvol": 3.09,
@@ -1990,6 +2421,9 @@
     {
       "symbol": "CIEINDIA",
       "mcap_cr": 14891.9,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 392.55,
       "chg_pct": 5.17,
       "rvol": 3.06,
@@ -2001,6 +2435,9 @@
     {
       "symbol": "FORCEMOT",
       "mcap_cr": 27547.7,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 21137.0,
       "chg_pct": 4.75,
       "rvol": 3.06,
@@ -2012,6 +2449,9 @@
     {
       "symbol": "PETRONET",
       "mcap_cr": 50250.0,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 335.0,
       "chg_pct": 3.92,
       "rvol": 3.05,
@@ -2023,6 +2463,7 @@
     {
       "symbol": "EVEREADY",
       "mcap_cr": 2352.5,
+      "indices": [],
       "close": 323.65,
       "chg_pct": 4.0,
       "rvol": 3.03,
@@ -2034,6 +2475,10 @@
     {
       "symbol": "GMRAIRPORT",
       "mcap_cr": 108704.7,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 102.95,
       "chg_pct": 3.72,
       "rvol": 3.0,
@@ -2045,6 +2490,11 @@
     {
       "symbol": "VAML",
       "mcap_cr": 149220.4,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 381.6,
       "chg_pct": 3.07,
       "rvol": 2.94,
@@ -2056,6 +2506,7 @@
     {
       "symbol": "ADFFOODS",
       "mcap_cr": 2564.2,
+      "indices": [],
       "close": 233.4,
       "chg_pct": 4.53,
       "rvol": 2.93,
@@ -2067,6 +2518,10 @@
     {
       "symbol": "GROWW",
       "mcap_cr": 140804.6,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 224.44,
       "chg_pct": 0.91,
       "rvol": 2.93,
@@ -2078,6 +2533,10 @@
     {
       "symbol": "MANKIND",
       "mcap_cr": 112761.3,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2730.0,
       "chg_pct": 1.51,
       "rvol": 2.92,
@@ -2089,6 +2548,7 @@
     {
       "symbol": "ALKYLAMINE",
       "mcap_cr": 8086.5,
+      "indices": [],
       "close": 1581.0,
       "chg_pct": 5.08,
       "rvol": 2.91,
@@ -2100,6 +2560,12 @@
     {
       "symbol": "NTPC",
       "mcap_cr": 325177.7,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 335.35,
       "chg_pct": 4.88,
       "rvol": 2.89,
@@ -2111,6 +2577,9 @@
     {
       "symbol": "JSWCEMENT",
       "mcap_cr": 17884.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 131.18,
       "chg_pct": 5.88,
       "rvol": 2.88,
@@ -2122,6 +2591,10 @@
     {
       "symbol": "PHOENIXLTD",
       "mcap_cr": 83396.2,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2331.6,
       "chg_pct": 4.57,
       "rvol": 2.88,
@@ -2133,6 +2606,12 @@
     {
       "symbol": "POWERGRID",
       "mcap_cr": 260184.4,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 279.75,
       "chg_pct": 4.31,
       "rvol": 2.86,
@@ -2144,6 +2623,7 @@
     {
       "symbol": "SUVEN",
       "mcap_cr": 7973.9,
+      "indices": [],
       "close": 282.2,
       "chg_pct": 6.81,
       "rvol": 2.84,
@@ -2155,6 +2635,9 @@
     {
       "symbol": "EMCURE",
       "mcap_cr": 44071.7,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2323.1,
       "chg_pct": 0.63,
       "rvol": 2.82,
@@ -2166,6 +2649,10 @@
     {
       "symbol": "NHPC",
       "mcap_cr": 79827.9,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 79.47,
       "chg_pct": 5.05,
       "rvol": 2.77,
@@ -2177,6 +2664,9 @@
     {
       "symbol": "COROMANDEL",
       "mcap_cr": 58717.1,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1990.0,
       "chg_pct": 1.54,
       "rvol": 2.75,
@@ -2188,6 +2678,12 @@
     {
       "symbol": "COALINDIA",
       "mcap_cr": 240931.9,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 390.95,
       "chg_pct": 0.54,
       "rvol": 2.69,
@@ -2199,6 +2695,7 @@
     {
       "symbol": "TIMETECHNO",
       "mcap_cr": 10313.0,
+      "indices": [],
       "close": 208.92,
       "chg_pct": 4.37,
       "rvol": 2.65,
@@ -2210,6 +2707,10 @@
     {
       "symbol": "COLPAL",
       "mcap_cr": 49482.3,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1819.3,
       "chg_pct": 2.79,
       "rvol": 2.56,
@@ -2221,6 +2722,9 @@
     {
       "symbol": "SIGNATURE",
       "mcap_cr": 12051.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 856.6,
       "chg_pct": 1.22,
       "rvol": 2.53,
@@ -2232,6 +2736,10 @@
     {
       "symbol": "FEDERALBNK",
       "mcap_cr": 93402.3,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 377.6,
       "chg_pct": 4.89,
       "rvol": 2.52,
@@ -2243,6 +2751,7 @@
     {
       "symbol": "GSPLTRANS",
       "mcap_cr": 3464.3,
+      "indices": [],
       "close": 110.77,
       "chg_pct": 3.97,
       "rvol": 2.52,
@@ -2254,6 +2763,12 @@
     {
       "symbol": "SUNPHARMA",
       "mcap_cr": 472669.0,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1970.0,
       "chg_pct": 3.69,
       "rvol": 2.41,
@@ -2265,6 +2780,9 @@
     {
       "symbol": "IKS",
       "mcap_cr": 27774.3,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1618.8,
       "chg_pct": 2.02,
       "rvol": 2.41,
@@ -2276,6 +2794,9 @@
     {
       "symbol": "INDIACEM",
       "mcap_cr": 9750.9,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 314.65,
       "chg_pct": 0.58,
       "rvol": 2.38,
@@ -2287,6 +2808,7 @@
     {
       "symbol": "HINDWAREAP",
       "mcap_cr": 1366.0,
+      "indices": [],
       "close": 163.31,
       "chg_pct": 6.68,
       "rvol": 2.33,
@@ -2298,6 +2820,10 @@
     {
       "symbol": "RECLTD",
       "mcap_cr": 80313.3,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 305.0,
       "chg_pct": 3.37,
       "rvol": 2.33,
@@ -2309,6 +2835,9 @@
     {
       "symbol": "DEEPAKFERT",
       "mcap_cr": 18757.7,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1485.9,
       "chg_pct": 2.7,
       "rvol": 2.32,
@@ -2320,6 +2849,7 @@
     {
       "symbol": "CAMPUS",
       "mcap_cr": 5834.8,
+      "indices": [],
       "close": 190.88,
       "chg_pct": 0.32,
       "rvol": 2.31,
@@ -2331,6 +2861,7 @@
     {
       "symbol": "DYNAMATECH",
       "mcap_cr": 10023.5,
+      "indices": [],
       "close": 14759.0,
       "chg_pct": 6.36,
       "rvol": 2.27,
@@ -2342,6 +2873,7 @@
     {
       "symbol": "SEDEMAC",
       "mcap_cr": 14847.9,
+      "indices": [],
       "close": 3361.5,
       "chg_pct": 3.19,
       "rvol": 2.26,
@@ -2353,6 +2885,9 @@
     {
       "symbol": "ABDL",
       "mcap_cr": 24175.3,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 864.3,
       "chg_pct": 3.14,
       "rvol": 2.26,
@@ -2364,6 +2899,7 @@
     {
       "symbol": "EIMCOELECO",
       "mcap_cr": 1669.1,
+      "indices": [],
       "close": 2893.6,
       "chg_pct": 9.3,
       "rvol": 2.21,
@@ -2375,6 +2911,7 @@
     {
       "symbol": "THELEELA",
       "mcap_cr": 23706.0,
+      "indices": [],
       "close": 709.85,
       "chg_pct": 2.88,
       "rvol": 2.17,
@@ -2386,6 +2923,7 @@
     {
       "symbol": "SAIPARENT",
       "mcap_cr": 2082.8,
+      "indices": [],
       "close": 471.45,
       "chg_pct": 0.55,
       "rvol": 2.17,
@@ -2397,6 +2935,12 @@
     {
       "symbol": "GRASIM",
       "mcap_cr": 220426.2,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 3239.0,
       "chg_pct": 3.67,
       "rvol": 2.15,
@@ -2408,6 +2952,7 @@
     {
       "symbol": "FRONTSP",
       "mcap_cr": 1788.6,
+      "indices": [],
       "close": 1513.8,
       "chg_pct": 6.67,
       "rvol": 2.09,
@@ -2419,6 +2964,7 @@
     {
       "symbol": "SHARDAMOTR",
       "mcap_cr": 6057.4,
+      "indices": [],
       "close": 1055.15,
       "chg_pct": 5.42,
       "rvol": 2.08,
@@ -2430,6 +2976,9 @@
     {
       "symbol": "TEGA",
       "mcap_cr": 11988.9,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1595.8,
       "chg_pct": 5.68,
       "rvol": 2.07,
@@ -2441,6 +2990,7 @@
     {
       "symbol": "HAPPYFORGE",
       "mcap_cr": 17712.5,
+      "indices": [],
       "close": 1876.3,
       "chg_pct": 4.55,
       "rvol": 2.02,
@@ -2452,6 +3002,7 @@
     {
       "symbol": "INDOSTAR",
       "mcap_cr": 2889.0,
+      "indices": [],
       "close": 178.66,
       "chg_pct": 1.1,
       "rvol": 2.02,
@@ -2463,6 +3014,7 @@
     {
       "symbol": "MEDPLUS",
       "mcap_cr": 7380.0,
+      "indices": [],
       "close": 614.3,
       "chg_pct": 0.15,
       "rvol": 1.98,
@@ -2474,6 +3026,7 @@
     {
       "symbol": "METROPOLIS",
       "mcap_cr": 12251.4,
+      "indices": [],
       "close": 590.75,
       "chg_pct": 1.7,
       "rvol": 1.97,
@@ -2485,6 +3038,9 @@
     {
       "symbol": "HONAUT",
       "mcap_cr": 26334.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 29785.0,
       "chg_pct": 2.09,
       "rvol": 1.93,
@@ -2496,6 +3052,9 @@
     {
       "symbol": "JSL",
       "mcap_cr": 60660.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 735.8,
       "chg_pct": 2.34,
       "rvol": 1.91,
@@ -2507,6 +3066,7 @@
     {
       "symbol": "SUBROS",
       "mcap_cr": 4289.2,
+      "indices": [],
       "close": 657.5,
       "chg_pct": 2.06,
       "rvol": 1.91,
@@ -2518,6 +3078,10 @@
     {
       "symbol": "OFSS",
       "mcap_cr": 83891.5,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 9633.5,
       "chg_pct": 4.15,
       "rvol": 1.9,
@@ -2529,6 +3093,7 @@
     {
       "symbol": "VADILALIND",
       "mcap_cr": 5360.0,
+      "indices": [],
       "close": 7457.0,
       "chg_pct": 7.54,
       "rvol": 1.88,
@@ -2540,6 +3105,9 @@
     {
       "symbol": "ANTHEM",
       "mcap_cr": 57516.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1020.65,
       "chg_pct": 3.71,
       "rvol": 1.87,
@@ -2551,6 +3119,12 @@
     {
       "symbol": "BAJAJFINSV",
       "mcap_cr": 301844.4,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1884.1,
       "chg_pct": 1.9,
       "rvol": 1.85,
@@ -2562,6 +3136,7 @@
     {
       "symbol": "VHL",
       "mcap_cr": 1170.9,
+      "indices": [],
       "close": 3677.8,
       "chg_pct": 5.23,
       "rvol": 1.83,
@@ -2573,6 +3148,9 @@
     {
       "symbol": "CLEANMAX",
       "mcap_cr": 15337.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1304.8,
       "chg_pct": 4.27,
       "rvol": 1.82,
@@ -2584,6 +3162,10 @@
     {
       "symbol": "AUBANK",
       "mcap_cr": 76747.4,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1021.95,
       "chg_pct": 3.77,
       "rvol": 1.82,
@@ -2595,6 +3177,7 @@
     {
       "symbol": "RPEL",
       "mcap_cr": 9210.6,
+      "indices": [],
       "close": 2005.7,
       "chg_pct": 5.36,
       "rvol": 1.81,
@@ -2606,6 +3189,12 @@
     {
       "symbol": "SBILIFE",
       "mcap_cr": 189342.5,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1887.0,
       "chg_pct": 1.67,
       "rvol": 1.81,
@@ -2617,6 +3206,11 @@
     {
       "symbol": "MOTHERSON",
       "mcap_cr": 182518.0,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 172.93,
       "chg_pct": 7.08,
       "rvol": 1.78,
@@ -2628,6 +3222,7 @@
     {
       "symbol": "SYSTMTXC",
       "mcap_cr": 1097.5,
+      "indices": [],
       "close": 80.38,
       "chg_pct": 4.92,
       "rvol": 1.78,
@@ -2639,6 +3234,7 @@
     {
       "symbol": "FAZE3Q",
       "mcap_cr": 1385.6,
+      "indices": [],
       "close": 563.3,
       "chg_pct": 0.72,
       "rvol": 1.78,
@@ -2650,6 +3246,7 @@
     {
       "symbol": "STAR",
       "mcap_cr": 9036.6,
+      "indices": [],
       "close": 980.4,
       "chg_pct": 1.11,
       "rvol": 1.74,
@@ -2661,6 +3258,10 @@
     {
       "symbol": "INDHOTEL",
       "mcap_cr": 127297.5,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 894.3,
       "chg_pct": 1.07,
       "rvol": 1.74,
@@ -2672,6 +3273,12 @@
     {
       "symbol": "INFY",
       "mcap_cr": 480657.0,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1184.4,
       "chg_pct": 2.88,
       "rvol": 1.73,
@@ -2683,6 +3290,7 @@
     {
       "symbol": "STYLEBAAZA",
       "mcap_cr": 3971.0,
+      "indices": [],
       "close": 521.7,
       "chg_pct": 1.95,
       "rvol": 1.72,
@@ -2694,6 +3302,11 @@
     {
       "symbol": "ABB",
       "mcap_cr": 154968.6,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 7313.0,
       "chg_pct": 3.58,
       "rvol": 1.71,
@@ -2705,6 +3318,12 @@
     {
       "symbol": "ICICIBANK",
       "mcap_cr": 1209642.6,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1685.1,
       "chg_pct": 5.75,
       "rvol": 1.7,
@@ -2716,6 +3335,7 @@
     {
       "symbol": "AEQUS",
       "mcap_cr": 15038.3,
+      "indices": [],
       "close": 224.23,
       "chg_pct": 0.71,
       "rvol": 1.7,
@@ -2727,6 +3347,11 @@
     {
       "symbol": "DMART",
       "mcap_cr": 235773.9,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 3614.8,
       "chg_pct": 2.08,
       "rvol": 1.69,
@@ -2738,6 +3363,11 @@
     {
       "symbol": "DIVISLAB",
       "mcap_cr": 322770.0,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 12158.5,
       "chg_pct": 5.18,
       "rvol": 1.68,
@@ -2749,6 +3379,7 @@
     {
       "symbol": "APOLLO",
       "mcap_cr": 16352.2,
+      "indices": [],
       "close": 440.05,
       "chg_pct": 1.04,
       "rvol": 1.66,
@@ -2760,6 +3391,12 @@
     {
       "symbol": "AXISBANK",
       "mcap_cr": 433098.1,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1391.0,
       "chg_pct": 0.79,
       "rvol": 1.66,
@@ -2771,6 +3408,7 @@
     {
       "symbol": "MACPOWER",
       "mcap_cr": 2252.1,
+      "indices": [],
       "close": 2251.2,
       "chg_pct": 8.12,
       "rvol": 1.63,
@@ -2782,6 +3420,11 @@
     {
       "symbol": "UNIONBANK",
       "mcap_cr": 163244.7,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 213.85,
       "chg_pct": 1.3,
       "rvol": 1.63,
@@ -2793,6 +3436,7 @@
     {
       "symbol": "BLUEDART",
       "mcap_cr": 11118.2,
+      "indices": [],
       "close": 4685.7,
       "chg_pct": 3.23,
       "rvol": 1.61,
@@ -2804,6 +3448,10 @@
     {
       "symbol": "GVT&D",
       "mcap_cr": 113454.2,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4431.0,
       "chg_pct": 3.94,
       "rvol": 1.6,
@@ -2815,6 +3463,10 @@
     {
       "symbol": "TATACOMM",
       "mcap_cr": 49864.3,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1749.1,
       "chg_pct": 2.45,
       "rvol": 1.6,
@@ -2826,6 +3478,7 @@
     {
       "symbol": "AYMSYNTEX",
       "mcap_cr": 1581.2,
+      "indices": [],
       "close": 268.97,
       "chg_pct": 2.3,
       "rvol": 1.6,
@@ -2837,6 +3490,7 @@
     {
       "symbol": "BHARATSE",
       "mcap_cr": 1360.6,
+      "indices": [],
       "close": 216.66,
       "chg_pct": 2.98,
       "rvol": 1.59,
@@ -2848,6 +3502,11 @@
     {
       "symbol": "TVSMOTOR",
       "mcap_cr": 219200.4,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4613.9,
       "chg_pct": 1.93,
       "rvol": 1.59,
@@ -2859,6 +3518,9 @@
     {
       "symbol": "TDPOWERSYS",
       "mcap_cr": 20364.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 651.75,
       "chg_pct": 5.52,
       "rvol": 1.58,
@@ -2870,6 +3532,10 @@
     {
       "symbol": "FORTIS",
       "mcap_cr": 63341.0,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 839.0,
       "chg_pct": 0.84,
       "rvol": 1.57,
@@ -2881,6 +3547,10 @@
     {
       "symbol": "SUPREMEIND",
       "mcap_cr": 42532.4,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 3348.3,
       "chg_pct": 4.63,
       "rvol": 1.55,
@@ -2892,6 +3562,7 @@
     {
       "symbol": "MAHSCOOTER",
       "mcap_cr": 14598.9,
+      "indices": [],
       "close": 12774.0,
       "chg_pct": 1.79,
       "rvol": 1.55,
@@ -2903,6 +3574,9 @@
     {
       "symbol": "HONASA",
       "mcap_cr": 17341.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 531.9,
       "chg_pct": 3.78,
       "rvol": 1.53,
@@ -2914,6 +3588,12 @@
     {
       "symbol": "KOTAKBANK",
       "mcap_cr": 508872.3,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 511.55,
       "chg_pct": 2.31,
       "rvol": 1.53,
@@ -2925,6 +3605,9 @@
     {
       "symbol": "CENTRALBK",
       "mcap_cr": 30494.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 33.69,
       "chg_pct": 2.12,
       "rvol": 1.53,
@@ -2936,6 +3619,7 @@
     {
       "symbol": "ARVIND",
       "mcap_cr": 14123.0,
+      "indices": [],
       "close": 519.15,
       "chg_pct": 0.81,
       "rvol": 1.52,
@@ -2947,6 +3631,9 @@
     {
       "symbol": "SANSERA",
       "mcap_cr": 30397.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 4871.1,
       "chg_pct": 2.72,
       "rvol": 1.5,
@@ -2958,6 +3645,9 @@
     {
       "symbol": "PRIVISCL",
       "mcap_cr": 14460.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 3701.9,
       "chg_pct": 0.98,
       "rvol": 1.5,
@@ -2969,6 +3659,7 @@
     {
       "symbol": "ASTRAMICRO",
       "mcap_cr": 16542.3,
+      "indices": [],
       "close": 1742.3,
       "chg_pct": 4.52,
       "rvol": 1.49,
@@ -2980,6 +3671,7 @@
     {
       "symbol": "ASTRAZEN",
       "mcap_cr": 15458.8,
+      "indices": [],
       "close": 6183.5,
       "chg_pct": 0.68,
       "rvol": 1.49,
@@ -2991,6 +3683,9 @@
     {
       "symbol": "SYRMA",
       "mcap_cr": 31063.1,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1610.9,
       "chg_pct": 7.25,
       "rvol": 1.47,
@@ -3002,6 +3697,12 @@
     {
       "symbol": "BHARTIARTL",
       "mcap_cr": 1339398.7,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2146.3,
       "chg_pct": 3.79,
       "rvol": 1.47,
@@ -3013,6 +3714,11 @@
     {
       "symbol": "CGPOWER",
       "mcap_cr": 128399.2,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 815.0,
       "chg_pct": 2.77,
       "rvol": 1.47,
@@ -3024,6 +3730,9 @@
     {
       "symbol": "ABREL",
       "mcap_cr": 14462.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1294.8,
       "chg_pct": 1.82,
       "rvol": 1.47,
@@ -3035,6 +3744,7 @@
     {
       "symbol": "BANCOINDIA",
       "mcap_cr": 9930.4,
+      "indices": [],
       "close": 694.25,
       "chg_pct": 0.97,
       "rvol": 1.47,
@@ -3046,6 +3756,9 @@
     {
       "symbol": "SONACOMS",
       "mcap_cr": 57351.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 918.9,
       "chg_pct": 4.54,
       "rvol": 1.45,
@@ -3057,6 +3770,7 @@
     {
       "symbol": "VSTIND",
       "mcap_cr": 3337.4,
+      "indices": [],
       "close": 196.48,
       "chg_pct": 1.44,
       "rvol": 1.45,
@@ -3068,6 +3782,10 @@
     {
       "symbol": "NMDC",
       "mcap_cr": 61173.5,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 69.58,
       "chg_pct": 2.38,
       "rvol": 1.44,
@@ -3079,6 +3797,9 @@
     {
       "symbol": "LTTS",
       "mcap_cr": 46877.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 4418.8,
       "chg_pct": 4.53,
       "rvol": 1.43,
@@ -3090,6 +3811,12 @@
     {
       "symbol": "NESTLEIND",
       "mcap_cr": 255270.2,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1323.8,
       "chg_pct": 0.52,
       "rvol": 1.43,
@@ -3101,6 +3828,7 @@
     {
       "symbol": "AVALON",
       "mcap_cr": 13252.1,
+      "indices": [],
       "close": 1981.4,
       "chg_pct": 7.8,
       "rvol": 1.42,
@@ -3112,6 +3840,7 @@
     {
       "symbol": "CARYSIL",
       "mcap_cr": 2519.4,
+      "indices": [],
       "close": 885.8,
       "chg_pct": 2.39,
       "rvol": 1.42,
@@ -3123,6 +3852,11 @@
     {
       "symbol": "CANBK",
       "mcap_cr": 121537.7,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 133.99,
       "chg_pct": 2.2,
       "rvol": 1.41,
@@ -3134,6 +3868,9 @@
     {
       "symbol": "FIRSTCRY",
       "mcap_cr": 8806.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 168.68,
       "chg_pct": 5.31,
       "rvol": 1.4,
@@ -3145,6 +3882,7 @@
     {
       "symbol": "HINDOILEXP",
       "mcap_cr": 3094.6,
+      "indices": [],
       "close": 233.92,
       "chg_pct": 7.23,
       "rvol": 1.38,
@@ -3156,6 +3894,7 @@
     {
       "symbol": "SHK",
       "mcap_cr": 1867.8,
+      "indices": [],
       "close": 134.94,
       "chg_pct": 6.02,
       "rvol": 1.38,
@@ -3167,6 +3906,9 @@
     {
       "symbol": "SHREECEM",
       "mcap_cr": 94477.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 26185.0,
       "chg_pct": 4.07,
       "rvol": 1.38,
@@ -3178,6 +3920,9 @@
     {
       "symbol": "ANURAS",
       "mcap_cr": 15419.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1354.4,
       "chg_pct": 2.41,
       "rvol": 1.37,
@@ -3189,6 +3934,9 @@
     {
       "symbol": "PPLPHARMA",
       "mcap_cr": 31943.0,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 239.93,
       "chg_pct": 3.87,
       "rvol": 1.36,
@@ -3200,6 +3948,7 @@
     {
       "symbol": "NITINSPIN",
       "mcap_cr": 4050.4,
+      "indices": [],
       "close": 720.45,
       "chg_pct": 3.86,
       "rvol": 1.35,
@@ -3211,6 +3960,10 @@
     {
       "symbol": "OIL",
       "mcap_cr": 73051.0,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 449.1,
       "chg_pct": 3.61,
       "rvol": 1.35,
@@ -3222,6 +3975,9 @@
     {
       "symbol": "GICRE",
       "mcap_cr": 60412.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 344.35,
       "chg_pct": 2.64,
       "rvol": 1.34,
@@ -3233,6 +3989,12 @@
     {
       "symbol": "ITC",
       "mcap_cr": 389135.2,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 310.55,
       "chg_pct": 1.92,
       "rvol": 1.34,
@@ -3244,6 +4006,7 @@
     {
       "symbol": "NAVKARCORP",
       "mcap_cr": 1267.4,
+      "indices": [],
       "close": 84.2,
       "chg_pct": 5.65,
       "rvol": 1.33,
@@ -3255,6 +4018,7 @@
     {
       "symbol": "BLIL",
       "mcap_cr": 1437.7,
+      "indices": [],
       "close": 64.77,
       "chg_pct": 0.09,
       "rvol": 1.33,
@@ -3266,6 +4030,10 @@
     {
       "symbol": "PAYTM",
       "mcap_cr": 117972.4,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1838.7,
       "chg_pct": 5.56,
       "rvol": 1.32,
@@ -3277,6 +4045,7 @@
     {
       "symbol": "MIDHANI",
       "mcap_cr": 7158.3,
+      "indices": [],
       "close": 382.1,
       "chg_pct": 1.39,
       "rvol": 1.32,
@@ -3288,6 +4057,10 @@
     {
       "symbol": "WAAREEENER",
       "mcap_cr": 69962.6,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2432.2,
       "chg_pct": 2.32,
       "rvol": 1.31,
@@ -3299,6 +4072,12 @@
     {
       "symbol": "TCS",
       "mcap_cr": 940775.1,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2600.2,
       "chg_pct": 1.08,
       "rvol": 1.3,
@@ -3310,6 +4089,11 @@
     {
       "symbol": "AMBUJACEM",
       "mcap_cr": 97653.3,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 393.0,
       "chg_pct": 2.0,
       "rvol": 1.29,
@@ -3321,6 +4105,10 @@
     {
       "symbol": "PERSISTENT",
       "mcap_cr": 106822.0,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 6441.5,
       "chg_pct": 1.92,
       "rvol": 1.29,
@@ -3332,6 +4120,7 @@
     {
       "symbol": "KDDL",
       "mcap_cr": 5913.6,
+      "indices": [],
       "close": 4808.1,
       "chg_pct": 6.36,
       "rvol": 1.28,
@@ -3343,6 +4132,12 @@
     {
       "symbol": "SBIN",
       "mcap_cr": 1074922.8,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1164.5,
       "chg_pct": 3.61,
       "rvol": 1.28,
@@ -3354,6 +4149,12 @@
     {
       "symbol": "HDFCBANK",
       "mcap_cr": 1347882.1,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 874.3,
       "chg_pct": 1.99,
       "rvol": 1.28,
@@ -3365,6 +4166,12 @@
     {
       "symbol": "TMPV",
       "mcap_cr": 96074.7,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 260.85,
       "chg_pct": 1.1,
       "rvol": 1.28,
@@ -3376,6 +4183,10 @@
     {
       "symbol": "RADICO",
       "mcap_cr": 64426.8,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4808.6,
       "chg_pct": 3.49,
       "rvol": 1.27,
@@ -3387,6 +4198,9 @@
     {
       "symbol": "LALPATHLAB",
       "mcap_cr": 33673.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2006.2,
       "chg_pct": 1.15,
       "rvol": 1.27,
@@ -3398,6 +4212,9 @@
     {
       "symbol": "CUPID",
       "mcap_cr": 56469.0,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 419.95,
       "chg_pct": 7.82,
       "rvol": 1.26,
@@ -3409,6 +4226,9 @@
     {
       "symbol": "SUMICHEM",
       "mcap_cr": 16781.3,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 336.2,
       "chg_pct": 1.34,
       "rvol": 1.26,
@@ -3420,6 +4240,7 @@
     {
       "symbol": "HITECH",
       "mcap_cr": 1718.7,
+      "indices": [],
       "close": 84.62,
       "chg_pct": 2.0,
       "rvol": 1.25,
@@ -3431,6 +4252,11 @@
     {
       "symbol": "SIEMENS",
       "mcap_cr": 132833.0,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 3730.0,
       "chg_pct": 3.76,
       "rvol": 1.24,
@@ -3442,6 +4268,7 @@
     {
       "symbol": "GUJENERGY",
       "mcap_cr": 23590.7,
+      "indices": [],
       "close": 245.97,
       "chg_pct": 2.27,
       "rvol": 1.23,
@@ -3453,6 +4280,7 @@
     {
       "symbol": "DOLPHIN",
       "mcap_cr": 2634.3,
+      "indices": [],
       "close": 658.5,
       "chg_pct": 8.54,
       "rvol": 1.22,
@@ -3464,6 +4292,7 @@
     {
       "symbol": "AGARWALEYE",
       "mcap_cr": 19384.6,
+      "indices": [],
       "close": 611.45,
       "chg_pct": 5.18,
       "rvol": 1.22,
@@ -3475,6 +4304,9 @@
     {
       "symbol": "VTL",
       "mcap_cr": 15301.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 528.4,
       "chg_pct": 0.28,
       "rvol": 1.22,
@@ -3486,6 +4318,12 @@
     {
       "symbol": "M&M",
       "mcap_cr": 435235.1,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 3500.0,
       "chg_pct": 1.45,
       "rvol": 1.21,
@@ -3497,6 +4335,12 @@
     {
       "symbol": "TRENT",
       "mcap_cr": 176453.1,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 3309.0,
       "chg_pct": 1.1,
       "rvol": 1.21,
@@ -3508,6 +4352,12 @@
     {
       "symbol": "BAJFINANCE",
       "mcap_cr": 683267.4,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1097.45,
       "chg_pct": 1.62,
       "rvol": 1.2,
@@ -3519,6 +4369,7 @@
     {
       "symbol": "SUDARSCHEM",
       "mcap_cr": 8672.2,
+      "indices": [],
       "close": 1089.25,
       "chg_pct": 1.32,
       "rvol": 1.2,
@@ -3530,6 +4381,12 @@
     {
       "symbol": "MARUTI",
       "mcap_cr": 436390.8,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 13880.0,
       "chg_pct": 0.84,
       "rvol": 1.19,
@@ -3541,6 +4398,9 @@
     {
       "symbol": "SCHNEIDER",
       "mcap_cr": 26024.1,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1088.4,
       "chg_pct": 5.47,
       "rvol": 1.18,
@@ -3552,6 +4412,7 @@
     {
       "symbol": "POKARNA",
       "mcap_cr": 2054.2,
+      "indices": [],
       "close": 662.55,
       "chg_pct": 2.99,
       "rvol": 1.18,
@@ -3563,6 +4424,9 @@
     {
       "symbol": "ABBOTINDIA",
       "mcap_cr": 58956.2,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 27745.0,
       "chg_pct": 2.21,
       "rvol": 1.18,
@@ -3574,6 +4438,9 @@
     {
       "symbol": "JKTYRE",
       "mcap_cr": 10686.9,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 370.7,
       "chg_pct": 1.48,
       "rvol": 1.18,
@@ -3585,6 +4452,7 @@
     {
       "symbol": "KIOCL",
       "mcap_cr": 19548.3,
+      "indices": [],
       "close": 321.65,
       "chg_pct": 2.39,
       "rvol": 1.17,
@@ -3596,6 +4464,10 @@
     {
       "symbol": "IREDA",
       "mcap_cr": 36017.2,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 128.21,
       "chg_pct": 2.09,
       "rvol": 1.17,
@@ -3607,6 +4479,12 @@
     {
       "symbol": "ULTRACEMCO",
       "mcap_cr": 377690.3,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 12817.0,
       "chg_pct": 1.9,
       "rvol": 1.17,
@@ -3618,6 +4496,9 @@
     {
       "symbol": "DOMS",
       "mcap_cr": 14112.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 2325.4,
       "chg_pct": 1.86,
       "rvol": 1.17,
@@ -3629,6 +4510,7 @@
     {
       "symbol": "AVL",
       "mcap_cr": 7236.2,
+      "indices": [],
       "close": 560.35,
       "chg_pct": 5.42,
       "rvol": 1.16,
@@ -3640,6 +4522,9 @@
     {
       "symbol": "GLAND",
       "mcap_cr": 57239.0,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 3468.8,
       "chg_pct": 3.18,
       "rvol": 1.16,
@@ -3651,6 +4536,11 @@
     {
       "symbol": "POWERINDIA",
       "mcap_cr": 142787.6,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 32035.0,
       "chg_pct": 2.94,
       "rvol": 1.16,
@@ -3662,6 +4552,10 @@
     {
       "symbol": "LAURUSLABS",
       "mcap_cr": 139060.2,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 2573.7,
       "chg_pct": 2.77,
       "rvol": 1.16,
@@ -3673,6 +4567,9 @@
     {
       "symbol": "TORNTPOWER",
       "mcap_cr": 59062.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1172.1,
       "chg_pct": 1.73,
       "rvol": 1.16,
@@ -3684,6 +4581,7 @@
     {
       "symbol": "IGPL",
       "mcap_cr": 1656.0,
+      "indices": [],
       "close": 537.75,
       "chg_pct": 4.28,
       "rvol": 1.15,
@@ -3695,6 +4593,10 @@
     {
       "symbol": "INDIANB",
       "mcap_cr": 129463.4,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 961.15,
       "chg_pct": 3.37,
       "rvol": 1.15,
@@ -3706,6 +4608,7 @@
     {
       "symbol": "DOLATALGO",
       "mcap_cr": 1222.3,
+      "indices": [],
       "close": 69.45,
       "chg_pct": 1.88,
       "rvol": 1.15,
@@ -3717,6 +4620,9 @@
     {
       "symbol": "RHIM",
       "mcap_cr": 7194.5,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 348.4,
       "chg_pct": 1.03,
       "rvol": 1.15,
@@ -3728,6 +4634,11 @@
     {
       "symbol": "DLF",
       "mcap_cr": 200500.5,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 810.0,
       "chg_pct": 0.56,
       "rvol": 1.15,
@@ -3739,6 +4650,7 @@
     {
       "symbol": "GOPAL",
       "mcap_cr": 3390.1,
+      "indices": [],
       "close": 271.93,
       "chg_pct": 0.13,
       "rvol": 1.15,
@@ -3750,6 +4662,9 @@
     {
       "symbol": "ICICILIFE",
       "mcap_cr": 71458.6,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 492.4,
       "chg_pct": 5.21,
       "rvol": 1.13,
@@ -3761,6 +4676,12 @@
     {
       "symbol": "HDFCLIFE",
       "mcap_cr": 130257.6,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 599.55,
       "chg_pct": 1.89,
       "rvol": 1.13,
@@ -3772,6 +4693,7 @@
     {
       "symbol": "BOMDYEING",
       "mcap_cr": 2111.0,
+      "indices": [],
       "close": 102.21,
       "chg_pct": 1.81,
       "rvol": 1.13,
@@ -3783,6 +4705,7 @@
     {
       "symbol": "ABLBL",
       "mcap_cr": 9700.7,
+      "indices": [],
       "close": 79.48,
       "chg_pct": 0.86,
       "rvol": 1.12,
@@ -3794,6 +4717,12 @@
     {
       "symbol": "ETERNAL",
       "mcap_cr": 368450.4,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 381.8,
       "chg_pct": 5.18,
       "rvol": 1.1,
@@ -3805,6 +4734,11 @@
     {
       "symbol": "PFC",
       "mcap_cr": 111988.9,
+      "indices": [
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 339.35,
       "chg_pct": 3.52,
       "rvol": 1.1,
@@ -3816,6 +4750,7 @@
     {
       "symbol": "MWL",
       "mcap_cr": 1319.6,
+      "indices": [],
       "close": 44.43,
       "chg_pct": 2.35,
       "rvol": 1.1,
@@ -3827,6 +4762,7 @@
     {
       "symbol": "SBC",
       "mcap_cr": 3338.1,
+      "indices": [],
       "close": 70.1,
       "chg_pct": 2.94,
       "rvol": 1.09,
@@ -3838,6 +4774,9 @@
     {
       "symbol": "NATCOPHARM",
       "mcap_cr": 15798.4,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 805.35,
       "chg_pct": 0.7,
       "rvol": 1.09,
@@ -3849,6 +4788,7 @@
     {
       "symbol": "RUSTOMJEE",
       "mcap_cr": 5074.6,
+      "indices": [],
       "close": 401.95,
       "chg_pct": 4.08,
       "rvol": 1.08,
@@ -3860,6 +4800,9 @@
     {
       "symbol": "BELRISE",
       "mcap_cr": 23799.7,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 246.08,
       "chg_pct": 2.09,
       "rvol": 1.08,
@@ -3871,6 +4814,7 @@
     {
       "symbol": "MOLDTKPAC",
       "mcap_cr": 2232.0,
+      "indices": [],
       "close": 336.95,
       "chg_pct": 2.01,
       "rvol": 1.08,
@@ -3882,6 +4826,9 @@
     {
       "symbol": "ASAHIINDIA",
       "mcap_cr": 30124.8,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 1181.7,
       "chg_pct": 2.03,
       "rvol": 1.07,
@@ -3893,6 +4840,9 @@
     {
       "symbol": "TATAINVEST",
       "mcap_cr": 30071.3,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 594.35,
       "chg_pct": 2.52,
       "rvol": 1.06,
@@ -3904,6 +4854,7 @@
     {
       "symbol": "MCLOUD",
       "mcap_cr": 1357.8,
+      "indices": [],
       "close": 23.05,
       "chg_pct": 1.23,
       "rvol": 1.06,
@@ -3915,6 +4866,10 @@
     {
       "symbol": "SUZLON",
       "mcap_cr": 50377.6,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 36.65,
       "chg_pct": 0.74,
       "rvol": 1.06,
@@ -3926,6 +4881,7 @@
     {
       "symbol": "BIKAJI",
       "mcap_cr": 13314.1,
+      "indices": [],
       "close": 531.0,
       "chg_pct": 0.68,
       "rvol": 1.06,
@@ -3937,6 +4893,12 @@
     {
       "symbol": "LT",
       "mcap_cr": 577875.9,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 4200.0,
       "chg_pct": 2.23,
       "rvol": 1.05,
@@ -3948,6 +4910,9 @@
     {
       "symbol": "AJANTPHARM",
       "mcap_cr": 42289.9,
+      "indices": [
+        "NIFTY500"
+      ],
       "close": 3384.3,
       "chg_pct": 0.71,
       "rvol": 1.05,
@@ -3959,6 +4924,7 @@
     {
       "symbol": "LUMAXTECH",
       "mcap_cr": 17034.7,
+      "indices": [],
       "close": 2499.3,
       "chg_pct": 7.37,
       "rvol": 1.04,
@@ -3970,6 +4936,7 @@
     {
       "symbol": "PENIND",
       "mcap_cr": 2288.7,
+      "indices": [],
       "close": 168.91,
       "chg_pct": 1.85,
       "rvol": 1.03,
@@ -3981,6 +4948,10 @@
     {
       "symbol": "VMM",
       "mcap_cr": 46848.1,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 100.0,
       "chg_pct": 4.0,
       "rvol": 1.02,
@@ -3992,6 +4963,7 @@
     {
       "symbol": "MAYURUNIQ",
       "mcap_cr": 2932.8,
+      "indices": [],
       "close": 674.95,
       "chg_pct": 4.26,
       "rvol": 1.01,
@@ -4003,6 +4975,10 @@
     {
       "symbol": "360ONE",
       "mcap_cr": 53609.8,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
       "close": 1250.0,
       "chg_pct": 1.63,
       "rvol": 1.01,
@@ -4014,6 +4990,7 @@
     {
       "symbol": "GODREJAGRO",
       "mcap_cr": 11486.0,
+      "indices": [],
       "close": 596.95,
       "chg_pct": 2.93,
       "rvol": 1.0,
@@ -4025,6 +5002,7 @@
     {
       "symbol": "DATAMATICS",
       "mcap_cr": 4287.6,
+      "indices": [],
       "close": 725.4,
       "chg_pct": 2.35,
       "rvol": 1.0,

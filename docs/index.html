@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE 100D RVOL &amp; Red-Pause Swing Screener</title>
+  <title>NSE 100D RVOL Screener</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -29,7 +29,8 @@
       line-height: 1.5;
       padding: 20px;
     }
-    .container { max-width: 1220px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
+
     header {
       display: flex;
       flex-wrap: wrap;
@@ -40,117 +41,119 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
-    .subtitle { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+    h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
     .badge-date {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 7px 13px;
+      border-radius: 9px;
       font-size: 0.82rem;
       color: var(--muted);
     }
     .badge-date strong { color: var(--text); }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
+    /* Clean 3-Tab Navigation */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 16px;
     }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 16px;
-    }
-    .stat-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-value { font-size: 1.55rem; font-weight: 700; margin-top: 3px; }
-    .stat-value.green { color: var(--green); }
-    .stat-value.amber { color: var(--amber); }
-    .stat-value.purple { color: var(--purple); }
-
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .focus-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .focus-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .focus-sub { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
-    .focus-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .focus-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #182134;
-      border: 1px solid #26334d;
-      color: var(--text);
-      text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: border-color 0.15s;
-    }
-    .focus-pill:hover { border-color: var(--blue); }
-    .focus-pill span { color: var(--muted); font-weight: 500; font-size: 0.75rem; }
-    .focus-pill .hi-green { color: var(--green); }
-    .focus-pill .hi-amber { color: var(--amber); }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 9px;
+      padding: 10px 16px;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       transition: all 0.15s;
+    }
+    .tab-btn .cnt {
+      background: rgba(255,255,255,0.08);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.78rem;
     }
     .tab-btn.active {
       background: var(--blue);
       color: #fff;
       border-color: var(--blue);
     }
-    .filter-bar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-    .search-input {
+    .tab-btn.active .cnt { background: rgba(255,255,255,0.22); }
+
+    /* Dedicated Clean Filter Panel */
+    .filter-panel {
       background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+    select, .search-input {
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 11px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.86rem;
-      width: 155px;
+      font-size: 0.84rem;
     }
+    .search-input { width: 160px; }
     .chip {
-      background: var(--card);
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 7px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.78rem;
       cursor: pointer;
@@ -161,30 +164,92 @@
       color: var(--green);
       border-color: var(--green);
     }
-    .dl-btn {
+    .reset-btn {
       background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .reset-btn:hover { color: var(--text); }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .meta-bar strong { color: var(--text); }
+    .dl-btn {
+      background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 11px;
+      padding: 6px 12px;
       border-radius: 8px;
       font-size: 0.78rem;
       text-decoration: none;
     }
     .dl-btn:hover { background: var(--card-hover); }
 
+    /* Optional Collapsible Focus Picks */
+    details.focus-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 14px;
+    }
+    details.focus-box summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--amber);
+      user-select: none;
+    }
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .focus-sub { font-size: 0.76rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .focus-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .focus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .focus-pill:hover { border-color: var(--blue); }
+    .focus-pill .hi-g { color: var(--green); font-size: 0.73rem; }
+    .focus-pill .hi-a { color: var(--amber); font-size: 0.73rem; }
+
+    /* Clean Table */
     .table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow-x: auto;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
-    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th:first-child, td:first-child { text-align: left; }
     th {
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       cursor: pointer;
@@ -194,12 +259,21 @@
     tbody tr:hover { background: var(--card-hover); }
     .sym-link { color: #60a5fa; font-weight: 700; text-decoration: none; }
     .sym-link:hover { text-decoration: underline; }
-    .star { color: var(--amber); margin-left: 4px; font-size: 0.85rem; }
+    .idx-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+    }
     .pill {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
     }
     .pill-green { background: var(--green-bg); color: var(--green); }
@@ -208,7 +282,7 @@
     .pos { color: var(--green); font-weight: 600; }
     .sl-col { color: var(--red); font-weight: 600; }
     .entry-col { color: #38bdf8; font-weight: 700; }
-    .empty { text-align: center; padding: 34px; color: var(--muted); }
+    .empty { text-align: center; padding: 36px; color: var(--muted); }
     footer { margin-top: 18px; font-size: 0.78rem; color: var(--muted); text-align: center; }
   </style>
 </head>
@@ -216,87 +290,97 @@
   <div class="container">
     <header>
       <div>
-        <h1>NSE 100D Relative Volume &amp; Red-Pause Swing Screener</h1>
-        <div class="subtitle">Official NSE Bhavcopy &bull; Market Cap &gt; &#8377;1,000 Cr &bull; &#9733; = High-Edge Mid/Small-Cap (&#8377;1K–20K Cr)</div>
+        <h1>NSE 100D Relative Volume Screener</h1>
+        <div class="subtitle">Official NSE Bhavcopy &bull; Nifty 50 / 100 / 200 / 500 &amp; Market Cap Filters</div>
       </div>
-      <div class="badge-date" id="metaBox">Loading latest scan...</div>
+      <div class="badge-date" id="metaBox">Loading...</div>
     </header>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Red-Pause Breakouts (Next Day)</div>
-        <div class="stat-value amber" id="statRedCount">-</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">&#9733; Mid/Small-Cap (&#8377;1K–20K Cr)</div>
-        <div class="stat-value green" id="statMidSmall">-</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Triggered Follow-Through Today</div>
-        <div class="stat-value purple" id="statTriggered">-</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Positive + Green 100D RVOL</div>
-        <div class="stat-value" id="statPosCount">-</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Strong Surge (RVOL &ge; 2.0x)</div>
-        <div class="stat-value green" id="statRvol2x">-</div>
-      </div>
-    </section>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabRed" onclick="switchTab('red')">
+        Red-Pause Watchlist <span class="cnt" id="cntRed">-</span>
+      </button>
+      <button class="tab-btn" id="tabTrig" onclick="switchTab('trig')">
+        Triggered Today <span class="cnt" id="cntTrig">-</span>
+      </button>
+      <button class="tab-btn" id="tabPos" onclick="switchTab('pos')">
+        Positive + Green RVOL <span class="cnt" id="cntPos">-</span>
+      </button>
+    </div>
 
-    <section class="focus-grid">
-      <div class="focus-card">
-        <div class="focus-title">
-          <span>Tight Risk Focus (SL &lt; 5% &bull; Mid/Small-Cap)</span>
-          <span class="focus-sub">Click symbol for chart</span>
+    <section class="filter-panel">
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">Index</span>
+          <div class="seg-group" id="indexGroup">
+            <button class="seg-btn active" data-idx="ALL" onclick="setIndex('ALL')">All (&gt;&#8377;1K Cr)</button>
+            <button class="seg-btn" data-idx="NIFTY50" onclick="setIndex('NIFTY50')">Nifty 50</button>
+            <button class="seg-btn" data-idx="NIFTY100" onclick="setIndex('NIFTY100')">Nifty 100</button>
+            <button class="seg-btn" data-idx="NIFTY200" onclick="setIndex('NIFTY200')">Nifty 200</button>
+            <button class="seg-btn" data-idx="NIFTY500" onclick="setIndex('NIFTY500')">Nifty 500</button>
+          </div>
         </div>
-        <div class="focus-pills" id="focusTightSl">Loading...</div>
-      </div>
-      <div class="focus-card">
-        <div class="focus-title">
-          <span>High-Volume Expansion (Peak RVOL &ge; 10x &bull; Mid/Small-Cap)</span>
-          <span class="focus-sub">Click symbol for chart</span>
-        </div>
-        <div class="focus-pills" id="focusHighRvol">Loading...</div>
-      </div>
-    </section>
 
-    <div class="controls">
-      <div class="tabs">
-        <button class="tab-btn active" id="tabRed" onclick="switchTab('red')">Red-Pause Watchlist</button>
-        <button class="tab-btn" id="tabTrig" onclick="switchTab('trig')">Triggered Today</button>
-        <button class="tab-btn" id="tabPos" onclick="switchTab('pos')">Positive + Green RVOL</button>
+        <div class="filter-group">
+          <span class="filter-label">Market Cap</span>
+          <select id="mcapSelect" onchange="renderTable()">
+            <option value="ALL">All (&gt; &#8377;1,000 Cr)</option>
+            <option value="1000-5000">Small Cap (&#8377;1,000 – 5,000 Cr)</option>
+            <option value="1000-20000">Mid &amp; Small Focus (&#8377;1,000 – 20,000 Cr)</option>
+            <option value="5000-20000">Mid Cap (&#8377;5,000 – 20,000 Cr)</option>
+            <option value="20000-50000">Large Cap (&#8377;20,000 – 50,000 Cr)</option>
+            <option value="50000-99999999">Mega Cap (&gt; &#8377;50,000 Cr)</option>
+          </select>
+        </div>
       </div>
-      <div class="filter-bar">
+
+      <div class="filter-row">
         <input class="search-input" id="searchInput" type="text" placeholder="Search symbol..." oninput="renderTable()" />
-        <span class="chip" id="chipMidSmall" onclick="toggleFilter('midSmall')">&#9733; &#8377;1K–20K Cr</span>
-        <span class="chip" id="chipTightSl" onclick="toggleFilter('tightSl')">SL &lt; 5%</span>
-        <span class="chip" id="chipPeak10" onclick="toggleFilter('peak10')">Peak &ge; 10x</span>
-        <span class="chip" id="chipRvol2x" onclick="toggleFilter('rvol2x')">RVOL &ge; 2x</span>
-        <span class="chip" id="chipStreak3" onclick="toggleFilter('streak3')">Streak &ge; 3D</span>
-        <a class="dl-btn" id="dlCsv" href="data/red_pause_latest.csv" download>CSV</a>
+        <span class="chip" id="chipRvol2x" onclick="toggleChip('rvol2x')">RVOL &ge; 2x</span>
+        <span class="chip" id="chipStreak3" onclick="toggleChip('streak3')">Streak &ge; 3D</span>
+        <span class="chip" id="chipTightSl" onclick="toggleChip('tightSl')">SL &lt; 5%</span>
+        <button class="reset-btn" onclick="resetFilters()">Reset filters</button>
       </div>
+    </section>
+
+    <details class="focus-box" id="focusBox">
+      <summary>Quick Focus Picks (Mid/Small-Cap Tight SL &lt; 5% &amp; High RVOL &ge; 10x)</summary>
+      <div class="focus-grid">
+        <div>
+          <div class="focus-sub">Tight SL (&lt; 5% Risk)</div>
+          <div class="focus-pills" id="focusTightSl"></div>
+        </div>
+        <div>
+          <div class="focus-sub">High-Volume Expansion (Peak RVOL &ge; 10x)</div>
+          <div class="focus-pills" id="focusHighRvol"></div>
+        </div>
+      </div>
+    </details>
+
+    <div class="meta-bar">
+      <div id="rowCountText">Showing 0 stocks</div>
+      <a class="dl-btn" id="dlCsv" href="data/red_pause_latest.csv" download>Download CSV</a>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead id="tableHead"></thead>
         <tbody id="tableBody">
-          <tr><td colspan="10" class="empty">Loading data...</td></tr>
+          <tr><td colspan="8" class="empty">Loading data...</td></tr>
         </tbody>
       </table>
     </div>
 
     <footer>
-      Auto-updated Mon–Fri at ~7:00 PM IST via GitHub Actions &bull; Click any symbol for TradingView NSE chart &bull; Educational &amp; research use only.
+      Auto-updated Mon–Fri ~7:00 PM IST &bull; Click any symbol to open TradingView NSE chart
     </footer>
   </div>
 
   <script>
     let DATA = null;
     let currentTab = "red";
-    let filters = { midSmall: false, tightSl: false, peak10: false, rvol2x: false, streak3: false };
+    let activeIndex = "ALL";
+    let chips = { rvol2x: false, streak3: false, tightSl: false };
     let sortKey = "streak";
     let sortDir = -1;
 
@@ -304,27 +388,49 @@
     function fmtInt(n) { return Math.round(Number(n)).toLocaleString("en-IN"); }
     function tvLink(sym) { return `https://www.tradingview.com/chart/?symbol=NSE%3A${encodeURIComponent(sym)}`; }
 
+    function topIndexBadge(indices) {
+      if (!indices || !indices.length) return "";
+      const label = indices[0].replace("NIFTY", "N");
+      return `<span class="idx-tag">${label}</span>`;
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       document.getElementById("tabRed").classList.toggle("active", tab === "red");
       document.getElementById("tabTrig").classList.toggle("active", tab === "trig");
       document.getElementById("tabPos").classList.toggle("active", tab === "pos");
+      document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
+      document.getElementById("chipTightSl").style.display = tab === "red" ? "inline-block" : "none";
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
       sortKey = tab === "trig" ? "chg_pct" : "streak";
       sortDir = -1;
       renderTable();
     }
 
-    function toggleFilter(key) {
-      filters[key] = !filters[key];
-      const map = {
-        midSmall: "chipMidSmall",
-        tightSl: "chipTightSl",
-        peak10: "chipPeak10",
-        rvol2x: "chipRvol2x",
-        streak3: "chipStreak3",
-      };
-      document.getElementById(map[key]).classList.toggle("active", filters[key]);
+    function setIndex(idx) {
+      activeIndex = idx;
+      document.querySelectorAll("#indexGroup .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.idx === idx);
+      });
+      renderTable();
+    }
+
+    function toggleChip(key) {
+      chips[key] = !chips[key];
+      const map = { rvol2x: "chipRvol2x", streak3: "chipStreak3", tightSl: "chipTightSl" };
+      document.getElementById(map[key]).classList.toggle("active", chips[key]);
+      renderTable();
+    }
+
+    function resetFilters() {
+      activeIndex = "ALL";
+      document.querySelectorAll("#indexGroup .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.idx === "ALL");
+      });
+      document.getElementById("mcapSelect").value = "ALL";
+      document.getElementById("searchInput").value = "";
+      chips = { rvol2x: false, streak3: false, tightSl: false };
+      ["chipRvol2x", "chipStreak3", "chipTightSl"].forEach(id => document.getElementById(id).classList.remove("active"));
       renderTable();
     }
 
@@ -334,28 +440,27 @@
       renderTable();
     }
 
+    function matchesMcap(mc, val) {
+      if (val === "ALL") return true;
+      const [lo, hi] = val.split("-").map(Number);
+      return mc >= lo && mc <= hi;
+    }
+
     function renderFocusCards() {
-      const tightEl = document.getElementById("focusTightSl");
-      const highEl = document.getElementById("focusHighRvol");
       const tight = DATA.focus_tight_sl || [];
       const high = DATA.focus_high_rvol || [];
-
-      tightEl.innerHTML = tight.length
-        ? tight.map(r => `<a class="focus-pill" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">
-            ${r.symbol} <span class="hi-green">${r.sl_pct.toFixed(1)}% SL</span> <span>${r.rvol.toFixed(1)}x</span>
-          </a>`).join("")
-        : `<span class="focus-sub">No tight-SL setups today.</span>`;
-
-      highEl.innerHTML = high.length
-        ? high.map(r => `<a class="focus-pill" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">
-            ${r.symbol} <span class="hi-amber">${r.peak_rvol.toFixed(1)}x Peak</span> <span>${r.sl_pct.toFixed(1)}% SL</span>
-          </a>`).join("")
-        : `<span class="focus-sub">No 10x+ expansion setups today.</span>`;
+      document.getElementById("focusTightSl").innerHTML = tight.length
+        ? tight.map(r => `<a class="focus-pill" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol} <span class="hi-g">${r.sl_pct.toFixed(1)}% SL</span></a>`).join("")
+        : `<span class="focus-sub">None today</span>`;
+      document.getElementById("focusHighRvol").innerHTML = high.length
+        ? high.map(r => `<a class="focus-pill" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol} <span class="hi-a">${r.peak_rvol.toFixed(1)}x</span></a>`).join("")
+        : `<span class="focus-sub">None today</span>`;
     }
 
     function renderTable() {
       if (!DATA) return;
       const q = (document.getElementById("searchInput").value || "").trim().toUpperCase();
+      const mcapVal = document.getElementById("mcapSelect").value;
       const source = currentTab === "red"
         ? (DATA.red_pause || [])
         : currentTab === "trig"
@@ -364,11 +469,11 @@
 
       const rows = source.filter(r => {
         if (q && !r.symbol.includes(q)) return false;
-        if (filters.midSmall && r.mcap_cr > 20000) return false;
-        if (filters.tightSl && r.sl_pct !== undefined && r.sl_pct >= 5.0) return false;
-        if (filters.peak10 && r.peak_rvol !== undefined && r.peak_rvol < 10.0) return false;
-        if (filters.rvol2x && r.rvol < 2.0) return false;
-        if (filters.streak3 && r.streak < 3) return false;
+        if (activeIndex !== "ALL" && !(r.indices || []).includes(activeIndex)) return false;
+        if (!matchesMcap(r.mcap_cr, mcapVal)) return false;
+        if (chips.rvol2x && r.rvol < 2.0) return false;
+        if (chips.streak3 && r.streak < 3) return false;
+        if (currentTab === "red" && chips.tightSl && r.sl_pct >= 5.0) return false;
         return true;
       });
 
@@ -378,99 +483,81 @@
         return (av - bv) * sortDir;
       });
 
+      document.getElementById("rowCountText").innerHTML =
+        `Showing <strong>${rows.length}</strong> of ${source.length} stocks`;
+
       const head = document.getElementById("tableHead");
       const body = document.getElementById("tableBody");
 
       if (currentTab === "red") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
-          <th onclick="setSort('mcap_cr')">MCap (Cr)</th>
+          <th onclick="setSort('mcap_cr')">Market Cap</th>
           <th onclick="setSort('streak')">Streak</th>
-          <th onclick="setSort('rvol')">Today RVOL</th>
-          <th onclick="setSort('peak_rvol')">Peak RVOL</th>
-          <th onclick="setSort('close')">Close</th>
+          <th onclick="setSort('rvol')">RVOL / Peak</th>
           <th onclick="setSort('entry_above')">Entry &gt; High</th>
           <th onclick="setSort('sl_below')">SL &lt; Low</th>
           <th onclick="setSort('sl_pct')">SL %</th>
-          <th onclick="setSort('turnover_cr')">Turn (Cr)</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="10" class="empty">No matching Red-Pause setups.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="7" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
           return;
         }
-        body.innerHTML = rows.map(r => {
-          const star = r.mcap_cr <= 20000 ? `<span class="star" title="High-Edge Mid/Small-Cap">&#9733;</span>` : "";
-          return `<tr>
-            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${star}</td>
-            <td>&#8377;${fmtInt(r.mcap_cr)}</td>
-            <td><span class="pill pill-amber">${r.streak}D</span></td>
-            <td>${r.rvol.toFixed(2)}x</td>
-            <td><strong>${r.peak_rvol.toFixed(2)}x</strong></td>
-            <td>${fmtNum(r.close)}</td>
-            <td class="entry-col">${fmtNum(r.entry_above)}</td>
-            <td class="sl-col">${fmtNum(r.sl_below)}</td>
-            <td>${r.sl_pct.toFixed(1)}%</td>
-            <td>${fmtNum(r.turnover_cr)}</td>
-          </tr>`;
-        }).join("");
+        body.innerHTML = rows.map(r => `<tr>
+          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+          <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+          <td><span class="pill pill-amber">${r.streak}D</span></td>
+          <td>${r.rvol.toFixed(1)}x <span style="color:var(--muted)">/ ${r.peak_rvol.toFixed(1)}x</span></td>
+          <td class="entry-col">${fmtNum(r.entry_above)}</td>
+          <td class="sl-col">${fmtNum(r.sl_below)}</td>
+          <td>${r.sl_pct.toFixed(1)}%</td>
+        </tr>`).join("");
       } else if (currentTab === "trig") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
-          <th onclick="setSort('mcap_cr')">MCap (Cr)</th>
-          <th onclick="setSort('trigger_high')">Prev Red High</th>
-          <th onclick="setSort('today_high')">Today High</th>
-          <th onclick="setSort('today_close')">Today Close</th>
+          <th onclick="setSort('mcap_cr')">Market Cap</th>
+          <th onclick="setSort('trigger_high')">Red High</th>
+          <th onclick="setSort('today_close')">Close</th>
           <th onclick="setSort('chg_pct')">Day Chg</th>
-          <th onclick="setSort('rvol')">Today RVOL</th>
+          <th onclick="setSort('rvol')">RVOL</th>
           <th onclick="setSort('streak')">Streak</th>
-          <th onclick="setSort('turnover_cr')">Turn (Cr)</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="9" class="empty">No previous-session Red-Pause setups triggered green today.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="7" class="empty">No triggered follow-throughs match these filters.</td></tr>`;
           return;
         }
-        body.innerHTML = rows.map(r => {
-          const star = r.mcap_cr <= 20000 ? `<span class="star" title="High-Edge Mid/Small-Cap">&#9733;</span>` : "";
-          return `<tr>
-            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${star}</td>
-            <td>&#8377;${fmtInt(r.mcap_cr)}</td>
-            <td>${fmtNum(r.trigger_high)}</td>
-            <td>${fmtNum(r.today_high)}</td>
-            <td><strong>${fmtNum(r.today_close)}</strong></td>
-            <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
-            <td><span class="pill pill-purple">${r.rvol.toFixed(2)}x</span></td>
-            <td><strong>${r.streak}D</strong></td>
-            <td>${fmtNum(r.turnover_cr)}</td>
-          </tr>`;
-        }).join("");
+        body.innerHTML = rows.map(r => `<tr>
+          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+          <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+          <td>${fmtNum(r.trigger_high)}</td>
+          <td><strong>${fmtNum(r.today_close)}</strong></td>
+          <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
+          <td><span class="pill pill-purple">${r.rvol.toFixed(1)}x</span></td>
+          <td>${r.streak}D</td>
+        </tr>`).join("");
       } else {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
-          <th onclick="setSort('mcap_cr')">MCap (Cr)</th>
+          <th onclick="setSort('mcap_cr')">Market Cap</th>
           <th onclick="setSort('close')">Close</th>
           <th onclick="setSort('chg_pct')">Day Chg</th>
           <th onclick="setSort('rvol')">100D RVOL</th>
           <th onclick="setSort('streak')">Streak</th>
-          <th onclick="setSort('turnover_cr')">Turn (Cr)</th>
-          <th onclick="setSort('high')">High / Low</th>
+          <th onclick="setSort('turnover_cr')">Turnover</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="8" class="empty">No matching stocks.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="7" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
           return;
         }
-        body.innerHTML = rows.map(r => {
-          const star = r.mcap_cr <= 20000 ? `<span class="star" title="High-Edge Mid/Small-Cap">&#9733;</span>` : "";
-          return `<tr>
-            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${star}</td>
-            <td>&#8377;${fmtInt(r.mcap_cr)}</td>
-            <td>${fmtNum(r.close)}</td>
-            <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
-            <td><span class="pill pill-green">${r.rvol.toFixed(2)}x</span></td>
-            <td><strong>${r.streak}D</strong></td>
-            <td>${fmtNum(r.turnover_cr)}</td>
-            <td>${fmtNum(r.high)} / ${fmtNum(r.low)}</td>
-          </tr>`;
-        }).join("");
+        body.innerHTML = rows.map(r => `<tr>
+          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+          <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+          <td>${fmtNum(r.close)}</td>
+          <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
+          <td><span class="pill pill-green">${r.rvol.toFixed(1)}x</span></td>
+          <td><strong>${r.streak}D</strong></td>
+          <td>&#8377;${fmtNum(r.turnover_cr)} Cr</td>
+        </tr>`).join("");
       }
     }
 
@@ -479,17 +566,15 @@
         const res = await fetch("data/latest.json?t=" + Date.now());
         DATA = await res.json();
         document.getElementById("metaBox").innerHTML =
-          `Trade Date: <strong>${DATA.trade_date_display}</strong> &bull; Updated: ${DATA.updated_ist}`;
-        document.getElementById("statRedCount").textContent = DATA.stats.red_pause_count;
-        document.getElementById("statMidSmall").textContent = DATA.stats.red_pause_mid_small;
-        document.getElementById("statTriggered").textContent = DATA.stats.triggered_today_count;
-        document.getElementById("statPosCount").textContent = DATA.stats.positive_green_count;
-        document.getElementById("statRvol2x").textContent = DATA.stats.positive_rvol2x_count;
+          `Date: <strong>${DATA.trade_date_display}</strong> &bull; ${DATA.updated_ist}`;
+        document.getElementById("cntRed").textContent = DATA.stats.red_pause_count;
+        document.getElementById("cntTrig").textContent = DATA.stats.triggered_today_count;
+        document.getElementById("cntPos").textContent = DATA.stats.positive_green_count;
         renderFocusCards();
         renderTable();
       } catch (err) {
         document.getElementById("tableBody").innerHTML =
-          `<tr><td colspan="10" class="empty">Could not load data/latest.json. Run <code>python3 build_web_data.py</code> first.</td></tr>`;
+          `<tr><td colspan="7" class="empty">Could not load data/latest.json.</td></tr>`;
       }
     }
     init();

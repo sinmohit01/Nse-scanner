@@ -19,21 +19,68 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Set
 
 import config
-from ohlcv_fetcher import load_cached_bars
+from ohlcv_fetcher import YF_HEADERS, _build_ssl_context, load_cached_bars
 from run_daily_scan import build_red_pause_watchlist
 from rvol_screener import MCAP_OHLCV_DIR, _rvol, fetch_mcap_universe, run_screener
 
 DOCS_DATA_DIR = config.BASE_DIR / "docs" / "data"
+INDICES_DIR = config.DATA_DIR / "indices"
 IST = timezone(timedelta(hours=5, minutes=30))
+
+NSE_INDEX_URLS = {
+    "NIFTY50": "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
+    "NIFTY100": "https://nsearchives.nseindia.com/content/indices/ind_nifty100list.csv",
+    "NIFTY200": "https://nsearchives.nseindia.com/content/indices/ind_nifty200list.csv",
+    "NIFTY500": "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv",
+}
+
+
+def load_nifty_indices(force_refresh: bool = False) -> Dict[str, Set[str]]:
+    """Download & cache official NSE Nifty 50/100/200/500 constituent symbol sets."""
+    INDICES_DIR.mkdir(parents=True, exist_ok=True)
+    ctx = _build_ssl_context()
+    index_sets: Dict[str, Set[str]] = {}
+
+    for key, url in NSE_INDEX_URLS.items():
+        cache_file = INDICES_DIR / f"{key.lower()}.csv"
+        syms: Set[str] = set()
+
+        if force_refresh or not cache_file.exists():
+            try:
+                req = urllib.request.Request(url, headers=YF_HEADERS)
+                with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                    raw = resp.read().decode("utf-8-sig", errors="replace")
+                if "Symbol" in raw or "SYMBOL" in raw:
+                    cache_file.write_text(raw, encoding="utf-8")
+            except Exception:
+                pass
+
+        if cache_file.exists():
+            with open(cache_file, "r", encoding="utf-8-sig", errors="replace") as f:
+                for rec in csv.DictReader(f):
+                    sym = (rec.get("Symbol") or rec.get("SYMBOL") or "").strip().upper()
+                    if sym:
+                        syms.add(sym)
+
+        index_sets[key] = syms
+
+    print("Loaded NSE Indices: " + ", ".join(f"{k}={len(v)}" for k, v in index_sets.items()))
+    return index_sets
+
+
+def _tags_for_symbol(sym: str, index_sets: Dict[str, Set[str]]) -> List[str]:
+    return [k for k in ("NIFTY50", "NIFTY100", "NIFTY200", "NIFTY500") if sym in index_sets.get(k, set())]
 
 
 def _compute_today_follow_throughs(
     latest_dt: date,
+    index_sets: Dict[str, Set[str]],
     min_mcap_cr: float = 1000.0,
 ) -> List[Dict[str, object]]:
     """
@@ -85,6 +132,7 @@ def _compute_today_follow_throughs(
             triggered.append({
                 "symbol": sym,
                 "mcap_cr": round(mc, 1),
+                "indices": _tags_for_symbol(sym, index_sets),
                 "prev_red_date": prev_bar.trade_date.strftime("%d %b"),
                 "trigger_high": trigger_px,
                 "today_close": round(today_bar.close, 2),
@@ -101,6 +149,7 @@ def _compute_today_follow_throughs(
 
 def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> Path:
     DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    index_sets = load_nifty_indices(force_refresh=sync_latest)
 
     # 1. Run Positive + Green 100D RVOL screener
     pos_hits = run_screener(
@@ -116,12 +165,13 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr)
 
     # 3. Compute Previous-Session Red-Pause Follow-Throughs triggered today
-    triggered_today = _compute_today_follow_throughs(latest_dt, min_mcap_cr=min_mcap_cr)
+    triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, min_mcap_cr=min_mcap_cr)
 
     positive_records = [
         {
             "symbol": h.symbol,
             "mcap_cr": round(h.mcap_cr, 1),
+            "indices": _tags_for_symbol(h.symbol, index_sets),
             "close": h.close,
             "chg_pct": h.day_chg_pct,
             "rvol": h.rvol_100,
@@ -137,6 +187,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
         {
             "symbol": h[0],
             "mcap_cr": round(h[1], 1),
+            "indices": _tags_for_symbol(h[0], index_sets),
             "close": round(h[2], 2),
             "rvol": round(h[3], 2),
             "peak_rvol": round(h[4], 2),
