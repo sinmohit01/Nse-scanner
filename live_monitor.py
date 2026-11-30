@@ -1,0 +1,471 @@
+#!/usr/bin/env python3
+"""
+Live Market Data & Red-Pause Breakout Trigger Monitor (9:15 AM - 3:30 PM IST).
+
+Watches all symbols displayed on the website (`docs/data/latest.json`), fetches live
+NSE LTP + Day % Change, detects live Red-Pause High breakouts, sends optional
+Telegram alerts, and writes `docs/data/live_quotes.json` for `docs/index.html`.
+
+Supports TWO live price feeds automatically:
+1. Angel One SmartAPI (Recommended — Real-Time 50-stock batch LTP in <1s, free with account)
+   Set env vars: ANGEL_API_KEY, ANGEL_CLIENT_CODE, ANGEL_PIN, ANGEL_TOTP_SECRET
+2. Yahoo Finance Batch Quote Fallback (No broker login required)
+
+Usage:
+  python3 live_monitor.py --once                       # Single live update (used by GitHub Actions)
+  python3 live_monitor.py --loop --interval 60         # Continuous 1-min live monitor on Mac
+  python3 live_monitor.py --loop --interval 60 --push  # Also auto-push live_quotes.json to GitHub Pages
+  python3 live_monitor.py --init-from-eod              # Seed live_quotes.json from latest EOD close
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import hmac
+import http.cookiejar
+import json
+import os
+import struct
+import subprocess
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Dict, List, Optional, Set, Tuple
+
+import config
+from ohlcv_fetcher import YF_HEADERS, _build_ssl_context
+
+DOCS_DATA_DIR = config.BASE_DIR / "docs" / "data"
+LATEST_JSON = DOCS_DATA_DIR / "latest.json"
+LIVE_QUOTES_JSON = DOCS_DATA_DIR / "live_quotes.json"
+ANGEL_TOKENS_CACHE = config.DATA_DIR / "angel_nse_tokens.json"
+ALERT_STATE_FILE = config.DATA_DIR / "sent_alerts_state.json"
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+# ---------------------------------------------------------------------------
+# Pure-Stdlib TOTP (RFC 6238) so Angel One SmartAPI needs ZERO pip installs
+# ---------------------------------------------------------------------------
+def _generate_totp(secret: str, interval: int = 30) -> str:
+    s = secret.strip().replace(" ", "").upper()
+    pad = "=" * ((8 - len(s) % 8) % 8)
+    key = base64.b32decode(s + pad)
+    counter = int(time.time() // interval)
+    msg = struct.pack(">Q", counter)
+    digest = hmac.new(key, msg, hashlib.sha1).digest()
+    offset = digest[-1] & 0x0F
+    code = (struct.unpack(">I", digest[offset : offset + 4])[0] & 0x7FFFFFFF) % 1_000_000
+    return f"{code:06d}"
+
+
+def _send_telegram(text: str) -> bool:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return False
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = json.dumps({
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=10, context=_build_ssl_context()) as resp:
+            return resp.status == 200
+    except Exception as exc:
+        print(f"  [Telegram WARN] {exc}")
+        return False
+
+
+# ---------------------------------------------------------------------------
+# Feed 1: Angel One SmartAPI Batch Market Data (50 symbols per HTTP request!)
+# ---------------------------------------------------------------------------
+class AngelSmartAPIFeed:
+    LOGIN_URL = "https://apiconnect.angelone.in/rest/auth/angelbroking/user/v1/loginByPassword"
+    QUOTE_URL = "https://apiconnect.angelone.in/rest/secure/angelbroking/market/v1/quote/"
+    SCRIP_MASTER_URL = "https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json"
+
+    def __init__(self) -> None:
+        self.api_key = os.environ.get("ANGEL_API_KEY", "").strip()
+        self.client_code = os.environ.get("ANGEL_CLIENT_CODE", "").strip()
+        self.pin = os.environ.get("ANGEL_PIN", "").strip()
+        self.totp_secret = os.environ.get("ANGEL_TOTP_SECRET", "").strip()
+        self.jwt_token: Optional[str] = None
+        self.token_map: Dict[str, str] = {}
+
+    @property
+    def is_configured(self) -> bool:
+        return bool(self.api_key and self.client_code and self.pin and self.totp_secret)
+
+    def _headers(self) -> Dict[str, str]:
+        h = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "X-UserType": "USER",
+            "X-SourceID": "WEB",
+            "X-ClientLocalIP": "127.0.0.1",
+            "X-ClientPublicIP": "127.0.0.1",
+            "X-MACAddress": "00:00:00:00:00:00",
+            "X-PrivateKey": self.api_key,
+        }
+        if self.jwt_token:
+            h["Authorization"] = f"Bearer {self.jwt_token}"
+        return h
+
+    def login(self) -> bool:
+        if not self.is_configured:
+            return False
+        body = json.dumps({
+            "clientcode": self.client_code,
+            "password": self.pin,
+            "totp": _generate_totp(self.totp_secret),
+        }).encode("utf-8")
+        req = urllib.request.Request(self.LOGIN_URL, data=body, headers=self._headers())
+        try:
+            with urllib.request.urlopen(req, timeout=15, context=_build_ssl_context()) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if data.get("status") and data.get("data", {}).get("jwtToken"):
+                self.jwt_token = data["data"]["jwtToken"]
+                return True
+            print(f"  [AngelOne Login Failed] {data.get('message')}")
+        except Exception as exc:
+            print(f"  [AngelOne Login ERR] {exc}")
+        return False
+
+    def _load_token_map(self) -> Dict[str, str]:
+        if self.token_map:
+            return self.token_map
+        if ANGEL_TOKENS_CACHE.exists():
+            age_hours = (time.time() - ANGEL_TOKENS_CACHE.stat().st_mtime) / 3600.0
+            if age_hours < 24:
+                self.token_map = json.loads(ANGEL_TOKENS_CACHE.read_text(encoding="utf-8"))
+                return self.token_map
+
+        req = urllib.request.Request(self.SCRIP_MASTER_URL, headers=YF_HEADERS)
+        with urllib.request.urlopen(req, timeout=30, context=_build_ssl_context()) as resp:
+            master = json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+        mapping: Dict[str, str] = {}
+        for item in master:
+            if item.get("exch_seg") == "NSE" and str(item.get("symbol", "")).endswith("-EQ"):
+                base_sym = str(item["symbol"])[:-3].upper()
+                mapping[base_sym] = str(item["token"])
+
+        ANGEL_TOKENS_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        ANGEL_TOKENS_CACHE.write_text(json.dumps(mapping), encoding="utf-8")
+        self.token_map = mapping
+        return mapping
+
+    def fetch_quotes(self, symbols: List[str]) -> Dict[str, Dict[str, float]]:
+        if not self.jwt_token and not self.login():
+            return {}
+        tmap = self._load_token_map()
+        rev = {tmap[s]: s for s in symbols if s in tmap}
+        tokens = list(rev.keys())
+        quotes: Dict[str, Dict[str, float]] = {}
+
+        # Angel One allows up to 50 tokens per batch call
+        for i in range(0, len(tokens), 50):
+            batch = tokens[i : i + 50]
+            body = json.dumps({
+                "mode": "FULL",
+                "exchangeTokens": {"NSE": batch},
+            }).encode("utf-8")
+            req = urllib.request.Request(self.QUOTE_URL, data=body, headers=self._headers())
+            try:
+                with urllib.request.urlopen(req, timeout=15, context=_build_ssl_context()) as resp:
+                    res = json.loads(resp.read().decode("utf-8"))
+                fetched = (res.get("data") or {}).get("fetched") or []
+                for item in fetched:
+                    tok = str(item.get("symbolToken", ""))
+                    sym = rev.get(tok)
+                    if not sym:
+                        continue
+                    ltp = float(item.get("ltp") or 0)
+                    prev_c = float(item.get("close") or 0)
+                    if ltp <= 0:
+                        continue
+                    chg_pct = ((ltp - prev_c) / prev_c * 100.0) if prev_c > 0 else float(item.get("percentChange") or 0)
+                    quotes[sym] = {
+                        "ltp": round(ltp, 2),
+                        "open": round(float(item.get("open") or ltp), 2),
+                        "high": round(float(item.get("high") or ltp), 2),
+                        "low": round(float(item.get("low") or ltp), 2),
+                        "prev_close": round(prev_c or ltp, 2),
+                        "chg_pct": round(chg_pct, 2),
+                        "volume": int(item.get("tradeVolume") or 0),
+                    }
+            except Exception as exc:
+                print(f"  [AngelOne Batch ERR] {exc}")
+            time.sleep(0.25)
+
+        return quotes
+
+
+# ---------------------------------------------------------------------------
+# Feed 2: Free Yahoo Finance Batch Quotes Fallback (No broker login needed)
+# ---------------------------------------------------------------------------
+def fetch_yahoo_batch_quotes(symbols: List[str]) -> Dict[str, Dict[str, float]]:
+    ctx = _build_ssl_context()
+    cj = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(cj),
+        urllib.request.HTTPSHandler(context=ctx),
+    )
+    try:
+        opener.open(urllib.request.Request("https://fc.yahoo.com", headers=YF_HEADERS), timeout=8)
+    except Exception:
+        pass
+
+    crumb = ""
+    try:
+        with opener.open(
+            urllib.request.Request("https://query1.finance.yahoo.com/v1/test/getcrumb", headers=YF_HEADERS),
+            timeout=8,
+        ) as resp:
+            c = resp.read().decode("utf-8", errors="ignore").strip()
+            if c and "<" not in c:
+                crumb = c
+    except Exception:
+        pass
+
+    quotes: Dict[str, Dict[str, float]] = {}
+    crumb_q = f"&crumb={urllib.parse.quote(crumb)}" if crumb else ""
+
+    for i in range(0, len(symbols), 40):
+        batch = symbols[i : i + 40]
+        tickers = ",".join(f"{s}.NS" for s in batch)
+        url = f"https://query1.finance.yahoo.com/v7/finance/quote?symbols={urllib.parse.quote(tickers)}{crumb_q}"
+        try:
+            with opener.open(urllib.request.Request(url, headers=YF_HEADERS), timeout=12) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            for item in (data.get("quoteResponse") or {}).get("result") or []:
+                raw_sym = str(item.get("symbol", "")).upper()
+                sym = raw_sym[:-3] if raw_sym.endswith(".NS") else raw_sym
+                ltp = float(item.get("regularMarketPrice") or 0)
+                if ltp <= 0:
+                    continue
+                prev_c = float(item.get("regularMarketPreviousClose") or ltp)
+                chg_pct = float(item.get("regularMarketChangePercent") or 0)
+                quotes[sym] = {
+                    "ltp": round(ltp, 2),
+                    "open": round(float(item.get("regularMarketOpen") or ltp), 2),
+                    "high": round(float(item.get("regularMarketDayHigh") or ltp), 2),
+                    "low": round(float(item.get("regularMarketDayLow") or ltp), 2),
+                    "prev_close": round(prev_c, 2),
+                    "chg_pct": round(chg_pct, 2),
+                    "volume": int(item.get("regularMarketVolume") or 0),
+                }
+        except Exception as exc:
+            print(f"  [Yahoo Batch WARN] {exc}")
+        time.sleep(0.3)
+
+    return quotes
+
+
+def _load_sent_alerts(today_str: str) -> Set[str]:
+    if not ALERT_STATE_FILE.exists():
+        return set()
+    try:
+        d = json.loads(ALERT_STATE_FILE.read_text(encoding="utf-8"))
+        if d.get("date") == today_str:
+            return set(d.get("symbols") or [])
+    except Exception:
+        pass
+    return set()
+
+
+def _save_sent_alerts(today_str: str, syms: Set[str]) -> None:
+    ALERT_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    ALERT_STATE_FILE.write_text(
+        json.dumps({"date": today_str, "symbols": sorted(syms)}, indent=2),
+        encoding="utf-8",
+    )
+
+
+def _is_market_hours(now_ist: datetime) -> bool:
+    if now_ist.weekday() >= 5:
+        return False
+    hm = now_ist.hour * 60 + now_ist.minute
+    return (9 * 60 + 15) <= hm <= (15 * 60 + 35)
+
+
+def run_once(
+    angel: AngelSmartAPIFeed,
+    init_from_eod: bool = False,
+    auto_push: bool = False,
+) -> Dict[str, object]:
+    if not LATEST_JSON.exists():
+        raise FileNotFoundError(f"Missing {LATEST_JSON}. Run `python3 build_web_data.py` first.")
+
+    latest = json.loads(LATEST_JSON.read_text(encoding="utf-8"))
+    red_pause = latest.get("red_pause") or []
+    triggered_prev = latest.get("triggered_today") or []
+    positive = latest.get("positive_green") or []
+
+    # Collect unique symbols displayed on the website
+    all_syms: List[str] = []
+    seen: Set[str] = set()
+    for bucket in (red_pause, triggered_prev, positive):
+        for r in bucket:
+            s = r["symbol"]
+            if s not in seen:
+                seen.add(s)
+                all_syms.append(s)
+
+    now_ist = datetime.now(IST)
+    today_str = now_ist.strftime("%Y-%m-%d")
+
+    if init_from_eod:
+        source_name = "EOD_CLOSE"
+        quotes = {}
+        for bucket in (red_pause, positive):
+            for r in bucket:
+                quotes[r["symbol"]] = {
+                    "ltp": r["close"],
+                    "open": r["close"],
+                    "high": r.get("high", r["close"]),
+                    "low": r.get("low", r["close"]),
+                    "prev_close": r["close"],
+                    "chg_pct": r.get("chg_pct", 0.0),
+                    "volume": 0,
+                }
+        for r in triggered_prev:
+            if r["symbol"] not in quotes:
+                quotes[r["symbol"]] = {
+                    "ltp": r["today_close"],
+                    "open": r["today_close"],
+                    "high": r["today_high"],
+                    "low": r["today_close"],
+                    "prev_close": r["today_close"],
+                    "chg_pct": r["chg_pct"],
+                    "volume": 0,
+                }
+    else:
+        source_name = "NONE"
+        quotes = {}
+        if angel.is_configured:
+            quotes = angel.fetch_quotes(all_syms)
+            if quotes:
+                source_name = "ANGEL_ONE_LIVE"
+        if not quotes:
+            quotes = fetch_yahoo_batch_quotes(all_syms)
+            if quotes:
+                source_name = "YAHOO_LIVE"
+
+    # Evaluate Live Red-Pause Breakout Triggers
+    sent_alerts = _load_sent_alerts(today_str)
+    live_triggers: List[Dict[str, object]] = []
+
+    for r in red_pause:
+        sym = r["symbol"]
+        q = quotes.get(sym)
+        if not q:
+            continue
+        ltp = q["ltp"]
+        entry = r["entry_above"]
+        sl = r["sl_below"]
+        open_px = q.get("open", ltp)
+        gap_above_entry = ((open_px - entry) / entry * 100.0) if entry > 0 else 0.0
+
+        is_triggered = (not init_from_eod) and (ltp >= entry) and (gap_above_entry <= 5.0)
+        is_sl_hit = (not init_from_eod) and (ltp <= sl)
+        q["live_status"] = "TRIGGERED" if is_triggered else ("SL_BREACHED" if is_sl_hit else "WATCHING")
+
+        if is_triggered:
+            live_triggers.append({
+                "symbol": sym,
+                "mcap_cr": r["mcap_cr"],
+                "ltp": ltp,
+                "entry_above": entry,
+                "sl_below": sl,
+                "sl_pct": r["sl_pct"],
+                "chg_pct": q["chg_pct"],
+                "triggered_at": now_ist.strftime("%I:%M %p IST"),
+            })
+            if sym not in sent_alerts:
+                cap_label = "Mid/Small-Cap" if r["mcap_cr"] <= 20000 else "Large-Cap"
+                msg = (
+                    f"<b>LIVE BREAKOUT TRIGGERED: {sym}</b> ({cap_label})\n"
+                    f"LTP: Rs {ltp:.2f} ({q['chg_pct']:+.2f}%)\n"
+                    f"Entry Level: &gt; Rs {entry:.2f}\n"
+                    f"Stop Loss: &lt; Rs {sl:.2f} ({r['sl_pct']:.1f}%)\n"
+                    f"Chart: https://www.tradingview.com/chart/?symbol=NSE%3A{sym}"
+                )
+                if _send_telegram(msg):
+                    sent_alerts.add(sym)
+
+    _save_sent_alerts(today_str, sent_alerts)
+
+    payload = {
+        "updated_ist": now_ist.strftime("%d %b %Y, %I:%M:%S %p IST"),
+        "is_market_live": (not init_from_eod) and _is_market_hours(now_ist) and bool(quotes),
+        "source": source_name,
+        "quoted_count": len(quotes),
+        "total_watched": len(all_syms),
+        "live_triggers_count": len(live_triggers),
+        "live_triggers": live_triggers,
+        "quotes": quotes,
+    }
+
+    LIVE_QUOTES_JSON.parent.mkdir(parents=True, exist_ok=True)
+    LIVE_QUOTES_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(
+        f"[{payload['updated_ist']}] Source={source_name} | Quoted={len(quotes)}/{len(all_syms)} | "
+        f"Live Triggers={len(live_triggers)}"
+    )
+
+    if auto_push and quotes:
+        try:
+            subprocess.run(["git", "add", "docs/data/live_quotes.json"], cwd=config.BASE_DIR, check=False)
+            diff = subprocess.run(["git", "diff", "--staged", "--quiet"], cwd=config.BASE_DIR, check=False)
+            if diff.returncode != 0:
+                subprocess.run(
+                    ["git", "commit", "-m", f"Live quotes update {now_ist.strftime('%H:%M IST')}"],
+                    cwd=config.BASE_DIR,
+                    check=False,
+                )
+                subprocess.run(["git", "push"], cwd=config.BASE_DIR, check=False)
+        except Exception as exc:
+            print(f"  [Git Push WARN] {exc}")
+
+    return payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Live NSE Quote & Red-Pause Trigger Monitor")
+    parser.add_argument("--once", action="store_true", help="Run one live quote update and exit")
+    parser.add_argument("--loop", action="store_true", help="Run continuously during market hours")
+    parser.add_argument("--interval", type=int, default=60, help="Refresh interval in seconds for --loop")
+    parser.add_argument("--push", action="store_true", help="Auto git-push live_quotes.json on updates")
+    parser.add_argument("--init-from-eod", action="store_true", help="Initialize live_quotes.json from EOD closes")
+    args = parser.parse_args()
+
+    angel = AngelSmartAPIFeed()
+
+    if args.init_from_eod or args.once or not args.loop:
+        run_once(angel, init_from_eod=args.init_from_eod, auto_push=args.push)
+        return
+
+    print(f"Starting continuous live monitor (every {args.interval}s during 9:15 AM - 3:30 PM IST)...")
+    while True:
+        now_ist = datetime.now(IST)
+        if _is_market_hours(now_ist):
+            try:
+                run_once(angel, init_from_eod=False, auto_push=args.push)
+            except Exception as exc:
+                print(f"  [Loop ERR] {exc}")
+        else:
+            print(f"[{now_ist.strftime('%I:%M %p IST')}] Market closed. Waiting...")
+        time.sleep(max(15, args.interval))
+
+
+if __name__ == "__main__":
+    main()

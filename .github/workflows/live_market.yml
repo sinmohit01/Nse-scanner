@@ -1,0 +1,42 @@
+name: Live Market Quotes & Breakout Triggers
+
+on:
+  schedule:
+    # Runs every 15 minutes during NSE market hours: 03:45-10:00 UTC = 09:15-15:30 IST (Mon-Fri)
+    - cron: "*/15 4-9 * * 1-5"
+    - cron: "15,30 3 * * 1-5"
+    - cron: "0 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  live-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live quotes and check Red-Pause breakout triggers
+        env:
+          ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
+          ANGEL_CLIENT_CODE: ${{ secrets.ANGEL_CLIENT_CODE }}
+          ANGEL_PIN: ${{ secrets.ANGEL_PIN }}
+          ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 live_monitor.py --once
+
+      - name: Push updated live quotes to GitHub Pages
+        run: |
+          git config user.name "NSE Live Bot"
+          git config user.email "actions@github.com"
+          git add docs/data/live_quotes.json
+          git diff --staged --quiet || git commit -m "Live NSE quotes ($(date -u +'%H:%M UTC'))"
+          git push

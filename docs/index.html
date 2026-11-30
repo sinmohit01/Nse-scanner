@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE 100D RVOL Screener</title>
+  <title>NSE 100D RVOL Live Screener</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -13,13 +13,14 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-bg: rgba(16, 185, 129, 0.16);
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
       --purple: #a78bfa;
       --purple-bg: rgba(167, 139, 250, 0.14);
       --blue: #3b82f6;
       --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,7 +30,7 @@
       line-height: 1.5;
       padding: 20px;
     }
-    .container { max-width: 1140px; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -43,80 +44,80 @@
     }
     h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
     .subtitle { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+    }
+    .live-pill.on { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .live-pill.on .dot { background: var(--green); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
     .badge-date {
       background: var(--card);
       border: 1px solid var(--border);
       padding: 7px 13px;
       border-radius: 9px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
     .badge-date strong { color: var(--text); }
 
-    /* Clean 3-Tab Navigation */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+    .live-banner {
+      display: none;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
     }
+    .live-banner-title { font-size: 0.86rem; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.15s;
     }
     .tab-btn .cnt {
       background: rgba(255,255,255,0.08);
       padding: 1px 7px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
-    .tab-btn.active {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
-    }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
     .tab-btn.active .cnt { background: rgba(255,255,255,0.22); }
 
-    /* Dedicated Clean Filter Panel */
     .filter-panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .filter-label {
-      font-size: 0.76rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
-    }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
     .seg-group {
       display: inline-flex;
       background: var(--bg);
@@ -136,10 +137,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .seg-btn.active {
-      background: var(--blue);
-      color: #fff;
-    }
+    .seg-btn.active { background: var(--blue); color: #fff; }
     select, .search-input {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -148,7 +146,7 @@
       border-radius: 8px;
       font-size: 0.84rem;
     }
-    .search-input { width: 160px; }
+    .search-input { width: 155px; }
     .chip {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -159,65 +157,20 @@
       cursor: pointer;
       user-select: none;
     }
-    .chip.active {
-      background: var(--green-bg);
-      color: var(--green);
-      border-color: var(--green);
-    }
-    .reset-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.8rem;
-      cursor: pointer;
-      text-decoration: underline;
-    }
+    .chip.active { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+    .reset-btn { background: transparent; border: none; color: var(--muted); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
     .reset-btn:hover { color: var(--text); }
 
-    .meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .meta-bar strong { color: var(--text); }
-    .dl-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      text-decoration: none;
-    }
-    .dl-btn:hover { background: var(--card-hover); }
-
-    /* Optional Collapsible Focus Picks */
     details.focus-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       margin-bottom: 14px;
     }
-    details.focus-box summary {
-      cursor: pointer;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--amber);
-      user-select: none;
-    }
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .focus-sub { font-size: 0.76rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    details.focus-box summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--amber); user-select: none; }
+    .focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 10px; }
+    .focus-sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     .focus-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .focus-pill {
       display: inline-flex;
@@ -236,50 +189,55 @@
     .focus-pill .hi-g { color: var(--green); font-size: 0.73rem; }
     .focus-pill .hi-a { color: var(--amber); font-size: 0.73rem; }
 
-    /* Clean Table */
-    .table-wrap {
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .meta-bar strong { color: var(--text); }
+    .dl-btn {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow-x: auto;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      text-decoration: none;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .dl-btn:hover { background: var(--card-hover); }
+
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 11px 13px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th:first-child, td:first-child { text-align: left; }
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      user-select: none;
-    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; user-select: none; }
     th:hover { color: var(--text); }
     tbody tr:hover { background: var(--card-hover); }
+    tr.row-triggered { background: rgba(16, 185, 129, 0.08); }
     .sym-link { color: #60a5fa; font-weight: 700; text-decoration: none; }
     .sym-link:hover { text-decoration: underline; }
     .idx-tag {
       display: inline-block;
-      margin-left: 6px;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 0.68rem;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.67rem;
       font-weight: 600;
       background: rgba(59, 130, 246, 0.16);
       color: #93c5fd;
     }
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
     .pill-green { background: var(--green-bg); color: var(--green); }
     .pill-amber { background: var(--amber-bg); color: var(--amber); }
     .pill-purple { background: var(--purple-bg); color: var(--purple); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
     .pos { color: var(--green); font-weight: 600; }
+    .neg { color: var(--red); font-weight: 600; }
     .sl-col { color: var(--red); font-weight: 600; }
     .entry-col { color: #38bdf8; font-weight: 700; }
     .empty { text-align: center; padding: 36px; color: var(--muted); }
@@ -290,11 +248,19 @@
   <div class="container">
     <header>
       <div>
-        <h1>NSE 100D Relative Volume Screener</h1>
-        <div class="subtitle">Official NSE Bhavcopy &bull; Nifty 50 / 100 / 200 / 500 &amp; Market Cap Filters</div>
+        <h1>NSE 100D Relative Volume Live Screener</h1>
+        <div class="subtitle">Nifty 50 / 100 / 200 / 500 &bull; Market Cap Filters &bull; Live LTP &amp; Breakout Triggers</div>
       </div>
-      <div class="badge-date" id="metaBox">Loading...</div>
+      <div class="header-right">
+        <span class="live-pill" id="liveBadge"><span class="dot"></span><span id="liveText">EOD</span></span>
+        <div class="badge-date" id="metaBox">Loading...</div>
+      </div>
     </header>
+
+    <div class="live-banner" id="liveBanner">
+      <div class="live-banner-title">LIVE RED-PAUSE BREAKOUTS TRIGGERED NOW</div>
+      <div class="focus-pills" id="liveBannerPills"></div>
+    </div>
 
     <div class="tabs">
       <button class="tab-btn active" id="tabRed" onclick="switchTab('red')">
@@ -336,6 +302,7 @@
 
       <div class="filter-row">
         <input class="search-input" id="searchInput" type="text" placeholder="Search symbol..." oninput="renderTable()" />
+        <span class="chip" id="chipLiveTrig" onclick="toggleChip('liveTrig')">Live Triggered Only</span>
         <span class="chip" id="chipRvol2x" onclick="toggleChip('rvol2x')">RVOL &ge; 2x</span>
         <span class="chip" id="chipStreak3" onclick="toggleChip('streak3')">Streak &ge; 3D</span>
         <span class="chip" id="chipTightSl" onclick="toggleChip('tightSl')">SL &lt; 5%</span>
@@ -359,7 +326,10 @@
 
     <div class="meta-bar">
       <div id="rowCountText">Showing 0 stocks</div>
-      <a class="dl-btn" id="dlCsv" href="data/red_pause_latest.csv" download>Download CSV</a>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span id="liveStamp" style="font-size:0.78rem"></span>
+        <a class="dl-btn" id="dlCsv" href="data/red_pause_latest.csv" download>Download CSV</a>
+      </div>
     </div>
 
     <div class="table-wrap">
@@ -372,15 +342,16 @@
     </div>
 
     <footer>
-      Auto-updated Mon–Fri ~7:00 PM IST &bull; Click any symbol to open TradingView NSE chart
+      Auto-refreshes live quotes every 30s &bull; EOD scan Mon–Fri ~7:00 PM IST &bull; Click any symbol for TradingView chart
     </footer>
   </div>
 
   <script>
     let DATA = null;
+    let LIVE = { quotes: {}, live_triggers: [], is_market_live: false, updated_ist: "" };
     let currentTab = "red";
     let activeIndex = "ALL";
-    let chips = { rvol2x: false, streak3: false, tightSl: false };
+    let chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false };
     let sortKey = "streak";
     let sortDir = -1;
 
@@ -390,8 +361,23 @@
 
     function topIndexBadge(indices) {
       if (!indices || !indices.length) return "";
-      const label = indices[0].replace("NIFTY", "N");
-      return `<span class="idx-tag">${label}</span>`;
+      return `<span class="idx-tag">${indices[0].replace("NIFTY", "N")}</span>`;
+    }
+
+    function liveCell(sym, fallbackClose) {
+      const q = (LIVE.quotes || {})[sym];
+      if (!q) return `<span>${fmtNum(fallbackClose)}</span>`;
+      const cls = q.chg_pct >= 0 ? "pos" : "neg";
+      const sign = q.chg_pct >= 0 ? "+" : "";
+      return `<strong>${fmtNum(q.ltp)}</strong> <span class="${cls}" style="font-size:0.78rem">(${sign}${q.chg_pct.toFixed(2)}%)</span>`;
+    }
+
+    function liveStatusBadge(sym) {
+      const q = (LIVE.quotes || {})[sym];
+      if (!q || !q.live_status) return `<span style="color:var(--muted);font-size:0.76rem">Watching</span>`;
+      if (q.live_status === "TRIGGERED") return `<span class="pill pill-green">LIVE TRIGGERED</span>`;
+      if (q.live_status === "SL_BREACHED") return `<span class="pill pill-red">SL HIT</span>`;
+      return `<span style="color:var(--muted);font-size:0.76rem">Watching</span>`;
     }
 
     function switchTab(tab) {
@@ -401,6 +387,7 @@
       document.getElementById("tabPos").classList.toggle("active", tab === "pos");
       document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
       document.getElementById("chipTightSl").style.display = tab === "red" ? "inline-block" : "none";
+      document.getElementById("chipLiveTrig").style.display = tab === "red" ? "inline-block" : "none";
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
       sortKey = tab === "trig" ? "chg_pct" : "streak";
       sortDir = -1;
@@ -417,20 +404,18 @@
 
     function toggleChip(key) {
       chips[key] = !chips[key];
-      const map = { rvol2x: "chipRvol2x", streak3: "chipStreak3", tightSl: "chipTightSl" };
+      const map = { liveTrig: "chipLiveTrig", rvol2x: "chipRvol2x", streak3: "chipStreak3", tightSl: "chipTightSl" };
       document.getElementById(map[key]).classList.toggle("active", chips[key]);
       renderTable();
     }
 
     function resetFilters() {
       activeIndex = "ALL";
-      document.querySelectorAll("#indexGroup .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.idx === "ALL");
-      });
+      document.querySelectorAll("#indexGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.idx === "ALL"));
       document.getElementById("mcapSelect").value = "ALL";
       document.getElementById("searchInput").value = "";
-      chips = { rvol2x: false, streak3: false, tightSl: false };
-      ["chipRvol2x", "chipStreak3", "chipTightSl"].forEach(id => document.getElementById(id).classList.remove("active"));
+      chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false };
+      ["chipLiveTrig", "chipRvol2x", "chipStreak3", "chipTightSl"].forEach(id => document.getElementById(id).classList.remove("active"));
       renderTable();
     }
 
@@ -444,6 +429,28 @@
       if (val === "ALL") return true;
       const [lo, hi] = val.split("-").map(Number);
       return mc >= lo && mc <= hi;
+    }
+
+    function renderLiveHeader() {
+      const pill = document.getElementById("liveBadge");
+      const txt = document.getElementById("liveText");
+      const stamp = document.getElementById("liveStamp");
+      pill.classList.toggle("on", Boolean(LIVE.is_market_live));
+      txt.textContent = LIVE.is_market_live ? `LIVE (${LIVE.source === "ANGEL_ONE_LIVE" ? "AngelOne" : "Live"})` : "EOD";
+      stamp.textContent = LIVE.updated_ist ? `Quotes: ${LIVE.updated_ist}` : "";
+
+      const banner = document.getElementById("liveBanner");
+      const pills = document.getElementById("liveBannerPills");
+      const trigs = LIVE.live_triggers || [];
+      if (trigs.length) {
+        banner.style.display = "block";
+        pills.innerHTML = trigs.map(t => `<a class="focus-pill" href="${tvLink(t.symbol)}" target="_blank" rel="noopener">
+          ${t.symbol} <span class="hi-g">LTP &#8377;${fmtNum(t.ltp)} (+${t.chg_pct.toFixed(1)}%)</span>
+          <span style="color:var(--muted);font-size:0.72rem">SL &#8377;${fmtNum(t.sl_below)}</span>
+        </a>`).join("");
+      } else {
+        banner.style.display = "none";
+      }
     }
 
     function renderFocusCards() {
@@ -474,10 +481,19 @@
         if (chips.rvol2x && r.rvol < 2.0) return false;
         if (chips.streak3 && r.streak < 3) return false;
         if (currentTab === "red" && chips.tightSl && r.sl_pct >= 5.0) return false;
+        if (currentTab === "red" && chips.liveTrig) {
+          const lq = (LIVE.quotes || {})[r.symbol];
+          if (!lq || lq.live_status !== "TRIGGERED") return false;
+        }
         return true;
       });
 
       rows.sort((a, b) => {
+        if (currentTab === "red") {
+          const at = ((LIVE.quotes || {})[a.symbol] || {}).live_status === "TRIGGERED" ? 1 : 0;
+          const bt = ((LIVE.quotes || {})[b.symbol] || {}).live_status === "TRIGGERED" ? 1 : 0;
+          if (at !== bt) return bt - at;
+        }
         const av = a[sortKey], bv = b[sortKey];
         if (typeof av === "string") return av.localeCompare(bv) * sortDir;
         return (av - bv) * sortDir;
@@ -493,32 +509,37 @@
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
           <th onclick="setSort('mcap_cr')">Market Cap</th>
+          <th>Live LTP</th>
+          <th>Live Status</th>
           <th onclick="setSort('streak')">Streak</th>
-          <th onclick="setSort('rvol')">RVOL / Peak</th>
           <th onclick="setSort('entry_above')">Entry &gt; High</th>
           <th onclick="setSort('sl_below')">SL &lt; Low</th>
           <th onclick="setSort('sl_pct')">SL %</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="7" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="8" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
           return;
         }
-        body.innerHTML = rows.map(r => `<tr>
-          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
-          <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
-          <td><span class="pill pill-amber">${r.streak}D</span></td>
-          <td>${r.rvol.toFixed(1)}x <span style="color:var(--muted)">/ ${r.peak_rvol.toFixed(1)}x</span></td>
-          <td class="entry-col">${fmtNum(r.entry_above)}</td>
-          <td class="sl-col">${fmtNum(r.sl_below)}</td>
-          <td>${r.sl_pct.toFixed(1)}%</td>
-        </tr>`).join("");
+        body.innerHTML = rows.map(r => {
+          const isTrg = ((LIVE.quotes || {})[r.symbol] || {}).live_status === "TRIGGERED";
+          return `<tr class="${isTrg ? "row-triggered" : ""}">
+            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+            <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+            <td>${liveCell(r.symbol, r.close)}</td>
+            <td>${liveStatusBadge(r.symbol)}</td>
+            <td><span class="pill pill-amber">${r.streak}D</span></td>
+            <td class="entry-col">${fmtNum(r.entry_above)}</td>
+            <td class="sl-col">${fmtNum(r.sl_below)}</td>
+            <td>${r.sl_pct.toFixed(1)}%</td>
+          </tr>`;
+        }).join("");
       } else if (currentTab === "trig") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
           <th onclick="setSort('mcap_cr')">Market Cap</th>
+          <th>Live LTP</th>
           <th onclick="setSort('trigger_high')">Red High</th>
-          <th onclick="setSort('today_close')">Close</th>
-          <th onclick="setSort('chg_pct')">Day Chg</th>
+          <th onclick="setSort('chg_pct')">EOD Chg</th>
           <th onclick="setSort('rvol')">RVOL</th>
           <th onclick="setSort('streak')">Streak</th>
         </tr>`;
@@ -529,8 +550,8 @@
         body.innerHTML = rows.map(r => `<tr>
           <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
           <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+          <td>${liveCell(r.symbol, r.today_close)}</td>
           <td>${fmtNum(r.trigger_high)}</td>
-          <td><strong>${fmtNum(r.today_close)}</strong></td>
           <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
           <td><span class="pill pill-purple">${r.rvol.toFixed(1)}x</span></td>
           <td>${r.streak}D</td>
@@ -539,8 +560,8 @@
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
           <th onclick="setSort('mcap_cr')">Market Cap</th>
-          <th onclick="setSort('close')">Close</th>
-          <th onclick="setSort('chg_pct')">Day Chg</th>
+          <th>Live LTP</th>
+          <th onclick="setSort('chg_pct')">EOD Chg</th>
           <th onclick="setSort('rvol')">100D RVOL</th>
           <th onclick="setSort('streak')">Streak</th>
           <th onclick="setSort('turnover_cr')">Turnover</th>
@@ -552,7 +573,7 @@
         body.innerHTML = rows.map(r => `<tr>
           <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
           <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
-          <td>${fmtNum(r.close)}</td>
+          <td>${liveCell(r.symbol, r.close)}</td>
           <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
           <td><span class="pill pill-green">${r.rvol.toFixed(1)}x</span></td>
           <td><strong>${r.streak}D</strong></td>
@@ -561,20 +582,33 @@
       }
     }
 
+    async function refreshLiveQuotes() {
+      try {
+        const res = await fetch("data/live_quotes.json?t=" + Date.now());
+        if (res.ok) {
+          LIVE = await res.json();
+          renderLiveHeader();
+          renderTable();
+        }
+      } catch (e) {}
+    }
+
     async function init() {
       try {
         const res = await fetch("data/latest.json?t=" + Date.now());
         DATA = await res.json();
         document.getElementById("metaBox").innerHTML =
-          `Date: <strong>${DATA.trade_date_display}</strong> &bull; ${DATA.updated_ist}`;
+          `EOD: <strong>${DATA.trade_date_display}</strong>`;
         document.getElementById("cntRed").textContent = DATA.stats.red_pause_count;
         document.getElementById("cntTrig").textContent = DATA.stats.triggered_today_count;
         document.getElementById("cntPos").textContent = DATA.stats.positive_green_count;
         renderFocusCards();
+        await refreshLiveQuotes();
         renderTable();
+        setInterval(refreshLiveQuotes, 30000);
       } catch (err) {
         document.getElementById("tableBody").innerHTML =
-          `<tr><td colspan="7" class="empty">Could not load data/latest.json.</td></tr>`;
+          `<tr><td colspan="8" class="empty">Could not load data/latest.json.</td></tr>`;
       }
     }
     init();
