@@ -120,6 +120,16 @@ def fetch_mcap_universe(
         cur -= timedelta(days=1)
 
     if not rows_found:
+        if MCAP_CSV_PATH.exists():
+            out_cached: Dict[str, float] = {}
+            with open(MCAP_CSV_PATH, "r", encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    sym = (r.get("Symbol") or "").strip().upper()
+                    mc = _parse_float(r.get("Market_Cap_Cr") or "0")
+                    if sym and mc > min_mcap_cr:
+                        out_cached[sym] = mc
+            if out_cached:
+                return out_cached
         raise RuntimeError(
             "Could not download official NSE PRddmmyy.zip (MCAP report) from nsearchives.nseindia.com."
         )
