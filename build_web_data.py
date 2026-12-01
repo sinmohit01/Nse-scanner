@@ -250,58 +250,82 @@ def _compute_today_follow_throughs(
     index_sets: Dict[str, Set[str]],
     w52_map: Dict[str, Tuple[float, str]],
     mcap_map: Dict[str, float],
+    max_pause_age: int = 3,
 ) -> List[Dict[str, object]]:
     triggered: List[Dict[str, object]] = []
     for sym, mc in mcap_map.items():
         bars = load_cached_bars(sym, MCAP_OHLCV_DIR)
-        if len(bars) < 26:
+        if len(bars) < 28:
             continue
         today_bar = bars[-1]
-        prev_bar = bars[-2]
-        if today_bar.trade_date != latest_dt or prev_bar.close < 30.0:
+        prev_day = bars[-2]
+        if today_bar.trade_date != latest_dt:
+            continue
+        if not (today_bar.close > today_bar.open and today_bar.close > prev_day.close):
             continue
 
-        rv_prev = _rvol(prev_bar)
-        if not (prev_bar.close < prev_bar.open and rv_prev > 1.0):
-            continue
+        for age in range(1, max_pause_age + 1):
+            red_idx = len(bars) - 1 - age
+            if red_idx < 25:
+                continue
+            red_bar = bars[red_idx]
+            if red_bar.close < 30.0:
+                continue
+            if not (red_bar.close < red_bar.open and _rvol(red_bar) > 1.0):
+                continue
 
-        streak = 0
-        rvols = []
-        prior_greens = 0
-        for idx in range(len(bars) - 2, -1, -1):
-            rv = _rvol(bars[idx])
-            if rv > 1.0:
-                streak += 1
-                rvols.append(rv)
-                if idx < len(bars) - 2 and streak <= 4 and bars[idx].close > bars[idx].open:
-                    prior_greens += 1
-            else:
-                break
+            trigger_px = round(red_bar.high * 1.001, 2)
+            sl_px = round(red_bar.low * 0.997, 2)
+            if today_bar.high < trigger_px:
+                continue
 
-        if streak < 3 or prior_greens == 0 or max(rvols[:5]) < 2.0:
-            continue
+            valid_mid = True
+            for mid_idx in range(red_idx + 1, len(bars) - 1):
+                mb = bars[mid_idx]
+                if mb.high >= trigger_px or mb.close < sl_px or _rvol(mb) <= 1.0:
+                    valid_mid = False
+                    break
+            if not valid_mid:
+                continue
 
-        trigger_px = round(prev_bar.high * 1.001, 2)
-        if today_bar.high >= trigger_px and today_bar.close > today_bar.open and today_bar.close > prev_bar.close:
-            chg_pct = ((today_bar.close - prev_bar.close) / prev_bar.close) * 100.0
+            streak = 0
+            rvols = []
+            prior_greens = 0
+            for idx in range(red_idx, -1, -1):
+                rv = _rvol(bars[idx])
+                if rv > 1.0:
+                    streak += 1
+                    rvols.append(rv)
+                    if idx < red_idx and streak <= 4 and bars[idx].close > bars[idx].open:
+                        prior_greens += 1
+                else:
+                    break
+
+            if streak < 3 or prior_greens == 0 or max(rvols[:5]) < 2.0:
+                continue
+
+            chg_pct = ((today_bar.close - prev_day.close) / prev_day.close) * 100.0 if prev_day.close > 0 else 0.0
             rv_today = _rvol(today_bar)
             w52 = _calc_52w_fields(sym, today_bar.close, w52_map)
             triggered.append({
                 "symbol": sym,
                 "mcap_cr": round(mc, 1),
                 "indices": _tags_for_symbol(sym, index_sets),
-                "prev_red_date": prev_bar.trade_date.strftime("%d %b"),
+                "pause_age": age,
+                "red_date": red_bar.trade_date.strftime("%d %b"),
+                "prev_red_date": red_bar.trade_date.strftime("%d %b"),
                 "trigger_high": trigger_px,
                 "today_close": round(today_bar.close, 2),
                 "today_high": round(today_bar.high, 2),
                 "chg_pct": round(chg_pct, 2),
                 "rvol": round(rv_today, 2),
-                "streak": streak + (1 if rv_today > 1.0 else 0),
+                "streak": streak + (age - 1) + (1 if rv_today > 1.0 else 0),
                 "turnover_cr": round((today_bar.close * today_bar.volume) / 1e7, 1),
                 **w52,
             })
+            break
 
-    triggered.sort(key=lambda x: (-x["chg_pct"], -x["rvol"]))
+    triggered.sort(key=lambda x: (x["pause_age"], -x["chg_pct"], -x["rvol"]))
     return triggered
 
 
@@ -392,6 +416,9 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "red_pause_3d": sum(1 for r in red_pause_records if r["pause_age"] == 3),
             "red_pause_mid_small": sum(1 for r in red_pause_records if r["is_mid_small"]),
             "triggered_today_count": len(triggered_today),
+            "triggered_1d": sum(1 for r in triggered_today if r["pause_age"] == 1),
+            "triggered_2d": sum(1 for r in triggered_today if r["pause_age"] == 2),
+            "triggered_3d": sum(1 for r in triggered_today if r["pause_age"] == 3),
             "positive_green_count": len(positive_records),
             "positive_rvol2x_count": sum(1 for r in positive_records if r["rvol"] >= 2.0),
             "w52_breakout_count": len(w52_breakouts),

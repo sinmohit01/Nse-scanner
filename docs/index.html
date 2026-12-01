@@ -297,8 +297,14 @@
       <button class="tab-btn" id="tabBulk" onclick="switchTab('bulk')">
         Bulk Deals <span class="cnt" id="cntBulk">-</span>
       </button>
-      <button class="tab-btn" id="tabTrig" onclick="switchTab('trig')">
-        Prev Day BO <span class="cnt" id="cntTrig">-</span>
+      <button class="tab-btn" id="tabTrig1" onclick="switchTab('trig1')">
+        1D BO <span class="cnt" id="cntTrig1">-</span>
+      </button>
+      <button class="tab-btn" id="tabTrig2" onclick="switchTab('trig2')">
+        2D BO <span class="cnt" id="cntTrig2">-</span>
+      </button>
+      <button class="tab-btn" id="tabTrig3" onclick="switchTab('trig3')">
+        3D BO <span class="cnt" id="cntTrig3">-</span>
       </button>
       <button class="tab-btn" id="tabPos" onclick="switchTab('pos')">
         Positive + RVOL <span class="cnt" id="cntPos">-</span>
@@ -501,7 +507,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      const map = { red: "tabRed", live: "tabLive", w52: "tab52w", bulk: "tabBulk", trig: "tabTrig", pos: "tabPos" };
+      const map = { red: "tabRed", live: "tabLive", w52: "tab52w", bulk: "tabBulk", trig1: "tabTrig1", trig2: "tabTrig2", trig3: "tabTrig3", pos: "tabPos" };
       Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === tab));
       document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
       document.getElementById("ageFilterRow").style.display = (tab === "red" || tab === "live") ? "flex" : "none";
@@ -510,7 +516,7 @@
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
       if (tab === "w52") sortKey = "pct_from_52w";
       else if (tab === "bulk") sortKey = "net_buy_cr";
-      else if (tab === "trig" || tab === "live") sortKey = "chg_pct";
+      else if (tab.startsWith("trig") || tab === "live") sortKey = "chg_pct";
       else sortKey = "streak";
       sortDir = -1;
       renderTable();
@@ -623,12 +629,15 @@
         };
       });
 
+      const allTrig = DATA.triggered_today || [];
       const sourceMap = {
         red: DATA.red_pause || [],
         live: liveRows,
         w52: DATA.w52_breakouts || [],
         bulk: DATA.bulk_deals || [],
-        trig: DATA.triggered_today || [],
+        trig1: allTrig.filter(r => (r.pause_age || 1) === 1),
+        trig2: allTrig.filter(r => r.pause_age === 2),
+        trig3: allTrig.filter(r => r.pause_age === 3),
         pos: DATA.positive_green || [],
       };
       const source = sourceMap[currentTab] || [];
@@ -779,9 +788,10 @@
           <td>${from52wBadge(r)}</td>
           <td class="buyer-cell" title="${r.buyers}">${r.buyers}</td>
         </tr>`).join("");
-      } else if (currentTab === "trig") {
+      } else if (currentTab.startsWith("trig")) {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
+          <th>Pause</th>
           <th onclick="setSort('mcap_cr')">Market Cap</th>
           <th>Live LTP</th>
           <th onclick="setSort('pct_from_52w')">From 52W Hi</th>
@@ -791,11 +801,12 @@
           <th onclick="setSort('streak')">Streak</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="8" class="empty">No previous-day breakouts match these filters.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="9" class="empty">No ${currentTab.slice(4)}D Red-Pause breakouts match these filters.</td></tr>`;
           return;
         }
         body.innerHTML = rows.map(r => `<tr>
           <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+          <td>${pauseAgeBadge(r)}</td>
           <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
           <td>${liveCell(r.symbol, r.today_close)}</td>
           <td>${from52wBadge(r)}</td>
@@ -863,7 +874,10 @@
         document.getElementById("cntRed").textContent = DATA.stats.red_pause_count;
         document.getElementById("cnt52w").textContent = DATA.stats.w52_breakout_count || 0;
         document.getElementById("cntBulk").textContent = DATA.stats.bulk_deals_count || 0;
-        document.getElementById("cntTrig").textContent = DATA.stats.triggered_today_count;
+        const allTrigInit = DATA.triggered_today || [];
+        document.getElementById("cntTrig1").textContent = DATA.stats.triggered_1d ?? allTrigInit.filter(r => (r.pause_age || 1) === 1).length;
+        document.getElementById("cntTrig2").textContent = DATA.stats.triggered_2d ?? allTrigInit.filter(r => r.pause_age === 2).length;
+        document.getElementById("cntTrig3").textContent = DATA.stats.triggered_3d ?? allTrigInit.filter(r => r.pause_age === 3).length;
         document.getElementById("cntPos").textContent = DATA.stats.positive_green_count;
         renderFocusCards();
         await refreshLiveQuotes();

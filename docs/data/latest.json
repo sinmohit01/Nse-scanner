@@ -1,7 +1,7 @@
 {
   "trade_date": "2026-12-01",
   "trade_date_display": "01 Dec 2026",
-  "updated_ist": "01 Dec 2026, 10:35 PM IST",
+  "updated_ist": "01 Dec 2026, 11:33 PM IST",
   "min_mcap_cr": 1000.0,
   "stats": {
     "red_pause_count": 33,
@@ -9,7 +9,10 @@
     "red_pause_2d": 7,
     "red_pause_3d": 0,
     "red_pause_mid_small": 17,
-    "triggered_today_count": 6,
+    "triggered_today_count": 10,
+    "triggered_1d": 6,
+    "triggered_2d": 4,
+    "triggered_3d": 0,
     "positive_green_count": 218,
     "positive_rvol2x_count": 67,
     "w52_breakout_count": 42,
@@ -378,6 +381,8 @@
       "indices": [
         "NIFTY500"
       ],
+      "pause_age": 1,
+      "red_date": "30 Nov",
       "prev_red_date": "30 Nov",
       "trigger_high": 298.85,
       "today_close": 331.8,
@@ -394,6 +399,8 @@
       "symbol": "TRIVENI",
       "mcap_cr": 5428.9,
       "indices": [],
+      "pause_age": 1,
+      "red_date": "30 Nov",
       "prev_red_date": "30 Nov",
       "trigger_high": 240.32,
       "today_close": 246.36,
@@ -410,6 +417,8 @@
       "symbol": "THOMASCOOK",
       "mcap_cr": 6160.1,
       "indices": [],
+      "pause_age": 1,
+      "red_date": "30 Nov",
       "prev_red_date": "30 Nov",
       "trigger_high": 131.63,
       "today_close": 130.96,
@@ -426,6 +435,8 @@
       "symbol": "SANDUMA",
       "mcap_cr": 7935.7,
       "indices": [],
+      "pause_age": 1,
+      "red_date": "30 Nov",
       "prev_red_date": "30 Nov",
       "trigger_high": 161.67,
       "today_close": 163.25,
@@ -442,6 +453,8 @@
       "symbol": "SANATHAN",
       "mcap_cr": 4874.8,
       "indices": [],
+      "pause_age": 1,
+      "red_date": "30 Nov",
       "prev_red_date": "30 Nov",
       "trigger_high": 585.58,
       "today_close": 577.55,
@@ -458,6 +471,8 @@
       "symbol": "PRAJIND",
       "mcap_cr": 4541.6,
       "indices": [],
+      "pause_age": 1,
+      "red_date": "30 Nov",
       "prev_red_date": "30 Nov",
       "trigger_high": 252.6,
       "today_close": 247.08,
@@ -469,6 +484,82 @@
       "w52_high": 427.65,
       "pct_from_52w": -42.22,
       "w52_date": "23-APR-2026"
+    },
+    {
+      "symbol": "SCHAEFFLER",
+      "mcap_cr": 60756.8,
+      "indices": [
+        "NIFTY500"
+      ],
+      "pause_age": 2,
+      "red_date": "27 Nov",
+      "prev_red_date": "27 Nov",
+      "trigger_high": 3713.71,
+      "today_close": 3887.1,
+      "today_high": 3946.8,
+      "chg_pct": 6.23,
+      "rvol": 10.33,
+      "streak": 7,
+      "turnover_cr": 300.4,
+      "w52_high": 4467.7,
+      "pct_from_52w": -13.0,
+      "w52_date": "06-MAR-2026"
+    },
+    {
+      "symbol": "JAYBARMARU",
+      "mcap_cr": 1437.6,
+      "indices": [],
+      "pause_age": 2,
+      "red_date": "27 Nov",
+      "prev_red_date": "27 Nov",
+      "trigger_high": 132.02,
+      "today_close": 132.8,
+      "today_high": 135.4,
+      "chg_pct": 3.15,
+      "rvol": 3.86,
+      "streak": 12,
+      "turnover_cr": 35.4,
+      "w52_high": 207.0,
+      "pct_from_52w": -35.85,
+      "w52_date": "14-JUL-2026"
+    },
+    {
+      "symbol": "CCL",
+      "mcap_cr": 12493.5,
+      "indices": [
+        "NIFTY500"
+      ],
+      "pause_age": 2,
+      "red_date": "27 Nov",
+      "prev_red_date": "27 Nov",
+      "trigger_high": 939.79,
+      "today_close": 935.65,
+      "today_high": 945.0,
+      "chg_pct": 1.82,
+      "rvol": 2.26,
+      "streak": 9,
+      "turnover_cr": 40.1,
+      "w52_high": 1242.2,
+      "pct_from_52w": -24.68,
+      "w52_date": "13-JUL-2026"
+    },
+    {
+      "symbol": "KMEW",
+      "mcap_cr": 9018.9,
+      "indices": [],
+      "pause_age": 2,
+      "red_date": "27 Nov",
+      "prev_red_date": "27 Nov",
+      "trigger_high": 713.21,
+      "today_close": 711.15,
+      "today_high": 734.2,
+      "chg_pct": 0.82,
+      "rvol": 2.01,
+      "streak": 17,
+      "turnover_cr": 32.0,
+      "w52_high": 773.4,
+      "pct_from_52w": -8.05,
+      "w52_date": "17-NOV-2026"
     }
   ],
   "red_pause": [
@@ -1301,7 +1392,7 @@
     },
     {
       "symbol": "PRAJIND",
-      "mcap_cr": 4541.7,
+      "mcap_cr": 4541.6,
       "indices": [],
       "close": 247.08,
       "chg_pct": 0.52,
@@ -1780,7 +1871,7 @@
     },
     {
       "symbol": "EMBDL",
-      "mcap_cr": 7104.7,
+      "mcap_cr": 7104.8,
       "indices": [],
       "close": 51.09,
       "chg_pct": 0.02,
@@ -1884,7 +1975,7 @@
     },
     {
       "symbol": "PNB",
-      "mcap_cr": 172555.1,
+      "mcap_cr": 172555.0,
       "indices": [
         "NIFTY100",
         "NIFTY200",
@@ -2415,7 +2506,7 @@
     },
     {
       "symbol": "VADILALIND",
-      "mcap_cr": 5663.7,
+      "mcap_cr": 5663.6,
       "indices": [],
       "close": 7879.5,
       "chg_pct": 5.67,
@@ -2603,7 +2694,7 @@
     },
     {
       "symbol": "NRBBEARING",
-      "mcap_cr": 4672.2,
+      "mcap_cr": 4672.1,
       "indices": [],
       "close": 482.05,
       "chg_pct": 1.83,
@@ -3475,7 +3566,7 @@
     },
     {
       "symbol": "KRISHNADEF",
-      "mcap_cr": 2132.1,
+      "mcap_cr": 2132.2,
       "indices": [],
       "close": 1426.4,
       "chg_pct": 7.6,
@@ -3773,7 +3864,7 @@
     },
     {
       "symbol": "TAALTECH",
-      "mcap_cr": 1418.9,
+      "mcap_cr": 1419.0,
       "indices": [],
       "close": 910.65,
       "chg_pct": 9.78,
@@ -4053,7 +4144,7 @@
     },
     {
       "symbol": "TALBROAUTO",
-      "mcap_cr": 2580.5,
+      "mcap_cr": 2580.6,
       "indices": [],
       "close": 418.05,
       "chg_pct": 3.99,
@@ -4068,7 +4159,7 @@
     },
     {
       "symbol": "AVANTIFEED",
-      "mcap_cr": 9665.9,
+      "mcap_cr": 9666.0,
       "indices": [
         "NIFTY500"
       ],
@@ -4233,7 +4324,7 @@
     },
     {
       "symbol": "IOB",
-      "mcap_cr": 60042.0,
+      "mcap_cr": 60042.1,
       "indices": [
         "NIFTY500"
       ],
@@ -4542,6 +4633,8 @@
       "symbol": "BSE",
       "mcap_cr": 166416.7,
       "indices": [
+        "NIFTY50",
+        "NIFTY100",
         "NIFTY200",
         "NIFTY500"
       ],
@@ -4933,7 +5026,7 @@
     },
     {
       "symbol": "KRISHNADEF",
-      "mcap_cr": 2132.1,
+      "mcap_cr": 2132.2,
       "indices": [],
       "close": 1426.4,
       "chg_pct": 7.6,
