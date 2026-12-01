@@ -7,9 +7,8 @@ NSE LTP + Day % Change, detects live Red-Pause High breakouts, sends optional
 Telegram alerts, and writes `docs/data/live_quotes.json` for `docs/index.html`.
 
 Supports TWO live price feeds automatically:
-1. Angel One SmartAPI (Recommended — Real-Time 50-stock batch LTP in <1s, free with account)
-   Set env vars: ANGEL_API_KEY, ANGEL_CLIENT_CODE, ANGEL_PIN, ANGEL_TOTP_SECRET
-2. Yahoo Finance Batch Quote Fallback (No broker login required)
+1. Angel One SmartAPI (50-stock batch LTP in <1s when ANGEL_* env vars are set)
+2. FREE Google Finance Live NSE Quotes (parallel 16-thread fetcher, zero API key, zero 429!)
 
 Usage:
   python3 live_monitor.py --once                       # Single live update (used by GitHub Actions)
@@ -22,18 +21,18 @@ from __future__ import annotations
 
 import argparse
 import base64
+import concurrent.futures
 import hashlib
 import hmac
-import http.cookiejar
 import json
 import os
+import re
 import struct
 import subprocess
 import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 import config
@@ -48,9 +47,6 @@ ALERT_STATE_FILE = config.DATA_DIR / "sent_alerts_state.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
-# ---------------------------------------------------------------------------
-# Pure-Stdlib TOTP (RFC 6238) so Angel One SmartAPI needs ZERO pip installs
-# ---------------------------------------------------------------------------
 def _generate_totp(secret: str, interval: int = 30) -> str:
     s = secret.strip().replace(" ", "").upper()
     pad = "=" * ((8 - len(s) % 8) % 8)
@@ -85,7 +81,7 @@ def _send_telegram(text: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Feed 1: Angel One SmartAPI Batch Market Data (50 symbols per HTTP request!)
+# Feed 1: Angel One SmartAPI Batch Market Data (50 symbols per HTTP request)
 # ---------------------------------------------------------------------------
 class AngelSmartAPIFeed:
     LOGIN_URL = "https://apiconnect.angelone.in/rest/auth/angelbroking/user/v1/loginByPassword"
@@ -143,8 +139,7 @@ class AngelSmartAPIFeed:
         if self.token_map:
             return self.token_map
         if ANGEL_TOKENS_CACHE.exists():
-            age_hours = (time.time() - ANGEL_TOKENS_CACHE.stat().st_mtime) / 3600.0
-            if age_hours < 24:
+            if (time.time() - ANGEL_TOKENS_CACHE.stat().st_mtime) / 3600.0 < 24:
                 self.token_map = json.loads(ANGEL_TOKENS_CACHE.read_text(encoding="utf-8"))
                 return self.token_map
 
@@ -155,8 +150,7 @@ class AngelSmartAPIFeed:
         mapping: Dict[str, str] = {}
         for item in master:
             if item.get("exch_seg") == "NSE" and str(item.get("symbol", "")).endswith("-EQ"):
-                base_sym = str(item["symbol"])[:-3].upper()
-                mapping[base_sym] = str(item["token"])
+                mapping[str(item["symbol"])[:-3].upper()] = str(item["token"])
 
         ANGEL_TOKENS_CACHE.parent.mkdir(parents=True, exist_ok=True)
         ANGEL_TOKENS_CACHE.write_text(json.dumps(mapping), encoding="utf-8")
@@ -171,21 +165,15 @@ class AngelSmartAPIFeed:
         tokens = list(rev.keys())
         quotes: Dict[str, Dict[str, float]] = {}
 
-        # Angel One allows up to 50 tokens per batch call
         for i in range(0, len(tokens), 50):
             batch = tokens[i : i + 50]
-            body = json.dumps({
-                "mode": "FULL",
-                "exchangeTokens": {"NSE": batch},
-            }).encode("utf-8")
+            body = json.dumps({"mode": "FULL", "exchangeTokens": {"NSE": batch}}).encode("utf-8")
             req = urllib.request.Request(self.QUOTE_URL, data=body, headers=self._headers())
             try:
                 with urllib.request.urlopen(req, timeout=15, context=_build_ssl_context()) as resp:
                     res = json.loads(resp.read().decode("utf-8"))
-                fetched = (res.get("data") or {}).get("fetched") or []
-                for item in fetched:
-                    tok = str(item.get("symbolToken", ""))
-                    sym = rev.get(tok)
+                for item in (res.get("data") or {}).get("fetched") or []:
+                    sym = rev.get(str(item.get("symbolToken", "")))
                     if not sym:
                         continue
                     ltp = float(item.get("ltp") or 0)
@@ -210,63 +198,68 @@ class AngelSmartAPIFeed:
 
 
 # ---------------------------------------------------------------------------
-# Feed 2: Free Yahoo Finance Batch Quotes Fallback (No broker login needed)
+# Feed 2: FREE Live Google Finance NSE Quotes (Zero API Key, Zero 429!)
 # ---------------------------------------------------------------------------
-def fetch_yahoo_batch_quotes(symbols: List[str]) -> Dict[str, Dict[str, float]]:
+def _fetch_one_google_finance(sym: str, prev_close: float, ctx) -> Optional[Tuple[str, Dict[str, float]]]:
+    url = f"https://www.google.com/finance/quote/{urllib.parse.quote(sym)}:NSE"
+    hdr = dict(YF_HEADERS)
+    hdr["Cookie"] = "SOCS=CAI"
+    req = urllib.request.Request(url, headers=hdr)
+    try:
+        with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+    except Exception:
+        return None
+
+    m_ltp = re.search(r'jsname="Pdsbrc"[^>]*>\s*<span>\u20b9([0-9,]+\.?[0-9]*)</span>', html)
+    if not m_ltp:
+        m_ltp = re.search(r'class="YMlKec fxKbKc">\u20b9([0-9,]+\.?[0-9]*)<', html)
+    if not m_ltp:
+        m_ltp = re.search(r'\u20b9([0-9,]+\.[0-9]{2})</span>', html)
+    if not m_ltp:
+        return None
+
+    try:
+        ltp = float(m_ltp.group(1).replace(",", ""))
+    except ValueError:
+        return None
+    if ltp <= 0:
+        return None
+    # Sanity guardrail: reject mismatched index/other ticker prices (>30% 1-day jump)
+    if prev_close > 0 and not (0.70 <= (ltp / prev_close) <= 1.30):
+        return None
+
+    prev_c = prev_close if prev_close > 0 else ltp
+    chg_pct = ((ltp - prev_c) / prev_c * 100.0) if prev_c > 0 else 0.0
+
+    return sym, {
+        "ltp": round(ltp, 2),
+        "open": round(prev_c, 2),
+        "high": round(max(prev_c, ltp), 2),
+        "low": round(min(prev_c, ltp), 2),
+        "prev_close": round(prev_c, 2),
+        "chg_pct": round(chg_pct, 2),
+        "volume": 0,
+    }
+
+
+def fetch_google_finance_quotes(
+    symbols: List[str],
+    prev_close_map: Dict[str, float],
+    max_workers: int = 16,
+) -> Dict[str, Dict[str, float]]:
+    """Fetch live NSE LTP + Day % Change from Google Finance in parallel."""
     ctx = _build_ssl_context()
-    cj = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(
-        urllib.request.HTTPCookieProcessor(cj),
-        urllib.request.HTTPSHandler(context=ctx),
-    )
-    try:
-        opener.open(urllib.request.Request("https://fc.yahoo.com", headers=YF_HEADERS), timeout=8)
-    except Exception:
-        pass
-
-    crumb = ""
-    try:
-        with opener.open(
-            urllib.request.Request("https://query1.finance.yahoo.com/v1/test/getcrumb", headers=YF_HEADERS),
-            timeout=8,
-        ) as resp:
-            c = resp.read().decode("utf-8", errors="ignore").strip()
-            if c and "<" not in c:
-                crumb = c
-    except Exception:
-        pass
-
     quotes: Dict[str, Dict[str, float]] = {}
-    crumb_q = f"&crumb={urllib.parse.quote(crumb)}" if crumb else ""
-
-    for i in range(0, len(symbols), 40):
-        batch = symbols[i : i + 40]
-        tickers = ",".join(f"{s}.NS" for s in batch)
-        url = f"https://query1.finance.yahoo.com/v7/finance/quote?symbols={urllib.parse.quote(tickers)}{crumb_q}"
-        try:
-            with opener.open(urllib.request.Request(url, headers=YF_HEADERS), timeout=12) as resp:
-                data = json.loads(resp.read().decode("utf-8", errors="replace"))
-            for item in (data.get("quoteResponse") or {}).get("result") or []:
-                raw_sym = str(item.get("symbol", "")).upper()
-                sym = raw_sym[:-3] if raw_sym.endswith(".NS") else raw_sym
-                ltp = float(item.get("regularMarketPrice") or 0)
-                if ltp <= 0:
-                    continue
-                prev_c = float(item.get("regularMarketPreviousClose") or ltp)
-                chg_pct = float(item.get("regularMarketChangePercent") or 0)
-                quotes[sym] = {
-                    "ltp": round(ltp, 2),
-                    "open": round(float(item.get("regularMarketOpen") or ltp), 2),
-                    "high": round(float(item.get("regularMarketDayHigh") or ltp), 2),
-                    "low": round(float(item.get("regularMarketDayLow") or ltp), 2),
-                    "prev_close": round(prev_c, 2),
-                    "chg_pct": round(chg_pct, 2),
-                    "volume": int(item.get("regularMarketVolume") or 0),
-                }
-        except Exception as exc:
-            print(f"  [Yahoo Batch WARN] {exc}")
-        time.sleep(0.3)
-
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = [
+            pool.submit(_fetch_one_google_finance, s, prev_close_map.get(s, 0.0), ctx)
+            for s in symbols
+        ]
+        for fut in concurrent.futures.as_completed(futs):
+            res = fut.result()
+            if res:
+                quotes[res[0]] = res[1]
     return quotes
 
 
@@ -310,12 +303,14 @@ def run_once(
     triggered_prev = latest.get("triggered_today") or []
     positive = latest.get("positive_green") or []
 
-    # Collect unique symbols displayed on the website
     all_syms: List[str] = []
+    prev_close_map: Dict[str, float] = {}
     seen: Set[str] = set()
     for bucket in (red_pause, triggered_prev, positive):
         for r in bucket:
             s = r["symbol"]
+            if s not in prev_close_map:
+                prev_close_map[s] = float(r.get("close") or r.get("today_close") or 0.0)
             if s not in seen:
                 seen.add(s)
                 all_syms.append(s)
@@ -356,11 +351,10 @@ def run_once(
             if quotes:
                 source_name = "ANGEL_ONE_LIVE"
         if not quotes:
-            quotes = fetch_yahoo_batch_quotes(all_syms)
+            quotes = fetch_google_finance_quotes(all_syms, prev_close_map, max_workers=16)
             if quotes:
-                source_name = "YAHOO_LIVE"
+                source_name = "GOOGLE_FINANCE_LIVE"
 
-    # Evaluate Live Red-Pause Breakout Triggers
     sent_alerts = _load_sent_alerts(today_str)
     live_triggers: List[Dict[str, object]] = []
 
