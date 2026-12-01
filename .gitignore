@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Bulk-Deals-*.csv
+.env
+.env.*
+!.env.example

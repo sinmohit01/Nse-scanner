@@ -211,8 +211,9 @@ def _background_poller() -> None:
         except Exception as exc:
             print(f"[Poller ERR] {exc}")
 
-        # Wait 10s between cycles (wakes immediately if user clicks Refresh Now)
-        _FORCE_REFRESH.wait(timeout=10.0)
+        # Wait 3s for Angel One SmartAPI (50-stock batch ~1.5s) or 10s for Google Finance
+        wait_secs = 3.0 if angel.is_configured else 10.0
+        _FORCE_REFRESH.wait(timeout=wait_secs)
 
 
 class LiveScreenerHandler(SimpleHTTPRequestHandler):

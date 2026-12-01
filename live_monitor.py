@@ -47,6 +47,25 @@ ALERT_STATE_FILE = config.DATA_DIR / "sent_alerts_state.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
+def load_local_env() -> None:
+    """Load key=value pairs from local .env file (git-ignored) if present."""
+    env_file = config.BASE_DIR / ".env"
+    if not env_file.exists():
+        return
+    for raw in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and v and k not in os.environ:
+            os.environ[k] = v
+
+
+load_local_env()
+
+
 def _generate_totp(secret: str, interval: int = 30) -> str:
     s = secret.strip().replace(" ", "").upper()
     pad = "=" * ((8 - len(s) % 8) % 8)
