@@ -102,8 +102,9 @@
       border-radius: 999px;
       font-size: 0.76rem;
     }
+    .tab-btn .cnt-live { background: var(--green-bg); color: var(--green); }
     .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .tab-btn.active .cnt { background: rgba(255,255,255,0.22); }
+    .tab-btn.active .cnt { background: rgba(255,255,255,0.22); color: #fff; }
 
     .filter-panel {
       background: var(--card);
@@ -266,8 +267,11 @@
       <button class="tab-btn active" id="tabRed" onclick="switchTab('red')">
         Red-Pause Watchlist <span class="cnt" id="cntRed">-</span>
       </button>
+      <button class="tab-btn" id="tabLive" onclick="switchTab('live')">
+        Live Triggered <span class="cnt cnt-live" id="cntLive">0</span>
+      </button>
       <button class="tab-btn" id="tabTrig" onclick="switchTab('trig')">
-        Triggered Today <span class="cnt" id="cntTrig">-</span>
+        Prev Day Breakouts <span class="cnt" id="cntTrig">-</span>
       </button>
       <button class="tab-btn" id="tabPos" onclick="switchTab('pos')">
         Positive + Green RVOL <span class="cnt" id="cntPos">-</span>
@@ -383,13 +387,14 @@
     function switchTab(tab) {
       currentTab = tab;
       document.getElementById("tabRed").classList.toggle("active", tab === "red");
+      document.getElementById("tabLive").classList.toggle("active", tab === "live");
       document.getElementById("tabTrig").classList.toggle("active", tab === "trig");
       document.getElementById("tabPos").classList.toggle("active", tab === "pos");
       document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
-      document.getElementById("chipTightSl").style.display = tab === "red" ? "inline-block" : "none";
+      document.getElementById("chipTightSl").style.display = (tab === "red" || tab === "live") ? "inline-block" : "none";
       document.getElementById("chipLiveTrig").style.display = tab === "red" ? "inline-block" : "none";
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
-      sortKey = tab === "trig" ? "chg_pct" : "streak";
+      sortKey = (tab === "trig" || tab === "live") ? "chg_pct" : "streak";
       sortDir = -1;
       renderTable();
     }
@@ -442,6 +447,7 @@
       const banner = document.getElementById("liveBanner");
       const pills = document.getElementById("liveBannerPills");
       const trigs = LIVE.live_triggers || [];
+      document.getElementById("cntLive").textContent = trigs.length;
       if (trigs.length) {
         banner.style.display = "block";
         pills.innerHTML = trigs.map(t => `<a class="focus-pill" href="${tvLink(t.symbol)}" target="_blank" rel="noopener">
@@ -468,19 +474,34 @@
       if (!DATA) return;
       const q = (document.getElementById("searchInput").value || "").trim().toUpperCase();
       const mcapVal = document.getElementById("mcapSelect").value;
+
+      const redMap = Object.fromEntries((DATA.red_pause || []).map(r => [r.symbol, r]));
+      const liveRows = (LIVE.live_triggers || []).map(t => {
+        const base = redMap[t.symbol] || {};
+        return {
+          ...t,
+          indices: base.indices || [],
+          rvol: base.rvol || 0,
+          streak: base.streak || 0,
+          close: base.close || t.ltp,
+        };
+      });
+
       const source = currentTab === "red"
         ? (DATA.red_pause || [])
-        : currentTab === "trig"
-          ? (DATA.triggered_today || [])
-          : (DATA.positive_green || []);
+        : currentTab === "live"
+          ? liveRows
+          : currentTab === "trig"
+            ? (DATA.triggered_today || [])
+            : (DATA.positive_green || []);
 
       const rows = source.filter(r => {
         if (q && !r.symbol.includes(q)) return false;
         if (activeIndex !== "ALL" && !(r.indices || []).includes(activeIndex)) return false;
         if (!matchesMcap(r.mcap_cr, mcapVal)) return false;
-        if (chips.rvol2x && r.rvol < 2.0) return false;
-        if (chips.streak3 && r.streak < 3) return false;
-        if (currentTab === "red" && chips.tightSl && r.sl_pct >= 5.0) return false;
+        if (chips.rvol2x && (r.rvol || 0) < 2.0) return false;
+        if (chips.streak3 && (r.streak || 0) < 3) return false;
+        if ((currentTab === "red" || currentTab === "live") && chips.tightSl && r.sl_pct >= 5.0) return false;
         if (currentTab === "red" && chips.liveTrig) {
           const lq = (LIVE.quotes || {})[r.symbol];
           if (!lq || lq.live_status !== "TRIGGERED") return false;
@@ -533,6 +554,31 @@
             <td>${r.sl_pct.toFixed(1)}%</td>
           </tr>`;
         }).join("");
+      } else if (currentTab === "live") {
+        head.innerHTML = `<tr>
+          <th onclick="setSort('symbol')">Symbol</th>
+          <th onclick="setSort('mcap_cr')">Market Cap</th>
+          <th onclick="setSort('ltp')">Live LTP</th>
+          <th onclick="setSort('chg_pct')">Live Chg</th>
+          <th onclick="setSort('entry_above')">Entry &gt; High</th>
+          <th onclick="setSort('sl_below')">SL &lt; Low</th>
+          <th onclick="setSort('sl_pct')">SL %</th>
+          <th>Triggered At</th>
+        </tr>`;
+        if (!rows.length) {
+          body.innerHTML = `<tr><td colspan="8" class="empty">No live Red-Pause breakouts triggered yet (or matching current filters).</td></tr>`;
+          return;
+        }
+        body.innerHTML = rows.map(r => `<tr class="row-triggered">
+          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+          <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+          <td><strong>${fmtNum(r.ltp)}</strong></td>
+          <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
+          <td class="entry-col">${fmtNum(r.entry_above)}</td>
+          <td class="sl-col">${fmtNum(r.sl_below)}</td>
+          <td>${r.sl_pct.toFixed(1)}%</td>
+          <td><span class="pill pill-green">${r.triggered_at || 'LIVE'}</span></td>
+        </tr>`).join("");
       } else if (currentTab === "trig") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
@@ -544,7 +590,7 @@
           <th onclick="setSort('streak')">Streak</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="7" class="empty">No triggered follow-throughs match these filters.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="7" class="empty">No previous-day breakouts match these filters.</td></tr>`;
           return;
         }
         body.innerHTML = rows.map(r => `<tr>
