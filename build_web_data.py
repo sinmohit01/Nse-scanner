@@ -320,9 +320,9 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     )
 
     mcap_map = fetch_mcap_universe(min_mcap_cr=min_mcap_cr, force_refresh=False)
-    latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr)
+    latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr, max_pause_age=3)
     triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, w52_map, mcap_map)
-    bulk_deals = load_latest_institutional_bulk_deals(index_sets, w52_map, mcap_map, force_refresh=True)
+    bulk_deals = load_latest_institutional_bulk_deals(index_sets, w52_map, mcap_map, force_refresh=sync_latest)
 
     positive_records = []
     for h in pos_hits:
@@ -356,6 +356,8 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "sl_below": round(h[7], 2),
             "sl_pct": round(h[8], 2),
             "turnover_cr": round(h[9], 1),
+            "pause_age": int(h[10]),
+            "red_date": h[11],
             "is_mid_small": h[1] <= 20000.0,
             **w52,
         })
@@ -385,6 +387,9 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
         "min_mcap_cr": min_mcap_cr,
         "stats": {
             "red_pause_count": len(red_pause_records),
+            "red_pause_1d": sum(1 for r in red_pause_records if r["pause_age"] == 1),
+            "red_pause_2d": sum(1 for r in red_pause_records if r["pause_age"] == 2),
+            "red_pause_3d": sum(1 for r in red_pause_records if r["pause_age"] == 3),
             "red_pause_mid_small": sum(1 for r in red_pause_records if r["is_mid_small"]),
             "triggered_today_count": len(triggered_today),
             "positive_green_count": len(positive_records),
@@ -408,13 +413,14 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     with open(DOCS_DATA_DIR / "red_pause_latest.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow([
-            "Symbol", "Indices", "Market_Cap_Cr", "Close", "From_52W_High_Pct", "RVOL_Today",
-            "Peak_RVOL", "Streak_Days", "Entry_Above_High", "SL_Below_Low", "SL_Pct",
+            "Symbol", "Pause_Age", "Red_Date", "Indices", "Market_Cap_Cr", "Close", "From_52W_High_Pct",
+            "RVOL_Today", "Peak_RVOL", "Streak_Days", "Entry_Above_High", "SL_Below_Low", "SL_Pct",
         ])
         for r in red_pause_records:
             w.writerow([
-                r["symbol"], "/".join(r["indices"]), r["mcap_cr"], r["close"], r.get("pct_from_52w"),
-                r["rvol"], r["peak_rvol"], r["streak"], r["entry_above"], r["sl_below"], f"{r['sl_pct']}%",
+                r["symbol"], f"{r['pause_age']}D", r["red_date"], "/".join(r["indices"]), r["mcap_cr"],
+                r["close"], r.get("pct_from_52w"), r["rvol"], r["peak_rvol"], r["streak"],
+                r["entry_above"], r["sl_below"], f"{r['sl_pct']}%",
             ])
 
     with open(DOCS_DATA_DIR / "rvol_positive_latest.csv", "w", encoding="utf-8", newline="") as f:

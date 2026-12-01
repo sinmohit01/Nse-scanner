@@ -331,6 +331,18 @@
         </div>
       </div>
 
+      <div class="filter-row" id="ageFilterRow">
+        <div class="filter-group">
+          <span class="filter-label">Red-Pause Day</span>
+          <div class="seg-group" id="ageGroup">
+            <button class="seg-btn active" data-age="ALL" onclick="setAge('ALL')">All (<span id="cntAgeAll">-</span>)</button>
+            <button class="seg-btn" data-age="1" onclick="setAge('1')">1-Day (<span id="cntAge1">-</span>)</button>
+            <button class="seg-btn" data-age="2" onclick="setAge('2')">2-Day (<span id="cntAge2">-</span>)</button>
+            <button class="seg-btn" data-age="3" onclick="setAge('3')">3-Day (<span id="cntAge3">-</span>)</button>
+          </div>
+        </div>
+      </div>
+
       <div class="filter-row">
         <input class="search-input" id="searchInput" type="text" placeholder="Search symbol..." oninput="renderTable()" />
         <span class="chip" id="chipStreak3" onclick="toggleChip('streak3')">Streak &ge; 3D</span>
@@ -390,6 +402,7 @@
 
     let currentTab = "red";
     let activeIndex = "ALL";
+    let activeAge = "ALL";
     let chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false, near52w: false };
     let sortKey = "streak";
     let sortDir = -1;
@@ -441,6 +454,13 @@
       return `<span class="idx-tag">${indices[0].replace("NIFTY", "N")}</span>`;
     }
 
+    function pauseAgeBadge(r) {
+      const age = r.pause_age || 1;
+      const cls = age === 1 ? "pill-amber" : age === 2 ? "pill-purple" : "pill-green";
+      const dt = r.red_date ? ` &middot; ${r.red_date}` : "";
+      return `<span class="pill ${cls}" title="Red Pause on ${r.red_date || ''}">${age}D${dt}</span>`;
+    }
+
     function from52wBadge(r) {
       const q = (LIVE.quotes || {})[r.symbol];
       let pct = r.pct_from_52w;
@@ -484,6 +504,7 @@
       const map = { red: "tabRed", live: "tabLive", w52: "tab52w", bulk: "tabBulk", trig: "tabTrig", pos: "tabPos" };
       Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === tab));
       document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
+      document.getElementById("ageFilterRow").style.display = (tab === "red" || tab === "live") ? "flex" : "none";
       document.getElementById("chipTightSl").style.display = (tab === "red" || tab === "live") ? "inline-block" : "none";
       document.getElementById("chipLiveTrig").style.display = tab === "red" ? "inline-block" : "none";
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
@@ -501,6 +522,12 @@
       renderTable();
     }
 
+    function setAge(age) {
+      activeAge = age;
+      document.querySelectorAll("#ageGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.age === age));
+      renderTable();
+    }
+
     function toggleChip(key) {
       chips[key] = !chips[key];
       const map = { liveTrig: "chipLiveTrig", rvol2x: "chipRvol2x", streak3: "chipStreak3", tightSl: "chipTightSl", near52w: "chipNear52w" };
@@ -510,7 +537,9 @@
 
     function resetFilters() {
       activeIndex = "ALL";
+      activeAge = "ALL";
       document.querySelectorAll("#indexGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.idx === "ALL"));
+      document.querySelectorAll("#ageGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.age === "ALL"));
       document.getElementById("mcapSelect").value = "ALL";
       document.getElementById("searchInput").value = "";
       chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false, near52w: false };
@@ -587,6 +616,8 @@
           rvol: base.rvol || 0,
           streak: base.streak || 0,
           close: base.close || t.ltp,
+          pause_age: base.pause_age || 1,
+          red_date: base.red_date || "",
           w52_high: base.w52_high || 0,
           pct_from_52w: base.pct_from_52w ?? null,
         };
@@ -602,9 +633,17 @@
       };
       const source = sourceMap[currentTab] || [];
 
+      if (currentTab === "red" || currentTab === "live") {
+        document.getElementById("cntAgeAll").textContent = source.length;
+        document.getElementById("cntAge1").textContent = source.filter(r => (r.pause_age || 1) === 1).length;
+        document.getElementById("cntAge2").textContent = source.filter(r => r.pause_age === 2).length;
+        document.getElementById("cntAge3").textContent = source.filter(r => r.pause_age === 3).length;
+      }
+
       const rows = source.filter(r => {
         if (q && !r.symbol.includes(q) && !(r.buyers || "").toUpperCase().includes(q)) return false;
         if (activeIndex !== "ALL" && !(r.indices || []).includes(activeIndex)) return false;
+        if ((currentTab === "red" || currentTab === "live") && activeAge !== "ALL" && String(r.pause_age || 1) !== activeAge) return false;
         if (currentTab !== "bulk" && !matchesMcap(r.mcap_cr || 0, mcapVal)) return false;
         if (currentTab === "bulk" && mcapVal !== "ALL" && r.mcap_cr > 0 && !matchesMcap(r.mcap_cr, mcapVal)) return false;
         if (chips.rvol2x && (r.rvol || 0) < 2.0) return false;
@@ -636,6 +675,7 @@
       if (currentTab === "red") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
+          <th onclick="setSort('pause_age')">Pause</th>
           <th onclick="setSort('mcap_cr')">Market Cap</th>
           <th>Live LTP</th>
           <th>Live Status</th>
@@ -646,13 +686,14 @@
           <th onclick="setSort('sl_pct')">SL %</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="9" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="10" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
           return;
         }
         body.innerHTML = rows.map(r => {
           const isTrg = ((LIVE.quotes || {})[r.symbol] || {}).live_status === "TRIGGERED";
           return `<tr class="${isTrg ? "row-triggered" : ""}">
             <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+            <td>${pauseAgeBadge(r)}</td>
             <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
             <td>${liveCell(r.symbol, r.close)}</td>
             <td>${liveStatusBadge(r.symbol, r.entry_above)}</td>
@@ -666,6 +707,7 @@
       } else if (currentTab === "live") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
+          <th onclick="setSort('pause_age')">Pause</th>
           <th onclick="setSort('mcap_cr')">Market Cap</th>
           <th onclick="setSort('ltp')">Live LTP</th>
           <th onclick="setSort('pct_from_52w')">From 52W Hi</th>
@@ -675,11 +717,12 @@
           <th>Triggered At</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="8" class="empty">No live Red-Pause breakouts triggered yet.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="9" class="empty">No live Red-Pause breakouts triggered yet.</td></tr>`;
           return;
         }
         body.innerHTML = rows.map(r => `<tr class="row-triggered">
           <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+          <td>${pauseAgeBadge(r)}</td>
           <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
           <td>${liveCell(r.symbol, r.ltp)}</td>
           <td>${from52wBadge(r)}</td>
