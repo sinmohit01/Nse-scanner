@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nse-rvol-live-screener
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 live_server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0

@@ -287,7 +287,7 @@ def _is_market_hours(now_ist: datetime) -> bool:
     if now_ist.weekday() >= 5:
         return False
     hm = now_ist.hour * 60 + now_ist.minute
-    return (9 * 60 + 15) <= hm <= (15 * 60 + 35)
+    return (9 * 60 + 14) <= hm <= (15 * 60 + 35)
 
 
 def run_once(
@@ -301,12 +301,14 @@ def run_once(
     latest = json.loads(LATEST_JSON.read_text(encoding="utf-8"))
     red_pause = latest.get("red_pause") or []
     triggered_prev = latest.get("triggered_today") or []
+    w52_breakouts = latest.get("w52_breakouts") or []
+    bulk_deals = latest.get("bulk_deals") or []
     positive = latest.get("positive_green") or []
 
     all_syms: List[str] = []
     prev_close_map: Dict[str, float] = {}
     seen: Set[str] = set()
-    for bucket in (red_pause, triggered_prev, positive):
+    for bucket in (red_pause, triggered_prev, w52_breakouts, bulk_deals, positive):
         for r in bucket:
             s = r["symbol"]
             if s not in prev_close_map:
@@ -377,6 +379,8 @@ def run_once(
             live_triggers.append({
                 "symbol": sym,
                 "mcap_cr": r["mcap_cr"],
+                "pause_age": r.get("pause_age", 1),
+                "red_date": r.get("red_date", ""),
                 "ltp": ltp,
                 "entry_above": entry,
                 "sl_below": sl,
