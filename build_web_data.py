@@ -2,35 +2,43 @@
 """
 Static Web Dashboard Data Builder for GitHub Pages (100% Free Cloud Deployment).
 
-Generates:
-  - docs/data/latest.json              (consumed by docs/index.html)
-  - docs/data/rvol_positive_latest.csv (one-click CSV download on website)
-  - docs/data/red_pause_latest.csv     (one-click CSV download on website)
-
-Includes:
-  1. Next-Session 3D+ Continuous Green RVOL Red-Pause Breakout Watchlist
-  2. Auto-computed Top Mid/Small-Cap Focus Buckets (Tight SL < 5% & Peak RVOL >= 10x)
-  3. Today's Triggered Follow-Throughs (previous session's Red-Pause setups that broke High & closed green today)
-  4. Positive Green-Candle + Green 100D RVOL (> 1.0x) Screener
+Generates `docs/data/latest.json` (+ CSV downloads) containing:
+  1. Red-Pause Breakout Watchlist (3D+ Continuous Green 100D RVOL)
+  2. Prev-Day Red-Pause Follow-Through Breakouts
+  3. Positive Green-Candle + Green 100D RVOL (> 1.0x) Screener
+  4. 52-Week High Breakouts (within 3% of official NSE 52W High + Green 100D RVOL)
+  5. Daily Institutional NSE Bulk Deals (HFT/jobbers & passive index funds removed)
+  6. Exact `% from 52W High` attached to EVERY stock (highlighted for Streak >= 3D!)
+  7. Official NSE Index Membership (`NIFTY50`, `NIFTY100`, `NIFTY200`, `NIFTY500`)
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List, Set
+from typing import Dict, List, Set, Tuple
 
 import config
+from filters import filter_smart_money_deals
+from nse_bulk_fetcher import (
+    BulkDealRow,
+    _row_from_dict,
+    fetch_daily_bulk_deals,
+    load_bulk_deals_from_csv,
+)
 from ohlcv_fetcher import YF_HEADERS, _build_ssl_context, load_cached_bars
 from run_daily_scan import build_red_pause_watchlist
 from rvol_screener import MCAP_OHLCV_DIR, _rvol, fetch_mcap_universe, run_screener
 
 DOCS_DATA_DIR = config.BASE_DIR / "docs" / "data"
 INDICES_DIR = config.DATA_DIR / "indices"
+W52_CACHE_FILE = config.DATA_DIR / "nse_52w_high_low.csv"
+BULK_CACHE_FILE = config.DATA_DIR / "nse_daily_bulk.csv"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NSE_INDEX_URLS = {
@@ -39,10 +47,21 @@ NSE_INDEX_URLS = {
     "NIFTY200": "https://nsearchives.nseindia.com/content/indices/ind_nifty200list.csv",
     "NIFTY500": "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv",
 }
+NSE_52W_URL = "https://nsearchives.nseindia.com/content/CM_52_wk_High_low_{dmy}.csv"
+NSE_BULK_ARCHIVE_URL = "https://nsearchives.nseindia.com/content/equities/bulk.csv"
+
+
+def _parse_float(raw: str) -> float:
+    s = (raw or "").replace(",", "").strip()
+    if not s or s == "-":
+        return 0.0
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
 
 
 def load_nifty_indices(force_refresh: bool = False) -> Dict[str, Set[str]]:
-    """Download & cache official NSE Nifty 50/100/200/500 constituent symbol sets."""
     INDICES_DIR.mkdir(parents=True, exist_ok=True)
     ctx = _build_ssl_context()
     index_sets: Dict[str, Set[str]] = {}
@@ -50,7 +69,6 @@ def load_nifty_indices(force_refresh: bool = False) -> Dict[str, Set[str]]:
     for key, url in NSE_INDEX_URLS.items():
         cache_file = INDICES_DIR / f"{key.lower()}.csv"
         syms: Set[str] = set()
-
         if force_refresh or not cache_file.exists():
             try:
                 req = urllib.request.Request(url, headers=YF_HEADERS)
@@ -60,18 +78,167 @@ def load_nifty_indices(force_refresh: bool = False) -> Dict[str, Set[str]]:
                     cache_file.write_text(raw, encoding="utf-8")
             except Exception:
                 pass
-
         if cache_file.exists():
             with open(cache_file, "r", encoding="utf-8-sig", errors="replace") as f:
                 for rec in csv.DictReader(f):
                     sym = (rec.get("Symbol") or rec.get("SYMBOL") or "").strip().upper()
                     if sym:
                         syms.add(sym)
-
         index_sets[key] = syms
 
     print("Loaded NSE Indices: " + ", ".join(f"{k}={len(v)}" for k, v in index_sets.items()))
     return index_sets
+
+
+def load_52w_high_low(force_refresh: bool = False) -> Dict[str, Tuple[float, str]]:
+    """
+    Download official NSE CM_52_wk_High_low_DDMMYYYY.csv (with 2-line disclaimer skip).
+    Returns {SYMBOL: (adjusted_52w_high, high_date_str)}.
+    """
+    ctx = _build_ssl_context()
+    if force_refresh or not W52_CACHE_FILE.exists():
+        cur = date.today()
+        for _ in range(10):
+            if cur.weekday() < 5:
+                url = NSE_52W_URL.format(dmy=cur.strftime("%d%m%Y"))
+                try:
+                    req = urllib.request.Request(url, headers=YF_HEADERS)
+                    with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                        raw = resp.read().decode("utf-8-sig", errors="replace")
+                    if "SYMBOL" in raw.upper() and "HIGH" in raw.upper():
+                        W52_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+                        W52_CACHE_FILE.write_text(raw, encoding="utf-8")
+                        print(f"Downloaded official NSE 52W High/Low ({cur.strftime('%d-%b-%Y')})")
+                        break
+                except Exception:
+                    pass
+            cur -= timedelta(days=1)
+
+    w52_map: Dict[str, Tuple[float, str]] = {}
+    if W52_CACHE_FILE.exists():
+        lines = W52_CACHE_FILE.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        # Find actual CSV header line (skip NSE disclaimer lines)
+        hdr_idx = 0
+        for idx, line in enumerate(lines[:10]):
+            if "SYMBOL" in line.upper() and "SERIES" in line.upper():
+                hdr_idx = idx
+                break
+        reader = csv.DictReader(lines[hdr_idx:])
+        for rec in reader:
+            norm = {str(k).strip().lower(): str(v).strip() for k, v in rec.items() if k}
+            srs = norm.get("series", "").upper()
+            if srs not in ("EQ", "BE", ""):
+                continue
+            sym = norm.get("symbol", "").upper()
+            if not sym:
+                continue
+            hi = _parse_float(
+                norm.get("adjusted_52_week_high")
+                or norm.get("52_week_high")
+                or norm.get("52 week high")
+                or "0"
+            )
+            hi_dt = (
+                norm.get("52_week_high_date")
+                or norm.get("52 week high date")
+                or ""
+            )
+            if hi > 0:
+                w52_map[sym] = (hi, hi_dt)
+
+    print(f"Loaded official NSE 52W Highs: {len(w52_map)} symbols")
+    return w52_map
+
+
+def _calc_52w_fields(sym: str, close_px: float, w52_map: Dict[str, Tuple[float, str]]) -> Dict[str, object]:
+    hi, hi_dt = w52_map.get(sym, (0.0, ""))
+    if hi <= 0:
+        # Fallback to max high from cached 120-day bars if missing in NSE 52W CSV
+        bars = load_cached_bars(sym, MCAP_OHLCV_DIR)
+        if bars:
+            hi = max(b.high for b in bars)
+    if hi <= 0 or close_px <= 0:
+        return {"w52_high": 0.0, "pct_from_52w": None, "w52_date": hi_dt}
+    # If today's close exceeds yesterday's 52W high, stock is AT new 52W High (0.0%)
+    eff_hi = max(hi, close_px)
+    pct_from = ((close_px - eff_hi) / eff_hi) * 100.0
+    return {"w52_high": round(eff_hi, 2), "pct_from_52w": round(pct_from, 2), "w52_date": hi_dt}
+
+
+def load_latest_institutional_bulk_deals(
+    index_sets: Dict[str, Set[str]],
+    w52_map: Dict[str, Tuple[float, str]],
+    mcap_map: Dict[str, float],
+    force_refresh: bool = True,
+) -> List[Dict[str, object]]:
+    """
+    Fetch latest NSE Bulk Deals (tries nsearchives bulk.csv -> live snapshot API -> local CSV fallback),
+    filter out HFT/jobbers & passive index funds via `filter_smart_money_deals`, and return clean records.
+    """
+    rows: List[BulkDealRow] = []
+
+    if force_refresh:
+        # 1. Official static archive bulk.csv (zero Akamai bot-wall)
+        try:
+            req = urllib.request.Request(NSE_BULK_ARCHIVE_URL, headers=YF_HEADERS)
+            with urllib.request.urlopen(req, timeout=15, context=_build_ssl_context()) as resp:
+                raw = resp.read().decode("utf-8-sig", errors="replace")
+            if "Symbol" in raw or "SYMBOL" in raw:
+                BULK_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+                BULK_CACHE_FILE.write_text(raw, encoding="utf-8")
+                rows = load_bulk_deals_from_csv(BULK_CACHE_FILE)
+        except Exception:
+            pass
+
+        # 2. Live NSE snapshot API fallback
+        if not rows:
+            try:
+                rows = fetch_daily_bulk_deals()
+            except Exception:
+                pass
+
+    if not rows and BULK_CACHE_FILE.exists():
+        rows = load_bulk_deals_from_csv(BULK_CACHE_FILE)
+
+    # 3. Local historical Bulk-Deals-*.csv fallback (latest 7 trading days)
+    if not rows:
+        local_csvs = sorted(config.BASE_DIR.glob("Bulk-Deals-*.csv"))
+        if local_csvs:
+            all_local = load_bulk_deals_from_csv(local_csvs[-1])
+            if all_local:
+                max_dt = max(r.trade_date for r in all_local)
+                cutoff = max_dt - timedelta(days=10)
+                rows = [r for r in all_local if r.trade_date >= cutoff]
+
+    if not rows:
+        return []
+
+    # Filter out HFT/jobbers & passive index funds; show both institutional & large net delivery buys (>= Rs 5 Cr)
+    cands = filter_smart_money_deals(rows, min_buy_value_cr=5.0, require_institutional=False)
+    # Keep latest 40 highest-conviction deals
+    cands.sort(key=lambda c: (c.trade_date, len(c.institutional_buyers) > 0, c.net_buy_value_cr), reverse=True)
+
+    out: List[Dict[str, object]] = []
+    for c in cands[:40]:
+        bars = load_cached_bars(c.symbol, MCAP_OHLCV_DIR)
+        close_px = bars[-1].close if bars else c.weighted_buy_price
+        w52 = _calc_52w_fields(c.symbol, close_px, w52_map)
+        out.append({
+            "date": c.trade_date.strftime("%d %b %Y"),
+            "symbol": c.symbol,
+            "mcap_cr": round(mcap_map.get(c.symbol, 0.0), 1),
+            "indices": _tags_for_symbol(c.symbol, index_sets),
+            "net_buy_cr": round(c.net_buy_value_cr, 2),
+            "watp": round(c.weighted_buy_price, 2),
+            "close": round(close_px, 2),
+            "buyers": ", ".join(c.institutional_buyers or c.buyers)[:65],
+            "is_institutional": bool(c.institutional_buyers),
+            "score": c.score,
+            **w52,
+        })
+
+    print(f"Prepared Institutional/Smart-Money Bulk Deals: {len(out)} deals")
+    return out
 
 
 def _tags_for_symbol(sym: str, index_sets: Dict[str, Set[str]]) -> List[str]:
@@ -81,16 +248,10 @@ def _tags_for_symbol(sym: str, index_sets: Dict[str, Set[str]]) -> List[str]:
 def _compute_today_follow_throughs(
     latest_dt: date,
     index_sets: Dict[str, Set[str]],
-    min_mcap_cr: float = 1000.0,
+    w52_map: Dict[str, Tuple[float, str]],
+    mcap_map: Dict[str, float],
 ) -> List[Dict[str, object]]:
-    """
-    Find stocks that formed a 3D+ Continuous Green RVOL Red-Pause candle on the
-    previous trading session (bars[-2]) AND broke above that Red Candle High
-    with a positive green close today (bars[-1]).
-    """
-    mcap_map = fetch_mcap_universe(min_mcap_cr=min_mcap_cr, force_refresh=False)
     triggered: List[Dict[str, object]] = []
-
     for sym, mc in mcap_map.items():
         bars = load_cached_bars(sym, MCAP_OHLCV_DIR)
         if len(bars) < 26:
@@ -100,7 +261,6 @@ def _compute_today_follow_throughs(
         if today_bar.trade_date != latest_dt or prev_bar.close < 30.0:
             continue
 
-        # Check prev_bar was a Red Pause Candle with Green RVOL_100 (> 1.0)
         rv_prev = _rvol(prev_bar)
         if not (prev_bar.close < prev_bar.open and rv_prev > 1.0):
             continue
@@ -118,17 +278,14 @@ def _compute_today_follow_throughs(
             else:
                 break
 
-        if streak < 3 or prior_greens == 0:
-            continue
-        peak_rv = max(rvols[:5])
-        if peak_rv < 2.0:
+        if streak < 3 or prior_greens == 0 or max(rvols[:5]) < 2.0:
             continue
 
-        # Check today broke above prev_bar High & closed positive green
         trigger_px = round(prev_bar.high * 1.001, 2)
         if today_bar.high >= trigger_px and today_bar.close > today_bar.open and today_bar.close > prev_bar.close:
             chg_pct = ((today_bar.close - prev_bar.close) / prev_bar.close) * 100.0
             rv_today = _rvol(today_bar)
+            w52 = _calc_52w_fields(sym, today_bar.close, w52_map)
             triggered.append({
                 "symbol": sym,
                 "mcap_cr": round(mc, 1),
@@ -141,6 +298,7 @@ def _compute_today_follow_throughs(
                 "rvol": round(rv_today, 2),
                 "streak": streak + (1 if rv_today > 1.0 else 0),
                 "turnover_cr": round((today_bar.close * today_bar.volume) / 1e7, 1),
+                **w52,
             })
 
     triggered.sort(key=lambda x: (-x["chg_pct"], -x["rvol"]))
@@ -150,8 +308,8 @@ def _compute_today_follow_throughs(
 def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> Path:
     DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
     index_sets = load_nifty_indices(force_refresh=sync_latest)
+    w52_map = load_52w_high_low(force_refresh=sync_latest)
 
-    # 1. Run Positive + Green 100D RVOL screener
     pos_hits = run_screener(
         universe="mcap1000",
         min_mcap_cr=min_mcap_cr,
@@ -161,14 +319,15 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
         top_n=10,
     )
 
-    # 2. Run 3D+ Continuous Green RVOL Red-Pause Breakout watchlist
+    mcap_map = fetch_mcap_universe(min_mcap_cr=min_mcap_cr, force_refresh=False)
     latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr)
+    triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, w52_map, mcap_map)
+    bulk_deals = load_latest_institutional_bulk_deals(index_sets, w52_map, mcap_map, force_refresh=True)
 
-    # 3. Compute Previous-Session Red-Pause Follow-Throughs triggered today
-    triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, min_mcap_cr=min_mcap_cr)
-
-    positive_records = [
-        {
+    positive_records = []
+    for h in pos_hits:
+        w52 = _calc_52w_fields(h.symbol, h.close, w52_map)
+        positive_records.append({
             "symbol": h.symbol,
             "mcap_cr": round(h.mcap_cr, 1),
             "indices": _tags_for_symbol(h.symbol, index_sets),
@@ -179,12 +338,13 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "turnover_cr": h.turnover_cr,
             "high": h.high,
             "low": h.low,
-        }
-        for h in pos_hits
-    ]
+            **w52,
+        })
 
-    red_pause_records = [
-        {
+    red_pause_records = []
+    for h in red_hits:
+        w52 = _calc_52w_fields(h[0], round(h[2], 2), w52_map)
+        red_pause_records.append({
             "symbol": h[0],
             "mcap_cr": round(h[1], 1),
             "indices": _tags_for_symbol(h[0], index_sets),
@@ -197,11 +357,18 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "sl_pct": round(h[8], 2),
             "turnover_cr": round(h[9], 1),
             "is_mid_small": h[1] <= 20000.0,
-        }
-        for h in red_hits
-    ]
+            **w52,
+        })
 
-    # Focus buckets for Mid/Small-Cap (Rs 1,000 - 20,000 Cr)
+    # 52-Week High Breakouts: Positive + Green 100D RVOL within 3% of official NSE 52W High
+    w52_breakouts = sorted(
+        [
+            r for r in positive_records
+            if r.get("pct_from_52w") is not None and r["pct_from_52w"] >= -3.0
+        ],
+        key=lambda r: (-r["pct_from_52w"], -r["streak"], -r["rvol"]),
+    )
+
     focus_tight_sl = sorted(
         [r for r in red_pause_records if r["is_mid_small"] and r["sl_pct"] < 5.0],
         key=lambda r: (r["sl_pct"], -r["rvol"]),
@@ -222,12 +389,16 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "triggered_today_count": len(triggered_today),
             "positive_green_count": len(positive_records),
             "positive_rvol2x_count": sum(1 for r in positive_records if r["rvol"] >= 2.0),
+            "w52_breakout_count": len(w52_breakouts),
+            "bulk_deals_count": len(bulk_deals),
         },
         "focus_tight_sl": focus_tight_sl,
         "focus_high_rvol": focus_high_rvol,
         "triggered_today": triggered_today,
         "red_pause": red_pause_records,
         "positive_green": positive_records,
+        "w52_breakouts": w52_breakouts,
+        "bulk_deals": bulk_deals,
     }
 
     json_path = DOCS_DATA_DIR / "latest.json"
@@ -237,28 +408,28 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     with open(DOCS_DATA_DIR / "red_pause_latest.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow([
-            "Symbol", "Market_Cap_Cr", "Close", "RVOL_Today", "Peak_RVOL",
-            "Streak_Days", "Entry_Above_High", "SL_Below_Low", "SL_Pct", "Turnover_Cr",
+            "Symbol", "Indices", "Market_Cap_Cr", "Close", "From_52W_High_Pct", "RVOL_Today",
+            "Peak_RVOL", "Streak_Days", "Entry_Above_High", "SL_Below_Low", "SL_Pct",
         ])
         for r in red_pause_records:
             w.writerow([
-                r["symbol"], r["mcap_cr"], r["close"], r["rvol"], r["peak_rvol"],
-                r["streak"], r["entry_above"], r["sl_below"], f"{r['sl_pct']}%", r["turnover_cr"],
+                r["symbol"], "/".join(r["indices"]), r["mcap_cr"], r["close"], r.get("pct_from_52w"),
+                r["rvol"], r["peak_rvol"], r["streak"], r["entry_above"], r["sl_below"], f"{r['sl_pct']}%",
             ])
 
     with open(DOCS_DATA_DIR / "rvol_positive_latest.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow([
-            "Symbol", "Market_Cap_Cr", "Close", "Day_Chg_Pct",
-            "RVOL_100", "Streak_Days", "Turnover_Cr", "High", "Low",
+            "Symbol", "Indices", "Market_Cap_Cr", "Close", "From_52W_High_Pct", "Day_Chg_Pct",
+            "RVOL_100", "Streak_Days", "Turnover_Cr",
         ])
         for r in positive_records:
             w.writerow([
-                r["symbol"], r["mcap_cr"], r["close"], f"{r['chg_pct']}%",
-                r["rvol"], r["streak"], r["turnover_cr"], r["high"], r["low"],
+                r["symbol"], "/".join(r["indices"]), r["mcap_cr"], r["close"], r.get("pct_from_52w"),
+                f"{r['chg_pct']}%", r["rvol"], r["streak"], r["turnover_cr"],
             ])
 
-    print(f"\nWeb bundle ready -> {json_path} (Triggered Follow-Throughs Today: {len(triggered_today)})")
+    print(f"\nWeb bundle ready -> {json_path} | 52W Breakouts={len(w52_breakouts)} | Bulk Deals={len(bulk_deals)}")
     return json_path
 
 
