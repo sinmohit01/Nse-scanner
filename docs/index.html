@@ -586,8 +586,9 @@
 
     <div class="meta-bar">
       <div id="rowCountText">Showing 0 stocks</div>
-      <div style="display:flex;gap:12px;align-items:center">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span id="liveStamp" style="font-size:0.78rem"></span>
+        <button class="ctrl-btn" id="levelsToggleBtn" onclick="toggleLevels()" title="Show or hide Entry, SL, and SL % columns">Entry/SL: OFF</button>
         <a class="dl-btn" id="dlCsv" href="data/red_pause_latest.csv" download>Download CSV</a>
       </div>
     </div>
@@ -614,6 +615,18 @@
     let KNOWN_UC_TRIGGERS = new Set();
     let HAS_LIVE_API = false;
     let SOUND_ON = false;
+    let SHOW_LEVELS = false;
+
+    function toggleLevels() {
+      SHOW_LEVELS = !SHOW_LEVELS;
+      const btn = document.getElementById("levelsToggleBtn");
+      if (btn) {
+        btn.textContent = SHOW_LEVELS ? "Entry/SL: ON" : "Entry/SL: OFF";
+        btn.classList.toggle("active", SHOW_LEVELS);
+      }
+      try { localStorage.setItem("nse_show_levels", SHOW_LEVELS ? "1" : "0"); } catch (e) {}
+      renderTable();
+    }
     let POLL_SECONDS = 15;
     let countdown = 15;
 
@@ -646,6 +659,12 @@
       try {
         const savedTheme = localStorage.getItem("nse_portal_theme") || "light";
         applyTheme(savedTheme);
+        const savedLvl = localStorage.getItem("nse_show_levels");
+        if (savedLvl === "1") {
+          SHOW_LEVELS = true;
+          const lb = document.getElementById("levelsToggleBtn");
+          if (lb) { lb.textContent = "Entry/SL: ON"; lb.classList.add("active"); }
+        }
         const savedFont = localStorage.getItem("nse_portal_font");
         if (savedFont) document.documentElement.style.setProperty("--font-scale", savedFont);
       } catch (e) { applyTheme("light"); }
@@ -775,6 +794,8 @@
       document.getElementById("chipTightSl").style.display = (tab === "red" || tab === "live") ? "inline-block" : "none";
       document.getElementById("chipLiveTrig").style.display = tab === "red" ? "inline-block" : "none";
       document.getElementById("chipRepeatBulk").style.display = tab === "bulk" ? "inline-block" : "none";
+      const lvlBtn = document.getElementById("levelsToggleBtn");
+      if (lvlBtn) lvlBtn.style.display = (tab === "red" || tab === "live" || tab === "uc" || tab === "uctrig") ? "inline-block" : "none";
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
       if (tab === "w52") sortKey = "pct_from_52w";
       else if (tab === "bulk") sortKey = activeBulkView === "smart" ? "net_buy_cr" : "repeat_days";
@@ -994,6 +1015,10 @@
       const body = document.getElementById("tableBody");
 
       if (currentTab === "red") {
+        const lvlTh = SHOW_LEVELS ? `
+          <th onclick="setSort('entry_above')">Entry &gt; High</th>
+          <th onclick="setSort('sl_below')">SL &lt; Low</th>
+          <th onclick="setSort('sl_pct')">SL %</th>` : "";
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
           <th onclick="setSort('pause_age')">Pause</th>
@@ -1001,17 +1026,18 @@
           <th>Live LTP</th>
           <th>Live Status</th>
           <th onclick="setSort('streak')">Streak</th>
-          <th onclick="setSort('pct_from_52w')">From 52W Hi</th>
-          <th onclick="setSort('entry_above')">Entry &gt; High</th>
-          <th onclick="setSort('sl_below')">SL &lt; Low</th>
-          <th onclick="setSort('sl_pct')">SL %</th>
+          <th onclick="setSort('pct_from_52w')">From 52W Hi</th>${lvlTh}
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="10" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="${SHOW_LEVELS ? 10 : 7}" class="empty">No stocks match these filters. Try Reset filters.</td></tr>`;
           return;
         }
         body.innerHTML = rows.map(r => {
           const isTrg = ((LIVE.quotes || {})[r.symbol] || {}).live_status === "TRIGGERED";
+          const lvlTd = SHOW_LEVELS ? `
+            <td class="entry-col">${fmtNum(r.entry_above)}</td>
+            <td class="sl-col">${fmtNum(r.sl_below)}</td>
+            <td>${r.sl_pct.toFixed(1)}%</td>` : "";
           return `<tr class="${isTrg ? "row-triggered" : ""}">
             <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
             <td>${pauseAgeBadge(r)}</td>
@@ -1019,39 +1045,40 @@
             <td>${liveCell(r.symbol, r.close)}</td>
             <td>${liveStatusBadge(r.symbol, r.entry_above)}</td>
             <td><span class="pill pill-amber">${r.streak}D</span></td>
-            <td>${from52wBadge(r)}</td>
-            <td class="entry-col">${fmtNum(r.entry_above)}</td>
-            <td class="sl-col">${fmtNum(r.sl_below)}</td>
-            <td>${r.sl_pct.toFixed(1)}%</td>
+            <td>${from52wBadge(r)}</td>${lvlTd}
           </tr>`;
         }).join("");
       } else if (currentTab === "live") {
+        const lvlTh = SHOW_LEVELS ? `
+          <th onclick="setSort('entry_above')">Entry &gt; High</th>
+          <th onclick="setSort('sl_below')">SL &lt; Low</th>
+          <th onclick="setSort('sl_pct')">SL %</th>` : "";
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
           <th onclick="setSort('pause_age')">Pause</th>
           <th onclick="setSort('mcap_cr')">Market Cap</th>
           <th onclick="setSort('ltp')">Live LTP</th>
-          <th onclick="setSort('pct_from_52w')">From 52W Hi</th>
-          <th onclick="setSort('entry_above')">Entry &gt; High</th>
-          <th onclick="setSort('sl_below')">SL &lt; Low</th>
-          <th onclick="setSort('sl_pct')">SL %</th>
+          <th onclick="setSort('pct_from_52w')">From 52W Hi</th>${lvlTh}
           <th>Triggered At</th>
         </tr>`;
         if (!rows.length) {
-          body.innerHTML = `<tr><td colspan="9" class="empty">No live Red-Pause breakouts triggered yet.</td></tr>`;
+          body.innerHTML = `<tr><td colspan="${SHOW_LEVELS ? 9 : 6}" class="empty">No live Red-Pause breakouts triggered yet.</td></tr>`;
           return;
         }
-        body.innerHTML = rows.map(r => `<tr class="row-triggered">
+        body.innerHTML = rows.map(r => {
+          const lvlTd = SHOW_LEVELS ? `
+          <td class="entry-col">${fmtNum(r.entry_above)}</td>
+          <td class="sl-col">${fmtNum(r.sl_below)}</td>
+          <td>${r.sl_pct.toFixed(1)}%</td>` : "";
+          return `<tr class="row-triggered">
           <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
           <td>${pauseAgeBadge(r)}</td>
           <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
           <td>${liveCell(r.symbol, r.ltp)}</td>
-          <td>${from52wBadge(r)}</td>
-          <td class="entry-col">${fmtNum(r.entry_above)}</td>
-          <td class="sl-col">${fmtNum(r.sl_below)}</td>
-          <td>${r.sl_pct.toFixed(1)}%</td>
+          <td>${from52wBadge(r)}</td>${lvlTd}
           <td><span class="pill pill-green">${r.triggered_at || 'LIVE'}</span></td>
-        </tr>`).join("");
+        </tr>`;
+        }).join("");
       } else if (currentTab === "w52") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
