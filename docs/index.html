@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE 100D RVOL Live Terminal</title>
+  <title>AMX Screener — Live NSE Breakout Portal</title>
   <style>
     :root {
       /* Chittorgarh.com Clean Financial Portal Light Theme (Default) */
@@ -237,6 +237,38 @@
     .tab-btn .cnt-amber { background: var(--amber-bg); color: var(--amber); }
     .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
     .tab-btn.active .cnt { background: rgba(255,255,255,0.24); color: #fff; }
+    .tab-drop-wrap { position: relative; display: inline-block; }
+    .tab-drop-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 195px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      padding: 5px;
+      z-index: 60;
+    }
+    .tab-drop-menu.open { display: flex; flex-direction: column; gap: 3px; }
+    .tab-drop-item {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      width: 100%;
+    }
+    .tab-drop-item:hover { background: var(--card-hover); color: var(--link); }
+    .tab-drop-item.active { background: var(--blue-soft); color: var(--blue); }
 
     .filter-panel {
       background: var(--card);
@@ -420,10 +452,10 @@
   <div class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark">NS</span>
+        <span class="brand-mark">AX</span>
         <div>
-          <h1>NSE 100D RVOL &amp; Breakout Portal</h1>
-          <div class="subtitle">Red-Pause &bull; 20% Upper Circuit 5m ORB &bull; 52W High BO &bull; 3-Day Bulk Deals</div>
+          <h1>AMX Screener</h1>
+          <div class="subtitle">Live NSE Swing, Volume &amp; Institutional Scanner</div>
         </div>
       </div>
       <div class="header-right">
@@ -494,15 +526,22 @@
       <button class="tab-btn" id="tabUCTrig" onclick="switchTab('uctrig')">
         UC 5m Triggered <span class="cnt cnt-amber" id="cntUCTrig">0</span>
       </button>
-      <button class="tab-btn" id="tabTrig1" onclick="switchTab('trig1')">
-        1D BO <span class="cnt" id="cntTrig1">-</span>
-      </button>
-      <button class="tab-btn" id="tabTrig2" onclick="switchTab('trig2')">
-        2D BO <span class="cnt" id="cntTrig2">-</span>
-      </button>
-      <button class="tab-btn" id="tabTrig3" onclick="switchTab('trig3')">
-        3D BO <span class="cnt" id="cntTrig3">-</span>
-      </button>
+      <div class="tab-drop-wrap" id="boDropWrap">
+        <button class="tab-btn" id="tabBoDrop" onclick="toggleBoMenu(event)">
+          <span id="lblBoDrop">Prev Day BO</span> <span class="cnt" id="cntBoTotal">-</span> <span style="font-size:0.7rem">&#9662;</span>
+        </button>
+        <div class="tab-drop-menu" id="boDropMenu">
+          <button class="tab-drop-item" id="boOpt1" onclick="selectBoTab('trig1')">
+            <span>1-Day Breakout</span><span class="cnt" id="cntTrig1">-</span>
+          </button>
+          <button class="tab-drop-item" id="boOpt2" onclick="selectBoTab('trig2')">
+            <span>2-Day Breakout</span><span class="cnt" id="cntTrig2">-</span>
+          </button>
+          <button class="tab-drop-item" id="boOpt3" onclick="selectBoTab('trig3')">
+            <span>3-Day Breakout</span><span class="cnt" id="cntTrig3">-</span>
+          </button>
+        </div>
+      </div>
       <button class="tab-btn" id="tabPos" onclick="switchTab('pos')">
         Positive + RVOL <span class="cnt" id="cntPos">-</span>
       </button>
@@ -784,10 +823,35 @@
       return `<span class="dist-far">Watching</span>`;
     }
 
+    function toggleBoMenu(e) {
+      e.stopPropagation();
+      document.getElementById("boDropMenu").classList.toggle("open");
+    }
+
+    function selectBoTab(tab) {
+      document.getElementById("boDropMenu").classList.remove("open");
+      switchTab(tab);
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("boDropWrap");
+      const menu = document.getElementById("boDropMenu");
+      if (wrap && menu && !wrap.contains(e.target)) menu.classList.remove("open");
+    });
+
     function switchTab(tab) {
       currentTab = tab;
-      const map = { red: "tabRed", live: "tabLive", w52: "tab52w", bulk: "tabBulk", uc: "tabUC", uctrig: "tabUCTrig", trig1: "tabTrig1", trig2: "tabTrig2", trig3: "tabTrig3", pos: "tabPos" };
+      const map = { red: "tabRed", live: "tabLive", w52: "tab52w", bulk: "tabBulk", uc: "tabUC", uctrig: "tabUCTrig", pos: "tabPos" };
       Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === tab));
+      const isBo = tab.startsWith("trig");
+      const boBtn = document.getElementById("tabBoDrop");
+      if (boBtn) boBtn.classList.toggle("active", isBo);
+      const boLbl = document.getElementById("lblBoDrop");
+      if (boLbl) boLbl.textContent = isBo ? `${tab.slice(4)}D BO` : "Prev Day BO";
+      ["trig1", "trig2", "trig3"].forEach((t, idx) => {
+        const el = document.getElementById(`boOpt${idx + 1}`);
+        if (el) el.classList.toggle("active", tab === t);
+      });
       document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
       document.getElementById("ageFilterRow").style.display = (tab === "red" || tab === "live") ? "flex" : "none";
       document.getElementById("bulkViewRow").style.display = tab === "bulk" ? "flex" : "none";
@@ -1319,9 +1383,13 @@
           document.getElementById(`cntBulkD${n}`).textContent = d ? d.count : 0;
         });
         const allTrigInit = DATA.triggered_today || [];
-        document.getElementById("cntTrig1").textContent = DATA.stats.triggered_1d ?? allTrigInit.filter(r => (r.pause_age || 1) === 1).length;
-        document.getElementById("cntTrig2").textContent = DATA.stats.triggered_2d ?? allTrigInit.filter(r => r.pause_age === 2).length;
-        document.getElementById("cntTrig3").textContent = DATA.stats.triggered_3d ?? allTrigInit.filter(r => r.pause_age === 3).length;
+        const c1 = DATA.stats.triggered_1d ?? allTrigInit.filter(r => (r.pause_age || 1) === 1).length;
+        const c2 = DATA.stats.triggered_2d ?? allTrigInit.filter(r => r.pause_age === 2).length;
+        const c3 = DATA.stats.triggered_3d ?? allTrigInit.filter(r => r.pause_age === 3).length;
+        document.getElementById("cntTrig1").textContent = c1;
+        document.getElementById("cntTrig2").textContent = c2;
+        document.getElementById("cntTrig3").textContent = c3;
+        document.getElementById("cntBoTotal").textContent = c1 + c2 + c3;
         const ucCnt = DATA.stats.upper_circuit_count || (DATA.upper_circuit || []).length;
         document.getElementById("cntUC").textContent = ucCnt;
         document.getElementById("kpiRed").textContent = DATA.stats.red_pause_count;
