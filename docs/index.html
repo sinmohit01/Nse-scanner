@@ -349,6 +349,16 @@
         </div>
       </div>
 
+      <div class="filter-row" id="bulkViewRow" style="display:none">
+        <div class="filter-group">
+          <span class="filter-label">Bulk Deals View</span>
+          <div class="seg-group" id="bulkViewGroup">
+            <button class="seg-btn active" data-bview="smart" onclick="setBulkView('smart')">Smart Money (<span id="cntBulkSmart">-</span>)</button>
+            <button class="seg-btn" data-bview="all" onclick="setBulkView('all')">All Bulk Deals &middot; RVOL + Live (<span id="cntBulkAll">-</span>)</button>
+          </div>
+        </div>
+      </div>
+
       <div class="filter-row">
         <input class="search-input" id="searchInput" type="text" placeholder="Search symbol..." oninput="renderTable()" />
         <span class="chip" id="chipStreak3" onclick="toggleChip('streak3')">Streak &ge; 3D</span>
@@ -409,6 +419,7 @@
     let currentTab = "red";
     let activeIndex = "ALL";
     let activeAge = "ALL";
+    let activeBulkView = "smart";
     let chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false, near52w: false };
     let sortKey = "streak";
     let sortDir = -1;
@@ -511,11 +522,12 @@
       Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === tab));
       document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
       document.getElementById("ageFilterRow").style.display = (tab === "red" || tab === "live") ? "flex" : "none";
+      document.getElementById("bulkViewRow").style.display = tab === "bulk" ? "flex" : "none";
       document.getElementById("chipTightSl").style.display = (tab === "red" || tab === "live") ? "inline-block" : "none";
       document.getElementById("chipLiveTrig").style.display = tab === "red" ? "inline-block" : "none";
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
       if (tab === "w52") sortKey = "pct_from_52w";
-      else if (tab === "bulk") sortKey = "net_buy_cr";
+      else if (tab === "bulk") sortKey = activeBulkView === "all" ? "rvol" : "net_buy_cr";
       else if (tab.startsWith("trig") || tab === "live") sortKey = "chg_pct";
       else sortKey = "streak";
       sortDir = -1;
@@ -531,6 +543,14 @@
     function setAge(age) {
       activeAge = age;
       document.querySelectorAll("#ageGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.age === age));
+      renderTable();
+    }
+
+    function setBulkView(view) {
+      activeBulkView = view;
+      document.querySelectorAll("#bulkViewGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.bview === view));
+      sortKey = view === "all" ? "rvol" : "net_buy_cr";
+      sortDir = -1;
       renderTable();
     }
 
@@ -634,7 +654,7 @@
         red: DATA.red_pause || [],
         live: liveRows,
         w52: DATA.w52_breakouts || [],
-        bulk: DATA.bulk_deals || [],
+        bulk: activeBulkView === "all" ? (DATA.bulk_deals_all || []) : (DATA.bulk_deals || []),
         trig1: allTrig.filter(r => (r.pause_age || 1) === 1),
         trig2: allTrig.filter(r => r.pause_age === 2),
         trig3: allTrig.filter(r => r.pause_age === 3),
@@ -765,6 +785,40 @@
           <td><strong>${r.streak}D</strong></td>
           <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
         </tr>`).join("");
+      } else if (currentTab === "bulk" && activeBulkView === "all") {
+        head.innerHTML = `<tr>
+          <th onclick="setSort('symbol')">Symbol</th>
+          <th onclick="setSort('side')">Side</th>
+          <th onclick="setSort('rvol')">100D RVOL</th>
+          <th onclick="setSort('streak')">Streak</th>
+          <th onclick="setSort('chg_pct')">EOD Chg</th>
+          <th>Live LTP (Live Chg)</th>
+          <th onclick="setSort('pct_from_52w')">From 52W Hi</th>
+          <th onclick="setSort('total_cr')">Deal Val (Cr)</th>
+          <th style="text-align:left">Top Clients</th>
+        </tr>`;
+        if (!rows.length) {
+          body.innerHTML = `<tr><td colspan="9" class="empty">No NSE bulk deals match these filters.</td></tr>`;
+          return;
+        }
+        body.innerHTML = rows.map(r => {
+          const sideCls = r.side === "BUY" ? "pill-green" : (r.side === "SELL" ? "pill-red" : "pill-amber");
+          const chgCls = (r.chg_pct || 0) >= 0 ? "pos" : "neg";
+          const chgSign = (r.chg_pct || 0) >= 0 ? "+" : "";
+          const rvHtml = (r.rvol || 0) > 0 ? `<span class="pill ${r.rvol >= 1.0 ? 'pill-green' : 'pill-purple'}">${r.rvol.toFixed(2)}x</span>` : `<span class="dist-far">-</span>`;
+          const strkHtml = (r.streak || 0) > 0 ? `<strong>${r.streak}D</strong>` : `<span class="dist-far">-</span>`;
+          return `<tr>
+            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+            <td><span class="pill ${sideCls}">${r.side}</span></td>
+            <td>${rvHtml}</td>
+            <td>${strkHtml}</td>
+            <td class="${chgCls}">${chgSign}${(r.chg_pct || 0).toFixed(2)}%</td>
+            <td>${liveCell(r.symbol, r.close)}</td>
+            <td>${from52wBadge(r)}</td>
+            <td>&#8377;${fmtNum(r.total_cr)} Cr</td>
+            <td class="buyer-cell" title="${r.buyers}">${r.buyers}</td>
+          </tr>`;
+        }).join("");
       } else if (currentTab === "bulk") {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
@@ -873,7 +927,11 @@
         document.getElementById("metaBox").innerHTML = `EOD: <strong>${DATA.trade_date_display}</strong>`;
         document.getElementById("cntRed").textContent = DATA.stats.red_pause_count;
         document.getElementById("cnt52w").textContent = DATA.stats.w52_breakout_count || 0;
-        document.getElementById("cntBulk").textContent = DATA.stats.bulk_deals_count || 0;
+        const bulkSmartCnt = DATA.stats.bulk_deals_count || 0;
+        const bulkAllCnt = DATA.stats.bulk_deals_all_count || (DATA.bulk_deals_all || []).length;
+        document.getElementById("cntBulk").textContent = bulkAllCnt || bulkSmartCnt;
+        document.getElementById("cntBulkSmart").textContent = bulkSmartCnt;
+        document.getElementById("cntBulkAll").textContent = bulkAllCnt;
         const allTrigInit = DATA.triggered_today || [];
         document.getElementById("cntTrig1").textContent = DATA.stats.triggered_1d ?? allTrigInit.filter(r => (r.pause_age || 1) === 1).length;
         document.getElementById("cntTrig2").textContent = DATA.stats.triggered_2d ?? allTrigInit.filter(r => r.pause_age === 2).length;

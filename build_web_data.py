@@ -241,6 +241,84 @@ def load_latest_institutional_bulk_deals(
     return out
 
 
+def load_all_bulk_deals_with_rvol(
+    index_sets: Dict[str, Set[str]],
+    w52_map: Dict[str, Tuple[float, str]],
+    mcap_map: Dict[str, float],
+) -> List[Dict[str, object]]:
+    """Return ALL unique symbols from the latest NSE bulk.csv with 100D RVOL, EOD Chg %, and Deal summary."""
+    rows: List[BulkDealRow] = []
+    if BULK_CACHE_FILE.exists():
+        rows = load_bulk_deals_from_csv(BULK_CACHE_FILE)
+    if not rows:
+        local_csvs = sorted(config.BASE_DIR.glob("Bulk-Deals-*.csv"))
+        if local_csvs:
+            all_local = load_bulk_deals_from_csv(local_csvs[-1])
+            if all_local:
+                max_dt = max(r.trade_date for r in all_local)
+                rows = [r for r in all_local if r.trade_date == max_dt]
+    if not rows:
+        return []
+
+    by_sym: Dict[str, List[BulkDealRow]] = {}
+    for r in rows:
+        by_sym.setdefault(r.symbol, []).append(r)
+
+    out: List[Dict[str, object]] = []
+    for sym, srows in by_sym.items():
+        buy_cr = sum((r.quantity * r.price) / 1e7 for r in srows if r.side == "BUY")
+        sell_cr = sum((r.quantity * r.price) / 1e7 for r in srows if r.side == "SELL")
+        tot_qty = sum(r.quantity for r in srows)
+        watp = (sum(r.quantity * r.price for r in srows) / tot_qty) if tot_qty > 0 else srows[0].price
+        side = "BUY/SELL" if (buy_cr > 0 and sell_cr > 0) else ("BUY" if buy_cr > 0 else "SELL")
+        latest_deal_dt = max(r.trade_date for r in srows)
+
+        bars = load_cached_bars(sym, MCAP_OHLCV_DIR)
+        if not bars:
+            bars = load_cached_bars(sym, config.OHLCV_CACHE_DIR)
+        close_px = bars[-1].close if bars else watp
+        eod_chg_pct = 0.0
+        rvol_val = 0.0
+        streak = 0
+        if bars:
+            if len(bars) >= 2 and bars[-2].close > 0:
+                eod_chg_pct = ((bars[-1].close - bars[-2].close) / bars[-2].close) * 100.0
+            rvol_val = _rvol(bars[-1])
+            for idx in range(len(bars) - 1, -1, -1):
+                if _rvol(bars[idx]) > 1.0:
+                    streak += 1
+                else:
+                    break
+
+        uniq_clients: List[str] = []
+        for r in sorted(srows, key=lambda x: -(x.quantity * x.price)):
+            if r.client_name and r.client_name not in uniq_clients:
+                uniq_clients.append(r.client_name)
+        w52 = _calc_52w_fields(sym, close_px, w52_map)
+        out.append({
+            "date": latest_deal_dt.strftime("%d %b %Y"),
+            "symbol": sym,
+            "mcap_cr": round(mcap_map.get(sym, 0.0), 1),
+            "indices": _tags_for_symbol(sym, index_sets),
+            "side": side,
+            "buy_cr": round(buy_cr, 2),
+            "sell_cr": round(sell_cr, 2),
+            "total_cr": round(buy_cr + sell_cr, 2),
+            "deals_count": len(srows),
+            "watp": round(watp, 2),
+            "close": round(close_px, 2),
+            "chg_pct": round(eod_chg_pct, 2),
+            "rvol": round(rvol_val, 2),
+            "streak": streak,
+            "buyers": ", ".join(uniq_clients[:3])[:70],
+            **w52,
+        })
+
+    out.sort(key=lambda x: (-x["rvol"], -x["total_cr"]))
+    print(f"Prepared All NSE Bulk Deals with RVOL: {len(out)} symbols")
+    return out
+
+
 def _tags_for_symbol(sym: str, index_sets: Dict[str, Set[str]]) -> List[str]:
     return [k for k in ("NIFTY50", "NIFTY100", "NIFTY200", "NIFTY500") if sym in index_sets.get(k, set())]
 
@@ -347,6 +425,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr, max_pause_age=3)
     triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, w52_map, mcap_map)
     bulk_deals = load_latest_institutional_bulk_deals(index_sets, w52_map, mcap_map, force_refresh=sync_latest)
+    bulk_deals_all = load_all_bulk_deals_with_rvol(index_sets, w52_map, mcap_map)
 
     positive_records = []
     for h in pos_hits:
@@ -423,6 +502,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "positive_rvol2x_count": sum(1 for r in positive_records if r["rvol"] >= 2.0),
             "w52_breakout_count": len(w52_breakouts),
             "bulk_deals_count": len(bulk_deals),
+            "bulk_deals_all_count": len(bulk_deals_all),
         },
         "focus_tight_sl": focus_tight_sl,
         "focus_high_rvol": focus_high_rvol,
@@ -431,6 +511,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
         "positive_green": positive_records,
         "w52_breakouts": w52_breakouts,
         "bulk_deals": bulk_deals,
+        "bulk_deals_all": bulk_deals_all,
     }
 
     json_path = DOCS_DATA_DIR / "latest.json"
