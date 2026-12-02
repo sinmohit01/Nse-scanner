@@ -120,7 +120,7 @@ def build_red_pause_watchlist(
             entry_trig = round(red_bar.high * 1.001, 2)
             sl_px = round(red_bar.low * 0.997, 2)
             sl_pct = (entry_trig - sl_px) / entry_trig * 100.0
-            if not (1.5 <= sl_pct <= 9.0):
+            if sl_pct <= 0:
                 continue
 
             turn_cr = (latest_bar.close * latest_bar.volume) / 1e7
