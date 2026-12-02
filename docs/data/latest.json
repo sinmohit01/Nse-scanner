@@ -1,21 +1,21 @@
 {
   "trade_date": "2026-12-02",
   "trade_date_display": "02 Dec 2026",
-  "updated_ist": "02 Dec 2026, 07:32 PM IST",
+  "updated_ist": "02 Dec 2026, 09:15 PM IST",
   "min_mcap_cr": 1000.0,
   "stats": {
-    "red_pause_count": 43,
-    "red_pause_1d": 39,
+    "red_pause_count": 44,
+    "red_pause_1d": 40,
     "red_pause_2d": 4,
     "red_pause_3d": 0,
-    "red_pause_mid_small": 23,
+    "red_pause_mid_small": 24,
     "triggered_today_count": 5,
     "triggered_1d": 4,
     "triggered_2d": 1,
     "triggered_3d": 0,
-    "positive_green_count": 134,
-    "positive_rvol2x_count": 47,
-    "w52_breakout_count": 30,
+    "positive_green_count": 137,
+    "positive_rvol2x_count": 49,
+    "w52_breakout_count": 32,
     "bulk_deals_count": 5,
     "bulk_deals_all_count": 36,
     "upper_circuit_count": 0
@@ -121,6 +121,25 @@
       "w52_high": 415.4,
       "pct_from_52w": -43.37,
       "w52_date": "02-DEC-2025"
+    },
+    {
+      "symbol": "DBOL",
+      "mcap_cr": 1078.4,
+      "indices": [],
+      "close": 162.44,
+      "rvol": 1.75,
+      "peak_rvol": 4.28,
+      "streak": 5,
+      "entry_above": 166.67,
+      "sl_below": 160.05,
+      "sl_pct": 3.97,
+      "turnover_cr": 8.3,
+      "pause_age": 1,
+      "red_date": "02 Dec",
+      "is_mid_small": true,
+      "w52_high": 162.7,
+      "pct_from_52w": -0.16,
+      "w52_date": "01-DEC-2026"
     },
     {
       "symbol": "HAPPYFORGE",
@@ -775,6 +794,25 @@
       "w52_high": 992.25,
       "pct_from_52w": -15.82,
       "w52_date": "08-JUN-2026"
+    },
+    {
+      "symbol": "DBOL",
+      "mcap_cr": 1078.4,
+      "indices": [],
+      "close": 162.44,
+      "rvol": 1.75,
+      "peak_rvol": 4.28,
+      "streak": 5,
+      "entry_above": 166.67,
+      "sl_below": 160.05,
+      "sl_pct": 3.97,
+      "turnover_cr": 8.3,
+      "pause_age": 1,
+      "red_date": "02 Dec",
+      "is_mid_small": true,
+      "w52_high": 162.7,
+      "pct_from_52w": -0.16,
+      "w52_date": "01-DEC-2026"
     },
     {
       "symbol": "KITEX",
@@ -2676,6 +2714,21 @@
       "w52_date": "21-SEP-2026"
     },
     {
+      "symbol": "PRIMESECU",
+      "mcap_cr": 1093.7,
+      "indices": [],
+      "close": 321.9,
+      "chg_pct": 2.53,
+      "rvol": 3.22,
+      "streak": 1,
+      "turnover_cr": 5.09,
+      "high": 332.0,
+      "low": 311.5,
+      "w52_high": 324.0,
+      "pct_from_52w": -0.65,
+      "w52_date": "23-JUN-2026"
+    },
+    {
       "symbol": "MIIL",
       "mcap_cr": 1491.9,
       "indices": [],
@@ -2689,6 +2742,21 @@
       "w52_high": 742.9,
       "pct_from_52w": -7.56,
       "w52_date": "27-AUG-2026"
+    },
+    {
+      "symbol": "SIGMAADV",
+      "mcap_cr": 19992.8,
+      "indices": [],
+      "close": 1055.05,
+      "chg_pct": 3.07,
+      "rvol": 3.02,
+      "streak": 1,
+      "turnover_cr": 97.32,
+      "high": 1074.75,
+      "low": 1030.0,
+      "w52_high": 1165.0,
+      "pct_from_52w": -9.44,
+      "w52_date": "06-OCT-2026"
     },
     {
       "symbol": "KALAMANDIR",
@@ -2961,6 +3029,21 @@
       "w52_high": 568.3,
       "pct_from_52w": -2.56,
       "w52_date": "04-NOV-2026"
+    },
+    {
+      "symbol": "SWARAJ",
+      "mcap_cr": 1152.5,
+      "indices": [],
+      "close": 436.25,
+      "chg_pct": 3.99,
+      "rvol": 1.49,
+      "streak": 1,
+      "turnover_cr": 9.32,
+      "high": 449.9,
+      "low": 424.9,
+      "w52_high": 436.25,
+      "pct_from_52w": 0.0,
+      "w52_date": "01-DEC-2026"
     },
     {
       "symbol": "CAPACITE",
@@ -3636,6 +3719,21 @@
       "w52_date": "03-JUL-2026"
     },
     {
+      "symbol": "SWARAJ",
+      "mcap_cr": 1152.5,
+      "indices": [],
+      "close": 436.25,
+      "chg_pct": 3.99,
+      "rvol": 1.49,
+      "streak": 1,
+      "turnover_cr": 9.32,
+      "high": 449.9,
+      "low": 424.9,
+      "w52_high": 436.25,
+      "pct_from_52w": 0.0,
+      "w52_date": "01-DEC-2026"
+    },
+    {
       "symbol": "SANGAMIND",
       "mcap_cr": 3618.3,
       "indices": [],
@@ -3747,6 +3845,21 @@
       "w52_high": 669.0,
       "pct_from_52w": -0.49,
       "w52_date": "01-DEC-2026"
+    },
+    {
+      "symbol": "PRIMESECU",
+      "mcap_cr": 1093.7,
+      "indices": [],
+      "close": 321.9,
+      "chg_pct": 2.53,
+      "rvol": 3.22,
+      "streak": 1,
+      "turnover_cr": 5.09,
+      "high": 332.0,
+      "low": 311.5,
+      "w52_high": 324.0,
+      "pct_from_52w": -0.65,
+      "w52_date": "23-JUN-2026"
     },
     {
       "symbol": "DHANBANK",
@@ -4678,30 +4791,6 @@
     },
     {
       "date": "02 Dec 2026",
-      "symbol": "ATALREAL",
-      "mcap_cr": 0.0,
-      "indices": [],
-      "side": "BUY",
-      "buy_cr": 0.97,
-      "sell_cr": 0,
-      "total_cr": 0.97,
-      "deals_count": 1,
-      "watp": 13.91,
-      "close": 13.79,
-      "chg_pct": -0.51,
-      "rvol": 0.03,
-      "streak": 0,
-      "repeat_days": 1,
-      "repeat_dates": [
-        "02 Dec"
-      ],
-      "buyers": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
-      "w52_high": 36.7,
-      "pct_from_52w": -62.43,
-      "w52_date": "14-AUG-2026"
-    },
-    {
-      "date": "02 Dec 2026",
       "symbol": "TVSINVIT",
       "mcap_cr": 0.0,
       "indices": [],
@@ -4915,6 +5004,30 @@
       "w52_high": 0.0,
       "pct_from_52w": null,
       "w52_date": ""
+    },
+    {
+      "date": "02 Dec 2026",
+      "symbol": "ATALREAL",
+      "mcap_cr": 0.0,
+      "indices": [],
+      "side": "BUY",
+      "buy_cr": 0.97,
+      "sell_cr": 0,
+      "total_cr": 0.97,
+      "deals_count": 1,
+      "watp": 13.91,
+      "close": 13.91,
+      "chg_pct": 0.0,
+      "rvol": 0.0,
+      "streak": 0,
+      "repeat_days": 1,
+      "repeat_dates": [
+        "02 Dec"
+      ],
+      "buyers": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
+      "w52_high": 36.7,
+      "pct_from_52w": -62.1,
+      "w52_date": "14-AUG-2026"
     },
     {
       "date": "02 Dec 2026",
@@ -5589,30 +5702,6 @@
         },
         {
           "date": "02 Dec 2026",
-          "symbol": "ATALREAL",
-          "mcap_cr": 0.0,
-          "indices": [],
-          "side": "BUY",
-          "buy_cr": 0.97,
-          "sell_cr": 0,
-          "total_cr": 0.97,
-          "deals_count": 1,
-          "watp": 13.91,
-          "close": 13.79,
-          "chg_pct": -0.51,
-          "rvol": 0.03,
-          "streak": 0,
-          "repeat_days": 1,
-          "repeat_dates": [
-            "02 Dec"
-          ],
-          "buyers": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
-          "w52_high": 36.7,
-          "pct_from_52w": -62.43,
-          "w52_date": "14-AUG-2026"
-        },
-        {
-          "date": "02 Dec 2026",
           "symbol": "TVSINVIT",
           "mcap_cr": 0.0,
           "indices": [],
@@ -5826,6 +5915,30 @@
           "w52_high": 0.0,
           "pct_from_52w": null,
           "w52_date": ""
+        },
+        {
+          "date": "02 Dec 2026",
+          "symbol": "ATALREAL",
+          "mcap_cr": 0.0,
+          "indices": [],
+          "side": "BUY",
+          "buy_cr": 0.97,
+          "sell_cr": 0,
+          "total_cr": 0.97,
+          "deals_count": 1,
+          "watp": 13.91,
+          "close": 13.91,
+          "chg_pct": 0.0,
+          "rvol": 0.0,
+          "streak": 0,
+          "repeat_days": 1,
+          "repeat_dates": [
+            "02 Dec"
+          ],
+          "buyers": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
+          "w52_high": 36.7,
+          "pct_from_52w": -62.1,
+          "w52_date": "14-AUG-2026"
         },
         {
           "date": "02 Dec 2026",
