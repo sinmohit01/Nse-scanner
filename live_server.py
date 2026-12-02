@@ -34,6 +34,7 @@ from live_monitor import (
     _save_sent_alerts,
     _send_telegram,
     fetch_google_finance_quotes,
+    update_and_evaluate_uc_orb,
 )
 
 DOCS_DIR = config.BASE_DIR / "docs"
@@ -60,6 +61,8 @@ def _load_initial_state() -> None:
         "total_watched": 0,
         "live_triggers_count": 0,
         "live_triggers": [],
+        "uc_live_triggers_count": 0,
+        "uc_live_triggers": [],
         "quotes": {},
     }
 
@@ -69,6 +72,7 @@ def _evaluate_and_store(
     quotes_map: Dict[str, Dict[str, float]],
     source_name: str,
     total_watched: int,
+    angel: AngelSmartAPIFeed,
 ) -> None:
     global _LIVE_PAYLOAD
     now_ist = datetime.now(IST)
@@ -118,6 +122,8 @@ def _evaluate_and_store(
                 if _send_telegram(msg):
                     sent_alerts.add(sym)
 
+    upper_circuit = latest.get("upper_circuit") or []
+    uc_live_triggers = update_and_evaluate_uc_orb(upper_circuit, quotes_map, now_ist, angel, sent_alerts, init_from_eod=False)
     _save_sent_alerts(today_str, sent_alerts)
 
     payload = {
@@ -128,6 +134,8 @@ def _evaluate_and_store(
         "total_watched": total_watched,
         "live_triggers_count": len(live_triggers),
         "live_triggers": live_triggers,
+        "uc_live_triggers_count": len(uc_live_triggers),
+        "uc_live_triggers": uc_live_triggers,
         "quotes": quotes_map,
     }
 
@@ -153,6 +161,7 @@ def _background_poller() -> None:
             bulk_deals = latest.get("bulk_deals") or []
             bulk_deals_all = latest.get("bulk_deals_all") or []
             bulk_days_flat = [r for d in (latest.get("bulk_deal_days") or []) for r in (d.get("deals") or [])]
+            upper_circuit = latest.get("upper_circuit") or []
             positive = latest.get("positive_green") or []
 
             priority_syms: List[str] = []
@@ -160,7 +169,7 @@ def _background_poller() -> None:
             prev_close_map: Dict[str, float] = {}
             seen: Set[str] = set()
 
-            for r in red_pause + triggered_prev + w52_breakouts + bulk_deals + bulk_deals_all + bulk_days_flat:
+            for r in red_pause + triggered_prev + upper_circuit + w52_breakouts + bulk_deals + bulk_deals_all + bulk_days_flat:
                 s = r["symbol"]
                 prev_close_map[s] = float(r.get("close") or r.get("today_close") or 0.0)
                 if s not in seen:
@@ -185,7 +194,7 @@ def _background_poller() -> None:
                     fresh = angel.fetch_quotes(all_syms)
                     if fresh:
                         quotes_cache.update(fresh)
-                        _evaluate_and_store(latest, quotes_cache, "ANGEL_ONE_LIVE", len(all_syms))
+                        _evaluate_and_store(latest, quotes_cache, "ANGEL_ONE_LIVE", len(all_syms), angel)
                 else:
                     # Fast lane: refresh ALL priority Red-Pause + Prev-Day Breakouts every cycle (~1.5s)
                     fresh_prio = fetch_google_finance_quotes(priority_syms, prev_close_map, max_workers=16)
@@ -202,7 +211,7 @@ def _background_poller() -> None:
                         quotes_cache.update(fresh_other)
 
                     if quotes_cache:
-                        _evaluate_and_store(latest, quotes_cache, "GOOGLE_FINANCE_LIVE", len(all_syms))
+                        _evaluate_and_store(latest, quotes_cache, "GOOGLE_FINANCE_LIVE", len(all_syms), angel)
 
                 print(
                     f"[LIVE SERVER {datetime.now(IST).strftime('%H:%M:%S IST')}] "

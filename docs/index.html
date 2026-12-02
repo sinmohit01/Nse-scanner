@@ -95,6 +95,8 @@
       margin-bottom: 14px;
     }
     .live-banner-title { font-size: 0.84rem; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+    .uc-banner { display: none; background: rgba(245, 158, 11, 0.12); border: 1px solid var(--amber); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
+    .uc-banner-title { font-size: 0.84rem; font-weight: 700; color: var(--amber); margin-bottom: 6px; }
 
     .tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn {
@@ -284,6 +286,11 @@
       <div class="focus-pills" id="liveBannerPills"></div>
     </div>
 
+    <div class="uc-banner" id="ucLiveBanner">
+      <div class="uc-banner-title">LIVE UPPER CIRCUIT 9:15 (5-MIN) BREAKOUTS TRIGGERED NOW</div>
+      <div class="focus-pills" id="ucBannerPills"></div>
+    </div>
+
     <div class="tabs">
       <button class="tab-btn active" id="tabRed" onclick="switchTab('red')">
         Red-Pause Watchlist <span class="cnt" id="cntRed">-</span>
@@ -296,6 +303,12 @@
       </button>
       <button class="tab-btn" id="tabBulk" onclick="switchTab('bulk')">
         Bulk Deals <span class="cnt" id="cntBulk">-</span>
+      </button>
+      <button class="tab-btn" id="tabUC" onclick="switchTab('uc')">
+        Upper Circuit <span class="cnt" id="cntUC">-</span>
+      </button>
+      <button class="tab-btn" id="tabUCTrig" onclick="switchTab('uctrig')">
+        UC 5m Triggered <span class="cnt cnt-amber" id="cntUCTrig">0</span>
       </button>
       <button class="tab-btn" id="tabTrig1" onclick="switchTab('trig1')">
         1D BO <span class="cnt" id="cntTrig1">-</span>
@@ -411,9 +424,10 @@
 
   <script>
     let DATA = null;
-    let LIVE = { quotes: {}, live_triggers: [], is_market_live: false, updated_ist: "" };
+    let LIVE = { quotes: {}, live_triggers: [], uc_live_triggers: [], is_market_live: false, updated_ist: "" };
     let PREV_LTP = {};
     let KNOWN_TRIGGERS = new Set();
+    let KNOWN_UC_TRIGGERS = new Set();
     let HAS_LIVE_API = false;
     let SOUND_ON = false;
     let POLL_SECONDS = 15;
@@ -484,9 +498,23 @@
     function repeatStars(r) {
       const n = Number(r.repeat_days || 0);
       if (n < 2) return "";
-      const stars = "★".repeat(Math.min(n, 3));
+      const stars = n <= 6 ? "★".repeat(n) : `★★★★★+${n - 5}`;
       const dts = (r.repeat_dates || []).join(", ");
-      return `<span style="color:#f59e0b;font-size:0.74rem;margin-left:5px;letter-spacing:1px" title="Repeated ${n} of last 3 bulk deal days (${dts})">${stars}</span>`;
+      return `<span style="color:#f59e0b;font-size:0.74rem;margin-left:5px;letter-spacing:1px" title="Continuous ${n}-day repeat (${dts})">${stars}</span>`;
+    }
+
+    function ucStatusBadge(sym) {
+      const q = (LIVE.quotes || {})[sym];
+      if (!q || !q.uc_live_status || q.uc_live_status === "WAITING_915") return `<span class="dist-far">Wait 9:15</span>`;
+      if (q.uc_live_status === "FORMING_5M") return `<span class="pill pill-purple">9:15 5m Forming</span>`;
+      if (q.uc_live_status === "UC_5M_TRIGGERED") return `<span class="pill pill-amber">5M TRIGGERED</span>`;
+      if (q.uc_live_status === "SL_BREACHED") return `<span class="pill pill-red">5M SL HIT</span>`;
+      if (q.orb_5m_high > 0 && q.ltp > 0) {
+        const dist = ((q.orb_5m_high - q.ltp) / q.ltp) * 100.0;
+        if (dist > 0 && dist <= 1.5) return `<span class="dist-near">${dist.toFixed(1)}% to 5m Hi</span>`;
+        if (dist > 0) return `<span class="dist-far">${dist.toFixed(1)}% away</span>`;
+      }
+      return `<span class="dist-far">Watching 5m</span>`;
     }
 
     function from52wBadge(r) {
@@ -529,7 +557,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      const map = { red: "tabRed", live: "tabLive", w52: "tab52w", bulk: "tabBulk", trig1: "tabTrig1", trig2: "tabTrig2", trig3: "tabTrig3", pos: "tabPos" };
+      const map = { red: "tabRed", live: "tabLive", w52: "tab52w", bulk: "tabBulk", uc: "tabUC", uctrig: "tabUCTrig", trig1: "tabTrig1", trig2: "tabTrig2", trig3: "tabTrig3", pos: "tabPos" };
       Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === tab));
       document.getElementById("focusBox").style.display = tab === "red" ? "block" : "none";
       document.getElementById("ageFilterRow").style.display = (tab === "red" || tab === "live") ? "flex" : "none";
@@ -540,7 +568,7 @@
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
       if (tab === "w52") sortKey = "pct_from_52w";
       else if (tab === "bulk") sortKey = activeBulkView === "smart" ? "net_buy_cr" : "repeat_days";
-      else if (tab.startsWith("trig") || tab === "live") sortKey = "chg_pct";
+      else if (tab.startsWith("trig") || tab === "live" || tab === "uc" || tab === "uctrig") sortKey = "chg_pct";
       else sortKey = "streak";
       sortDir = -1;
       renderTable();
@@ -627,6 +655,28 @@
       } else {
         banner.style.display = "none";
       }
+
+      const ucBanner = document.getElementById("ucLiveBanner");
+      const ucPills = document.getElementById("ucBannerPills");
+      const ucTrigs = LIVE.uc_live_triggers || [];
+      document.getElementById("cntUCTrig").textContent = ucTrigs.length;
+      let newUcFound = false;
+      ucTrigs.forEach(t => {
+        if (!KNOWN_UC_TRIGGERS.has(t.symbol)) {
+          if (KNOWN_UC_TRIGGERS.size > 0) newUcFound = true;
+          KNOWN_UC_TRIGGERS.add(t.symbol);
+        }
+      });
+      if (newUcFound) playChime();
+      if (ucTrigs.length) {
+        ucBanner.style.display = "block";
+        ucPills.innerHTML = ucTrigs.map(t => `<a class="focus-pill" href="${tvLink(t.symbol)}" target="_blank" rel="noopener">
+          ${t.symbol} <span class="hi-a">5m BO &#8377;${fmtNum(t.ltp)} (+${t.chg_pct.toFixed(1)}%)</span>
+          <span style="color:var(--muted);font-size:0.72rem">5m SL &#8377;${fmtNum(t.orb_5m_low)}</span>
+        </a>`).join("");
+      } else {
+        ucBanner.style.display = "none";
+      }
     }
 
     function renderFocusCards() {
@@ -661,6 +711,18 @@
         };
       });
 
+      const ucMap = Object.fromEntries((DATA.upper_circuit || []).map(r => [r.symbol, r]));
+      const ucLiveRows = (LIVE.uc_live_triggers || []).map(t => {
+        const base = ucMap[t.symbol] || {};
+        return {
+          ...t,
+          indices: base.indices || [],
+          rvol: base.rvol || 0,
+          streak: base.streak || 0,
+          w52_high: base.w52_high || 0,
+          pct_from_52w: base.pct_from_52w ?? null,
+        };
+      });
       const allTrig = DATA.triggered_today || [];
       const sourceMap = {
         red: DATA.red_pause || [],
@@ -672,6 +734,8 @@
         trig1: allTrig.filter(r => (r.pause_age || 1) === 1),
         trig2: allTrig.filter(r => r.pause_age === 2),
         trig3: allTrig.filter(r => r.pause_age === 3),
+        uc: DATA.upper_circuit || [],
+        uctrig: ucLiveRows,
         pos: DATA.positive_green || [],
       };
       const source = sourceMap[currentTab] || [];
@@ -857,6 +921,67 @@
           <td>${from52wBadge(r)}</td>
           <td class="buyer-cell" title="${r.buyers}">${r.buyers}</td>
         </tr>`).join("");
+      } else if (currentTab === "uc") {
+        head.innerHTML = `<tr>
+          <th onclick="setSort('symbol')">Symbol</th>
+          <th onclick="setSort('uc_status')">UC Status</th>
+          <th onclick="setSort('band_pct')">Band</th>
+          <th onclick="setSort('mcap_cr')">Market Cap</th>
+          <th>Live LTP</th>
+          <th>9:15 5m High</th>
+          <th>5m Low (SL)</th>
+          <th>Live 5m Status</th>
+          <th onclick="setSort('rvol')">100D RVOL</th>
+          <th onclick="setSort('pct_from_52w')">From 52W Hi</th>
+        </tr>`;
+        if (!rows.length) {
+          body.innerHTML = `<tr><td colspan="10" class="empty">No Upper Circuit (MCAP &gt; &#8377;1,000 Cr) stocks on latest EOD.</td></tr>`;
+          return;
+        }
+        body.innerHTML = rows.map(r => {
+          const lq = (LIVE.quotes || {})[r.symbol] || {};
+          const isTrg = lq.uc_live_status === "UC_5M_TRIGGERED";
+          const stCls = r.uc_status === "UC LOCKED" ? "pill-green" : "pill-amber";
+          return `<tr class="${isTrg ? "row-triggered" : ""}">
+            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+            <td><span class="pill ${stCls}">${r.uc_status}</span></td>
+            <td><strong>${r.band_pct}%</strong></td>
+            <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+            <td>${liveCell(r.symbol, r.close)}</td>
+            <td class="entry-col">${lq.orb_5m_high > 0 ? fmtNum(lq.orb_5m_high) : "-"}</td>
+            <td class="sl-col">${lq.orb_5m_low > 0 ? fmtNum(lq.orb_5m_low) : "-"}</td>
+            <td>${ucStatusBadge(r.symbol)}</td>
+            <td><span class="pill pill-purple">${(r.rvol || 0).toFixed(1)}x</span></td>
+            <td>${from52wBadge(r)}</td>
+          </tr>`;
+        }).join("");
+      } else if (currentTab === "uctrig") {
+        head.innerHTML = `<tr>
+          <th onclick="setSort('symbol')">Symbol</th>
+          <th>UC Status</th>
+          <th onclick="setSort('band_pct')">Band</th>
+          <th onclick="setSort('mcap_cr')">Market Cap</th>
+          <th onclick="setSort('ltp')">Live LTP</th>
+          <th onclick="setSort('orb_5m_high')">9:15 5m High</th>
+          <th onclick="setSort('orb_5m_low')">5m Low (SL)</th>
+          <th onclick="setSort('sl_pct')">SL %</th>
+          <th>Triggered At</th>
+        </tr>`;
+        if (!rows.length) {
+          body.innerHTML = `<tr><td colspan="9" class="empty">No Upper Circuit 9:15 (5-min) breakouts triggered yet.</td></tr>`;
+          return;
+        }
+        body.innerHTML = rows.map(r => `<tr class="row-triggered">
+          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+          <td><span class="pill pill-amber">${r.uc_status || "UC"}</span></td>
+          <td><strong>${r.band_pct || "-"}%</strong></td>
+          <td>&#8377;${fmtInt(r.mcap_cr)} Cr</td>
+          <td>${liveCell(r.symbol, r.ltp)}</td>
+          <td class="entry-col">${fmtNum(r.orb_5m_high)}</td>
+          <td class="sl-col">${fmtNum(r.orb_5m_low)}</td>
+          <td>${(r.sl_pct || 0).toFixed(1)}%</td>
+          <td><span class="pill pill-amber">${r.triggered_at || "LIVE"}</span></td>
+        </tr>`).join("");
       } else if (currentTab.startsWith("trig")) {
         head.innerHTML = `<tr>
           <th onclick="setSort('symbol')">Symbol</th>
@@ -957,6 +1082,7 @@
         document.getElementById("cntTrig1").textContent = DATA.stats.triggered_1d ?? allTrigInit.filter(r => (r.pause_age || 1) === 1).length;
         document.getElementById("cntTrig2").textContent = DATA.stats.triggered_2d ?? allTrigInit.filter(r => r.pause_age === 2).length;
         document.getElementById("cntTrig3").textContent = DATA.stats.triggered_3d ?? allTrigInit.filter(r => r.pause_age === 3).length;
+        document.getElementById("cntUC").textContent = DATA.stats.upper_circuit_count || (DATA.upper_circuit || []).length;
         document.getElementById("cntPos").textContent = DATA.stats.positive_green_count;
         renderFocusCards();
         await refreshLiveQuotes();

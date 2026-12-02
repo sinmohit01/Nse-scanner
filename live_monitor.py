@@ -43,6 +43,7 @@ LATEST_JSON = DOCS_DATA_DIR / "latest.json"
 LIVE_QUOTES_JSON = DOCS_DATA_DIR / "live_quotes.json"
 ANGEL_TOKENS_CACHE = config.DATA_DIR / "angel_nse_tokens.json"
 ALERT_STATE_FILE = config.DATA_DIR / "sent_alerts_state.json"
+UC_ORB_STATE_FILE = config.DATA_DIR / "uc_orb_5m_state.json"
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -105,6 +106,7 @@ def _send_telegram(text: str) -> bool:
 class AngelSmartAPIFeed:
     LOGIN_URL = "https://apiconnect.angelone.in/rest/auth/angelbroking/user/v1/loginByPassword"
     QUOTE_URL = "https://apiconnect.angelone.in/rest/secure/angelbroking/market/v1/quote/"
+    CANDLE_URL = "https://apiconnect.angelone.in/rest/secure/angelbroking/historical/v1/getCandleData"
     SCRIP_MASTER_URL = "https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json"
 
     def __init__(self) -> None:
@@ -215,6 +217,32 @@ class AngelSmartAPIFeed:
 
         return quotes
 
+    def fetch_first_5m_candle(self, symbol: str, trade_date_str: str) -> Optional[Tuple[float, float]]:
+        """Fetch official 09:15-09:20 AM 5-min (high, low) candle from Angel One SmartAPI."""
+        if not self.jwt_token and not self.login():
+            return None
+        tmap = self._load_token_map()
+        token = tmap.get(symbol)
+        if not token:
+            return None
+        body = json.dumps({
+            "exchange": "NSE",
+            "symboltoken": token,
+            "interval": "FIVE_MINUTE",
+            "fromdate": f"{trade_date_str} 09:15",
+            "todate": f"{trade_date_str} 09:20",
+        }).encode("utf-8")
+        req = urllib.request.Request(self.CANDLE_URL, data=body, headers=self._headers())
+        try:
+            with urllib.request.urlopen(req, timeout=10, context=_build_ssl_context()) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+            candles = res.get("data") or []
+            if candles and len(candles[0]) >= 4:
+                return round(float(candles[0][2]), 2), round(float(candles[0][3]), 2)
+        except Exception:
+            pass
+        return None
+
 
 # ---------------------------------------------------------------------------
 # Feed 2: FREE Live Google Finance NSE Quotes (Zero API Key, Zero 429!)
@@ -302,6 +330,125 @@ def _save_sent_alerts(today_str: str, syms: Set[str]) -> None:
     )
 
 
+def _load_uc_orb_state(today_str: str) -> Dict[str, Dict[str, object]]:
+    if not UC_ORB_STATE_FILE.exists():
+        return {}
+    try:
+        d = json.loads(UC_ORB_STATE_FILE.read_text(encoding="utf-8"))
+        if d.get("date") == today_str and isinstance(d.get("stocks"), dict):
+            return d["stocks"]
+    except Exception:
+        pass
+    return {}
+
+
+def _save_uc_orb_state(today_str: str, stocks_map: Dict[str, Dict[str, object]]) -> None:
+    UC_ORB_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    UC_ORB_STATE_FILE.write_text(
+        json.dumps({"date": today_str, "stocks": stocks_map}, indent=2),
+        encoding="utf-8",
+    )
+
+
+def update_and_evaluate_uc_orb(
+    uc_list: List[Dict[str, object]],
+    quotes_map: Dict[str, Dict[str, float]],
+    now_ist: datetime,
+    angel: AngelSmartAPIFeed,
+    sent_alerts: Set[str],
+    init_from_eod: bool = False,
+) -> List[Dict[str, object]]:
+    """
+    Track 09:15-09:20 AM IST 5-min candle High/Low for Upper Circuit watchlist stocks.
+    After 09:20 AM IST, trigger whenever Live LTP breaks above the 5-min High (SL = 5-min Low).
+    """
+    if not uc_list:
+        return []
+
+    today_str = now_ist.strftime("%Y-%m-%d")
+    orb_state = _load_uc_orb_state(today_str)
+    hm = now_ist.hour * 60 + now_ist.minute
+    in_orb_window = (9 * 60 + 15) <= hm < (9 * 60 + 20)
+    after_orb = hm >= (9 * 60 + 20) and hm <= (15 * 60 + 35)
+    uc_triggers: List[Dict[str, object]] = []
+    state_changed = False
+
+    for r in uc_list:
+        sym = r["symbol"]
+        q = quotes_map.get(sym)
+        if not q:
+            continue
+        ltp = float(q["ltp"])
+        st = orb_state.get(sym) or {}
+
+        if not init_from_eod and in_orb_window:
+            cur_hi = max(float(st.get("high") or 0.0), ltp, float(q.get("high") or ltp) if q.get("volume", 0) > 0 else ltp)
+            cur_lo = min(float(st.get("low") or ltp), ltp, float(q.get("low") or ltp) if q.get("volume", 0) > 0 else ltp)
+            st = {"high": round(cur_hi, 2), "low": round(cur_lo, 2), "locked": False, "source": "LIVE_5M"}
+            orb_state[sym] = st
+            state_changed = True
+        elif not init_from_eod and after_orb:
+            if not st.get("locked"):
+                if st.get("high") and st.get("low"):
+                    st["locked"] = True
+                    orb_state[sym] = st
+                    state_changed = True
+                else:
+                    # Server started after 9:20 AM: try official Angel One 09:15 5-min candle first
+                    c5 = angel.fetch_first_5m_candle(sym, today_str) if angel.is_configured else None
+                    if c5:
+                        st = {"high": c5[0], "low": c5[1], "locked": True, "source": "ANGEL_5M"}
+                    else:
+                        st = {"high": round(ltp, 2), "low": round(min(ltp, float(q.get("low") or ltp)), 2), "locked": True, "source": "LATE_LOCK"}
+                    orb_state[sym] = st
+                    state_changed = True
+
+        orb_hi = float(st.get("high") or 0.0)
+        orb_lo = float(st.get("low") or 0.0)
+        locked = bool(st.get("locked", False))
+        q["orb_5m_high"] = orb_hi
+        q["orb_5m_low"] = orb_lo
+        q["orb_locked"] = locked
+
+        if not init_from_eod and after_orb and locked and orb_hi > 0:
+            is_trig = ltp > orb_hi
+            is_sl = orb_lo > 0 and ltp < orb_lo
+            q["uc_live_status"] = "UC_5M_TRIGGERED" if is_trig else ("SL_BREACHED" if is_sl else "WATCHING_5M")
+            if is_trig:
+                sl_pct = round(((orb_hi - orb_lo) / orb_hi) * 100.0, 2) if orb_hi > 0 and orb_lo > 0 else 0.0
+                uc_triggers.append({
+                    "symbol": sym,
+                    "mcap_cr": r["mcap_cr"],
+                    "uc_status": r.get("uc_status", "UC LOCKED"),
+                    "band_pct": r.get("band_pct", 0),
+                    "ltp": ltp,
+                    "orb_5m_high": orb_hi,
+                    "orb_5m_low": orb_lo,
+                    "sl_pct": sl_pct,
+                    "chg_pct": q["chg_pct"],
+                    "triggered_at": now_ist.strftime("%I:%M:%S %p IST"),
+                })
+                alert_key = f"UC5M:{sym}"
+                if alert_key not in sent_alerts:
+                    msg = (
+                        f"<b>UC 9:15 (5-MIN) BREAKOUT: {sym}</b> ({r.get('uc_status', '')} {r.get('band_pct', '')}%)\n"
+                        f"LTP: Rs {ltp:.2f} ({q['chg_pct']:+.2f}%)\n"
+                        f"5m High Broken: &gt; Rs {orb_hi:.2f}\n"
+                        f"5m Low SL: &lt; Rs {orb_lo:.2f} ({sl_pct:.1f}%)\n"
+                        f"Chart: https://www.tradingview.com/chart/?symbol=NSE%3A{sym}"
+                    )
+                    if _send_telegram(msg):
+                        sent_alerts.add(alert_key)
+        elif in_orb_window:
+            q["uc_live_status"] = "FORMING_5M"
+        else:
+            q["uc_live_status"] = "WAITING_915"
+
+    if state_changed:
+        _save_uc_orb_state(today_str, orb_state)
+    return uc_triggers
+
+
 def _is_market_hours(now_ist: datetime) -> bool:
     if now_ist.weekday() >= 5:
         return False
@@ -324,12 +471,13 @@ def run_once(
     bulk_deals = latest.get("bulk_deals") or []
     bulk_deals_all = latest.get("bulk_deals_all") or []
     bulk_days_flat = [r for d in (latest.get("bulk_deal_days") or []) for r in (d.get("deals") or [])]
+    upper_circuit = latest.get("upper_circuit") or []
     positive = latest.get("positive_green") or []
 
     all_syms: List[str] = []
     prev_close_map: Dict[str, float] = {}
     seen: Set[str] = set()
-    for bucket in (red_pause, triggered_prev, w52_breakouts, bulk_deals, bulk_deals_all, bulk_days_flat, positive):
+    for bucket in (red_pause, triggered_prev, w52_breakouts, upper_circuit, bulk_deals, bulk_deals_all, bulk_days_flat, positive):
         for r in bucket:
             s = r["symbol"]
             if s not in prev_close_map:
@@ -421,6 +569,7 @@ def run_once(
                 if _send_telegram(msg):
                     sent_alerts.add(sym)
 
+    uc_live_triggers = update_and_evaluate_uc_orb(upper_circuit, quotes, now_ist, angel, sent_alerts, init_from_eod=init_from_eod)
     _save_sent_alerts(today_str, sent_alerts)
 
     payload = {
@@ -431,6 +580,8 @@ def run_once(
         "total_watched": len(all_syms),
         "live_triggers_count": len(live_triggers),
         "live_triggers": live_triggers,
+        "uc_live_triggers_count": len(uc_live_triggers),
+        "uc_live_triggers": uc_live_triggers,
         "quotes": quotes,
     }
 

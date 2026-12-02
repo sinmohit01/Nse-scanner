@@ -40,6 +40,7 @@ INDICES_DIR = config.DATA_DIR / "indices"
 W52_CACHE_FILE = config.DATA_DIR / "nse_52w_high_low.csv"
 BULK_CACHE_FILE = config.DATA_DIR / "nse_daily_bulk.csv"
 BULK_HISTORY_FILE = DOCS_DATA_DIR / "bulk_history.json"
+PRICE_BAND_CACHE_FILE = config.DATA_DIR / "nse_price_bands.csv"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NSE_INDEX_URLS = {
@@ -50,6 +51,7 @@ NSE_INDEX_URLS = {
 }
 NSE_52W_URL = "https://nsearchives.nseindia.com/content/CM_52_wk_High_low_{dmy}.csv"
 NSE_BULK_ARCHIVE_URL = "https://nsearchives.nseindia.com/content/equities/bulk.csv"
+NSE_PRICE_BAND_URL = "https://nsearchives.nseindia.com/content/equities/sec_list.csv"
 
 
 def _parse_float(raw: str) -> float:
@@ -290,7 +292,7 @@ def _summarize_bulk_day_rows(
             if cname and cname not in uniq_clients:
                 uniq_clients.append(cname)
         w52 = _calc_52w_fields(sym, close_px, w52_map)
-        rep_dates = repeat_map.get(sym, [])
+        rep_dates = repeat_map.get((day_iso, sym), [])
         out.append({
             "date": dt_disp,
             "symbol": sym,
@@ -321,22 +323,33 @@ def load_3day_bulk_deals_with_rvol(
     w52_map: Dict[str, Tuple[float, str]],
     mcap_map: Dict[str, float],
     max_days: int = 3,
+    max_streak_days: int = 20,
 ) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], Dict[str, List[str]]]:
     """
-    Maintain a rolling 3-trading-day NSE Bulk Deals archive (`docs/data/bulk_history.json`),
-    compute daily repeat counts (`repeat_days` = 1/2/3 across those 3 days), and return:
-      (latest_day_all_deals, bulk_deal_days_list, repeat_map).
+    Display ONLY the latest 3 Bulk Deal trading days in the UI, while tracking up to 20
+    trading days of symbol history in `docs/data/bulk_history.json` so stocks repeating
+    continuously for 2, 3, 4, 5+ consecutive days get the exact number of stars.
     """
-    history: Dict[str, List[Dict[str, object]]] = {}
+    history_days: Dict[str, List[Dict[str, object]]] = {}
+    symbol_dates: Dict[str, List[str]] = {}
+
     if BULK_HISTORY_FILE.exists():
         try:
             loaded = json.loads(BULK_HISTORY_FILE.read_text(encoding="utf-8"))
             if isinstance(loaded, dict):
-                history = loaded
+                if "days" in loaded and isinstance(loaded["days"], dict):
+                    history_days = loaded["days"]
+                    symbol_dates = loaded.get("symbol_dates") or {}
+                else:
+                    history_days = loaded
+                    for iso, items in loaded.items():
+                        if isinstance(items, list):
+                            symbol_dates[iso] = sorted({str(r.get("symbol") or "").upper() for r in items if r.get("symbol")})
         except Exception:
-            history = {}
+            history_days = {}
+            symbol_dates = {}
 
-    def _ingest_rows(rows_in: List[BulkDealRow]) -> None:
+    def _ingest_rows(rows_in: List[BulkDealRow], store_full: bool = True) -> None:
         by_dt: Dict[str, List[Dict[str, object]]] = {}
         for r in rows_in:
             iso = r.trade_date.strftime("%Y-%m-%d")
@@ -349,44 +362,62 @@ def load_3day_bulk_deals_with_rvol(
             })
         for iso, items in by_dt.items():
             if items:
-                history[iso] = items
+                if store_full:
+                    history_days[iso] = items
+                symbol_dates[iso] = sorted({str(x["symbol"]).upper() for x in items if x.get("symbol")})
 
     if BULK_CACHE_FILE.exists():
-        _ingest_rows(load_bulk_deals_from_csv(BULK_CACHE_FILE))
+        _ingest_rows(load_bulk_deals_from_csv(BULK_CACHE_FILE), store_full=True)
 
-    if len(history) < max_days:
+    if len(history_days) < max_days or len(symbol_dates) < 12:
         local_csvs = sorted(config.BASE_DIR.glob("Bulk-Deals-*.csv"))
         if local_csvs:
             all_local = load_bulk_deals_from_csv(local_csvs[-1])
             if all_local:
                 all_dates = sorted({r.trade_date for r in all_local}, reverse=True)
-                for dt_cand in all_dates:
+                for dt_cand in all_dates[:max_streak_days]:
                     iso = dt_cand.strftime("%Y-%m-%d")
-                    if iso not in history:
-                        day_rows = [r for r in all_local if r.trade_date == dt_cand]
-                        _ingest_rows(day_rows)
-                    if len(history) >= max_days:
-                        break
+                    day_rows = [r for r in all_local if r.trade_date == dt_cand]
+                    need_full = (iso not in history_days) and (len(history_days) < max_days)
+                    if need_full or iso not in symbol_dates:
+                        _ingest_rows(day_rows, store_full=need_full)
 
-    if not history:
+    if not history_days:
         return [], [], {}
 
-    keep_dates = sorted(history.keys(), reverse=True)[:max_days]
-    trimmed_history = {d: history[d] for d in keep_dates}
+    keep_dates = sorted(history_days.keys(), reverse=True)[:max_days]
+    keep_sym_dates = sorted(symbol_dates.keys(), reverse=True)[:max_streak_days]
+    trimmed_days = {d: history_days[d] for d in keep_dates}
+    trimmed_syms = {d: symbol_dates[d] for d in keep_sym_dates}
     BULK_HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
-    BULK_HISTORY_FILE.write_text(json.dumps(trimmed_history), encoding="utf-8")
+    BULK_HISTORY_FILE.write_text(
+        json.dumps({"days": trimmed_days, "symbol_dates": trimmed_syms}),
+        encoding="utf-8",
+    )
 
-    repeat_map: Dict[str, List[str]] = {}
+    sym_sets = {iso: set(trimmed_syms.get(iso, [])) for iso in keep_sym_dates}
+    repeat_map: Dict[Tuple[str, str], List[str]] = {}
+    latest_repeat_map: Dict[str, List[str]] = {}
     for iso in keep_dates:
-        lbl = datetime.strptime(iso, "%Y-%m-%d").strftime("%d %b")
-        syms_on_day = {str(r.get("symbol") or "").upper() for r in trimmed_history[iso] if r.get("symbol")}
-        for sym in syms_on_day:
-            repeat_map.setdefault(sym, []).append(lbl)
+        if iso not in keep_sym_dates:
+            continue
+        start_pos = keep_sym_dates.index(iso)
+        for sym in sym_sets.get(iso, set()):
+            streak_labels: List[str] = []
+            for pos in range(start_pos, len(keep_sym_dates)):
+                d_iso = keep_sym_dates[pos]
+                if sym in sym_sets.get(d_iso, set()):
+                    streak_labels.append(datetime.strptime(d_iso, "%Y-%m-%d").strftime("%d %b"))
+                else:
+                    break
+            repeat_map[(iso, sym)] = streak_labels
+            if iso == keep_dates[0]:
+                latest_repeat_map[sym] = streak_labels
 
     bulk_deal_days: List[Dict[str, object]] = []
     for idx, iso in enumerate(keep_dates, 1):
         lbl = datetime.strptime(iso, "%Y-%m-%d").strftime("%d %b")
-        deals = _summarize_bulk_day_rows(iso, trimmed_history[iso], index_sets, w52_map, mcap_map, repeat_map)
+        deals = _summarize_bulk_day_rows(iso, trimmed_days[iso], index_sets, w52_map, mcap_map, repeat_map)
         bulk_deal_days.append({
             "day_num": idx,
             "date": iso,
@@ -396,13 +427,117 @@ def load_3day_bulk_deals_with_rvol(
         })
 
     latest_all = bulk_deal_days[0]["deals"] if bulk_deal_days else []
-    rep_2plus = sum(1 for v in repeat_map.values() if len(v) >= 2)
+    max_rep = max((len(v) for v in latest_repeat_map.values()), default=0)
+    rep_2plus = sum(1 for v in latest_repeat_map.values() if len(v) >= 2)
     print(
-        f"Prepared 3-Day NSE Bulk Deals: "
+        f"Prepared 3-Day NSE Bulk Deals (20D streak tracking): "
         + ", ".join(f"D{d['day_num']}({d['label']})={d['count']}" for d in bulk_deal_days)
-        + f" | Repeated(2D+)={rep_2plus}"
+        + f" | Repeated(2D+)={rep_2plus} | MaxStreak={max_rep}D"
     )
-    return latest_all, bulk_deal_days, repeat_map
+    return latest_all, bulk_deal_days, latest_repeat_map
+
+
+def load_nse_price_bands(force_refresh: bool = False) -> Dict[str, float]:
+    """Download official NSE sec_list.csv to get exact daily Upper Circuit band (2/5/10/20%)."""
+    ctx = _build_ssl_context()
+    if force_refresh or not PRICE_BAND_CACHE_FILE.exists():
+        try:
+            req = urllib.request.Request(NSE_PRICE_BAND_URL, headers=YF_HEADERS)
+            with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                raw = resp.read().decode("utf-8-sig", errors="replace")
+            if "Symbol" in raw or "SYMBOL" in raw:
+                PRICE_BAND_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+                PRICE_BAND_CACHE_FILE.write_text(raw, encoding="utf-8")
+        except Exception:
+            pass
+
+    bands: Dict[str, float] = {}
+    if PRICE_BAND_CACHE_FILE.exists():
+        with open(PRICE_BAND_CACHE_FILE, "r", encoding="utf-8-sig", errors="replace") as f:
+            for rec in csv.DictReader(f):
+                norm = {str(k).strip().lower(): str(v).strip() for k, v in rec.items() if k}
+                sym = norm.get("symbol", "").upper()
+                b_str = norm.get("band", "") or norm.get("price band", "")
+                if sym and b_str and b_str.lower() != "no band":
+                    b_val = _parse_float(b_str.replace("%", ""))
+                    if b_val in (2.0, 5.0, 10.0, 20.0):
+                        bands[sym] = b_val
+    print(f"Loaded official NSE Price Bands: {len(bands)} symbols")
+    return bands
+
+
+def compute_upper_circuit_watchlist(
+    latest_dt: date,
+    index_sets: Dict[str, Set[str]],
+    w52_map: Dict[str, Tuple[float, str]],
+    mcap_map: Dict[str, float],
+    band_map: Dict[str, float],
+) -> List[Dict[str, object]]:
+    """
+    Detect MCAP > Rs 1,000 Cr NSE stocks that either LOCKED on Upper Circuit or
+    TOUCHED Upper Circuit intraday on the latest session (for next-day 9:15 5m ORB breakout).
+    """
+    uc_list: List[Dict[str, object]] = []
+    for sym, mc in mcap_map.items():
+        bars = load_cached_bars(sym, MCAP_OHLCV_DIR)
+        if len(bars) < 2:
+            continue
+        today_bar = bars[-1]
+        prev_bar = bars[-2]
+        if today_bar.trade_date != latest_dt or prev_bar.close <= 0:
+            continue
+
+        high_chg = ((today_bar.high - prev_bar.close) / prev_bar.close) * 100.0
+        close_chg = ((today_bar.close - prev_bar.close) / prev_bar.close) * 100.0
+
+        band = band_map.get(sym, 0.0)
+        uc_status = ""
+        if band > 0:
+            if close_chg >= (band - 0.20):
+                uc_status = "UC LOCKED"
+            elif high_chg >= (band - 0.20):
+                uc_status = "UC TOUCHED"
+        else:
+            if close_chg >= 19.6:
+                band, uc_status = 20.0, "UC LOCKED"
+            elif high_chg >= 19.6:
+                band, uc_status = 20.0, "UC TOUCHED"
+            elif 9.80 <= close_chg <= 10.15 and abs(today_bar.high - today_bar.close) <= today_bar.close * 0.002:
+                band, uc_status = 10.0, "UC LOCKED"
+            elif 4.85 <= close_chg <= 5.10 and abs(today_bar.high - today_bar.close) <= today_bar.close * 0.002:
+                band, uc_status = 5.0, "UC LOCKED"
+
+        if not uc_status:
+            continue
+
+        rv_today = _rvol(today_bar)
+        streak = 0
+        for idx in range(len(bars) - 1, -1, -1):
+            if _rvol(bars[idx]) > 1.0:
+                streak += 1
+            else:
+                break
+        w52 = _calc_52w_fields(sym, today_bar.close, w52_map)
+        uc_list.append({
+            "symbol": sym,
+            "mcap_cr": round(mc, 1),
+            "indices": _tags_for_symbol(sym, index_sets),
+            "close": round(today_bar.close, 2),
+            "high": round(today_bar.high, 2),
+            "low": round(today_bar.low, 2),
+            "chg_pct": round(close_chg, 2),
+            "high_chg_pct": round(high_chg, 2),
+            "band_pct": int(band),
+            "uc_status": uc_status,
+            "rvol": round(rv_today, 2),
+            "streak": streak,
+            "turnover_cr": round((today_bar.close * today_bar.volume) / 1e7, 1),
+            **w52,
+        })
+
+    uc_list.sort(key=lambda x: (0 if x["uc_status"] == "UC LOCKED" else 1, -x["band_pct"], -x["chg_pct"], -x["rvol"]))
+    print(f"Prepared Upper Circuit Watchlist (MCAP>1K): {len(uc_list)} stocks")
+    return uc_list
 
 
 def _tags_for_symbol(sym: str, index_sets: Dict[str, Set[str]]) -> List[str]:
@@ -497,6 +632,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
     index_sets = load_nifty_indices(force_refresh=sync_latest)
     w52_map = load_52w_high_low(force_refresh=sync_latest)
+    band_map = load_nse_price_bands(force_refresh=sync_latest)
 
     pos_hits = run_screener(
         universe="mcap1000",
@@ -510,6 +646,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     mcap_map = fetch_mcap_universe(min_mcap_cr=min_mcap_cr, force_refresh=False)
     latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr, max_pause_age=3)
     triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, w52_map, mcap_map)
+    upper_circuit = compute_upper_circuit_watchlist(latest_dt, index_sets, w52_map, mcap_map, band_map)
     bulk_deals = load_latest_institutional_bulk_deals(index_sets, w52_map, mcap_map, force_refresh=sync_latest)
     bulk_deals_all, bulk_deal_days, bulk_repeat_map = load_3day_bulk_deals_with_rvol(index_sets, w52_map, mcap_map)
     for bd in bulk_deals:
@@ -593,6 +730,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "w52_breakout_count": len(w52_breakouts),
             "bulk_deals_count": len(bulk_deals),
             "bulk_deals_all_count": len(bulk_deals_all),
+            "upper_circuit_count": len(upper_circuit),
         },
         "focus_tight_sl": focus_tight_sl,
         "focus_high_rvol": focus_high_rvol,
@@ -603,6 +741,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
         "bulk_deals": bulk_deals,
         "bulk_deals_all": bulk_deals_all,
         "bulk_deal_days": bulk_deal_days,
+        "upper_circuit": upper_circuit,
     }
 
     json_path = DOCS_DATA_DIR / "latest.json"
