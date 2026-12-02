@@ -491,21 +491,14 @@ def compute_upper_circuit_watchlist(
         close_chg = ((today_bar.close - prev_bar.close) / prev_bar.close) * 100.0
 
         band = band_map.get(sym, 0.0)
+        # Strictly 20% Upper Circuit stocks only (exclude 2%, 5%, and 10% bands)
+        if band > 0 and band != 20.0:
+            continue
         uc_status = ""
-        if band > 0:
-            if close_chg >= (band - 0.20):
-                uc_status = "UC LOCKED"
-            elif high_chg >= (band - 0.20):
-                uc_status = "UC TOUCHED"
-        else:
-            if close_chg >= 19.6:
-                band, uc_status = 20.0, "UC LOCKED"
-            elif high_chg >= 19.6:
-                band, uc_status = 20.0, "UC TOUCHED"
-            elif 9.80 <= close_chg <= 10.15 and abs(today_bar.high - today_bar.close) <= today_bar.close * 0.002:
-                band, uc_status = 10.0, "UC LOCKED"
-            elif 4.85 <= close_chg <= 5.10 and abs(today_bar.high - today_bar.close) <= today_bar.close * 0.002:
-                band, uc_status = 5.0, "UC LOCKED"
+        if close_chg >= 19.6:
+            band, uc_status = 20.0, "UC LOCKED"
+        elif high_chg >= 19.6:
+            band, uc_status = 20.0, "UC TOUCHED"
 
         if not uc_status:
             continue
