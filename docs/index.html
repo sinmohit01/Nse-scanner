@@ -351,10 +351,12 @@
 
       <div class="filter-row" id="bulkViewRow" style="display:none">
         <div class="filter-group">
-          <span class="filter-label">Bulk Deals View</span>
+          <span class="filter-label">Bulk Deals</span>
           <div class="seg-group" id="bulkViewGroup">
             <button class="seg-btn active" data-bview="smart" onclick="setBulkView('smart')">Smart Money (<span id="cntBulkSmart">-</span>)</button>
-            <button class="seg-btn" data-bview="all" onclick="setBulkView('all')">All Bulk Deals &middot; RVOL + Live (<span id="cntBulkAll">-</span>)</button>
+            <button class="seg-btn" data-bview="d1" onclick="setBulkView('d1')"><span id="lblBulkD1">Day 1</span> (<span id="cntBulkD1">-</span>)</button>
+            <button class="seg-btn" data-bview="d2" onclick="setBulkView('d2')"><span id="lblBulkD2">Day 2</span> (<span id="cntBulkD2">-</span>)</button>
+            <button class="seg-btn" data-bview="d3" onclick="setBulkView('d3')"><span id="lblBulkD3">Day 3</span> (<span id="cntBulkD3">-</span>)</button>
           </div>
         </div>
       </div>
@@ -366,6 +368,7 @@
         <span class="chip" id="chipRvol2x" onclick="toggleChip('rvol2x')">RVOL &ge; 2x</span>
         <span class="chip" id="chipTightSl" onclick="toggleChip('tightSl')">SL &lt; 5%</span>
         <span class="chip" id="chipLiveTrig" onclick="toggleChip('liveTrig')">Live Triggered Only</span>
+        <span class="chip" id="chipRepeatBulk" style="display:none" onclick="toggleChip('repeatBulk')">Repeated &#9733;&#9733;+</span>
         <button class="reset-btn" onclick="resetFilters()">Reset filters</button>
       </div>
     </section>
@@ -420,7 +423,7 @@
     let activeIndex = "ALL";
     let activeAge = "ALL";
     let activeBulkView = "smart";
-    let chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false, near52w: false };
+    let chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false, near52w: false, repeatBulk: false };
     let sortKey = "streak";
     let sortDir = -1;
 
@@ -478,6 +481,14 @@
       return `<span class="pill ${cls}" title="Red Pause on ${r.red_date || ''}">${age}D${dt}</span>`;
     }
 
+    function repeatStars(r) {
+      const n = Number(r.repeat_days || 0);
+      if (n < 2) return "";
+      const stars = "★".repeat(Math.min(n, 3));
+      const dts = (r.repeat_dates || []).join(", ");
+      return `<span style="color:#f59e0b;font-size:0.74rem;margin-left:5px;letter-spacing:1px" title="Repeated ${n} of last 3 bulk deal days (${dts})">${stars}</span>`;
+    }
+
     function from52wBadge(r) {
       const q = (LIVE.quotes || {})[r.symbol];
       let pct = r.pct_from_52w;
@@ -525,9 +536,10 @@
       document.getElementById("bulkViewRow").style.display = tab === "bulk" ? "flex" : "none";
       document.getElementById("chipTightSl").style.display = (tab === "red" || tab === "live") ? "inline-block" : "none";
       document.getElementById("chipLiveTrig").style.display = tab === "red" ? "inline-block" : "none";
+      document.getElementById("chipRepeatBulk").style.display = tab === "bulk" ? "inline-block" : "none";
       document.getElementById("dlCsv").href = tab === "pos" ? "data/rvol_positive_latest.csv" : "data/red_pause_latest.csv";
       if (tab === "w52") sortKey = "pct_from_52w";
-      else if (tab === "bulk") sortKey = activeBulkView === "all" ? "rvol" : "net_buy_cr";
+      else if (tab === "bulk") sortKey = activeBulkView === "smart" ? "net_buy_cr" : "repeat_days";
       else if (tab.startsWith("trig") || tab === "live") sortKey = "chg_pct";
       else sortKey = "streak";
       sortDir = -1;
@@ -549,14 +561,14 @@
     function setBulkView(view) {
       activeBulkView = view;
       document.querySelectorAll("#bulkViewGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.bview === view));
-      sortKey = view === "all" ? "rvol" : "net_buy_cr";
+      sortKey = view === "smart" ? "net_buy_cr" : "repeat_days";
       sortDir = -1;
       renderTable();
     }
 
     function toggleChip(key) {
       chips[key] = !chips[key];
-      const map = { liveTrig: "chipLiveTrig", rvol2x: "chipRvol2x", streak3: "chipStreak3", tightSl: "chipTightSl", near52w: "chipNear52w" };
+      const map = { liveTrig: "chipLiveTrig", rvol2x: "chipRvol2x", streak3: "chipStreak3", tightSl: "chipTightSl", near52w: "chipNear52w", repeatBulk: "chipRepeatBulk" };
       document.getElementById(map[key]).classList.toggle("active", chips[key]);
       renderTable();
     }
@@ -568,8 +580,8 @@
       document.querySelectorAll("#ageGroup .seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.age === "ALL"));
       document.getElementById("mcapSelect").value = "ALL";
       document.getElementById("searchInput").value = "";
-      chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false, near52w: false };
-      ["chipLiveTrig", "chipRvol2x", "chipStreak3", "chipTightSl", "chipNear52w"].forEach(id => document.getElementById(id).classList.remove("active"));
+      chips = { liveTrig: false, rvol2x: false, streak3: false, tightSl: false, near52w: false, repeatBulk: false };
+      ["chipLiveTrig", "chipRvol2x", "chipStreak3", "chipTightSl", "chipNear52w", "chipRepeatBulk"].forEach(id => document.getElementById(id).classList.remove("active"));
       renderTable();
     }
 
@@ -654,7 +666,9 @@
         red: DATA.red_pause || [],
         live: liveRows,
         w52: DATA.w52_breakouts || [],
-        bulk: activeBulkView === "all" ? (DATA.bulk_deals_all || []) : (DATA.bulk_deals || []),
+        bulk: activeBulkView === "smart"
+          ? (DATA.bulk_deals || [])
+          : (((DATA.bulk_deal_days || [])[Number(activeBulkView.slice(1)) - 1] || {}).deals || []),
         trig1: allTrig.filter(r => (r.pause_age || 1) === 1),
         trig2: allTrig.filter(r => r.pause_age === 2),
         trig3: allTrig.filter(r => r.pause_age === 3),
@@ -675,6 +689,7 @@
         if ((currentTab === "red" || currentTab === "live") && activeAge !== "ALL" && String(r.pause_age || 1) !== activeAge) return false;
         if (currentTab !== "bulk" && !matchesMcap(r.mcap_cr || 0, mcapVal)) return false;
         if (currentTab === "bulk" && mcapVal !== "ALL" && r.mcap_cr > 0 && !matchesMcap(r.mcap_cr, mcapVal)) return false;
+        if (currentTab === "bulk" && chips.repeatBulk && (r.repeat_days || 0) < 2) return false;
         if (chips.rvol2x && (r.rvol || 0) < 2.0) return false;
         if (chips.streak3 && (r.streak || 0) < 3) return false;
         if (chips.near52w && (r.pct_from_52w === null || r.pct_from_52w === undefined || r.pct_from_52w < -10.0)) return false;
@@ -785,9 +800,9 @@
           <td><strong>${r.streak}D</strong></td>
           <td class="pos">+${r.chg_pct.toFixed(2)}%</td>
         </tr>`).join("");
-      } else if (currentTab === "bulk" && activeBulkView === "all") {
+      } else if (currentTab === "bulk" && activeBulkView !== "smart") {
         head.innerHTML = `<tr>
-          <th onclick="setSort('symbol')">Symbol</th>
+          <th onclick="setSort('repeat_days')">Symbol</th>
           <th onclick="setSort('side')">Side</th>
           <th onclick="setSort('rvol')">100D RVOL</th>
           <th onclick="setSort('streak')">Streak</th>
@@ -808,7 +823,7 @@
           const rvHtml = (r.rvol || 0) > 0 ? `<span class="pill ${r.rvol >= 1.0 ? 'pill-green' : 'pill-purple'}">${r.rvol.toFixed(2)}x</span>` : `<span class="dist-far">-</span>`;
           const strkHtml = (r.streak || 0) > 0 ? `<strong>${r.streak}D</strong>` : `<span class="dist-far">-</span>`;
           return `<tr>
-            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}</td>
+            <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${repeatStars(r)}${topIndexBadge(r.indices)}</td>
             <td><span class="pill ${sideCls}">${r.side}</span></td>
             <td>${rvHtml}</td>
             <td>${strkHtml}</td>
@@ -834,7 +849,7 @@
           return;
         }
         body.innerHTML = rows.map(r => `<tr>
-          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${topIndexBadge(r.indices)}${r.is_institutional ? '<span class="pill pill-green" style="margin-left:5px;font-size:0.66rem">INST</span>' : ''}</td>
+          <td><a class="sym-link" href="${tvLink(r.symbol)}" target="_blank" rel="noopener">${r.symbol}</a>${repeatStars(r)}${topIndexBadge(r.indices)}${r.is_institutional ? '<span class="pill pill-green" style="margin-left:5px;font-size:0.66rem">INST</span>' : ''}</td>
           <td style="color:var(--muted)">${r.date}</td>
           <td class="pos">&#8377;${fmtNum(r.net_buy_cr)} Cr</td>
           <td>${fmtNum(r.watp)}</td>
@@ -928,10 +943,16 @@
         document.getElementById("cntRed").textContent = DATA.stats.red_pause_count;
         document.getElementById("cnt52w").textContent = DATA.stats.w52_breakout_count || 0;
         const bulkSmartCnt = DATA.stats.bulk_deals_count || 0;
+        const bulkDays = DATA.bulk_deal_days || [];
         const bulkAllCnt = DATA.stats.bulk_deals_all_count || (DATA.bulk_deals_all || []).length;
         document.getElementById("cntBulk").textContent = bulkAllCnt || bulkSmartCnt;
         document.getElementById("cntBulkSmart").textContent = bulkSmartCnt;
-        document.getElementById("cntBulkAll").textContent = bulkAllCnt;
+        [0, 1, 2].forEach(i => {
+          const d = bulkDays[i];
+          const n = i + 1;
+          document.getElementById(`lblBulkD${n}`).textContent = d ? `Day ${n} · ${d.label}` : `Day ${n}`;
+          document.getElementById(`cntBulkD${n}`).textContent = d ? d.count : 0;
+        });
         const allTrigInit = DATA.triggered_today || [];
         document.getElementById("cntTrig1").textContent = DATA.stats.triggered_1d ?? allTrigInit.filter(r => (r.pause_age || 1) === 1).length;
         document.getElementById("cntTrig2").textContent = DATA.stats.triggered_2d ?? allTrigInit.filter(r => r.pause_age === 2).length;

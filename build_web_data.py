@@ -39,6 +39,7 @@ DOCS_DATA_DIR = config.BASE_DIR / "docs" / "data"
 INDICES_DIR = config.DATA_DIR / "indices"
 W52_CACHE_FILE = config.DATA_DIR / "nse_52w_high_low.csv"
 BULK_CACHE_FILE = config.DATA_DIR / "nse_daily_bulk.csv"
+BULK_HISTORY_FILE = DOCS_DATA_DIR / "bulk_history.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NSE_INDEX_URLS = {
@@ -241,37 +242,30 @@ def load_latest_institutional_bulk_deals(
     return out
 
 
-def load_all_bulk_deals_with_rvol(
+def _summarize_bulk_day_rows(
+    day_iso: str,
+    raw_items: List[Dict[str, object]],
     index_sets: Dict[str, Set[str]],
     w52_map: Dict[str, Tuple[float, str]],
     mcap_map: Dict[str, float],
+    repeat_map: Dict[str, List[str]],
 ) -> List[Dict[str, object]]:
-    """Return ALL unique symbols from the latest NSE bulk.csv with 100D RVOL, EOD Chg %, and Deal summary."""
-    rows: List[BulkDealRow] = []
-    if BULK_CACHE_FILE.exists():
-        rows = load_bulk_deals_from_csv(BULK_CACHE_FILE)
-    if not rows:
-        local_csvs = sorted(config.BASE_DIR.glob("Bulk-Deals-*.csv"))
-        if local_csvs:
-            all_local = load_bulk_deals_from_csv(local_csvs[-1])
-            if all_local:
-                max_dt = max(r.trade_date for r in all_local)
-                rows = [r for r in all_local if r.trade_date == max_dt]
-    if not rows:
-        return []
+    by_sym: Dict[str, List[Dict[str, object]]] = {}
+    for r in raw_items:
+        sym = str(r.get("symbol") or "").upper()
+        if sym:
+            by_sym.setdefault(sym, []).append(r)
 
-    by_sym: Dict[str, List[BulkDealRow]] = {}
-    for r in rows:
-        by_sym.setdefault(r.symbol, []).append(r)
-
+    dt_obj = datetime.strptime(day_iso, "%Y-%m-%d").date()
+    dt_disp = dt_obj.strftime("%d %b %Y")
     out: List[Dict[str, object]] = []
+
     for sym, srows in by_sym.items():
-        buy_cr = sum((r.quantity * r.price) / 1e7 for r in srows if r.side == "BUY")
-        sell_cr = sum((r.quantity * r.price) / 1e7 for r in srows if r.side == "SELL")
-        tot_qty = sum(r.quantity for r in srows)
-        watp = (sum(r.quantity * r.price for r in srows) / tot_qty) if tot_qty > 0 else srows[0].price
+        buy_cr = sum((float(r["qty"]) * float(r["price"])) / 1e7 for r in srows if r["side"] == "BUY")
+        sell_cr = sum((float(r["qty"]) * float(r["price"])) / 1e7 for r in srows if r["side"] == "SELL")
+        tot_qty = sum(float(r["qty"]) for r in srows)
+        watp = (sum(float(r["qty"]) * float(r["price"]) for r in srows) / tot_qty) if tot_qty > 0 else float(srows[0]["price"])
         side = "BUY/SELL" if (buy_cr > 0 and sell_cr > 0) else ("BUY" if buy_cr > 0 else "SELL")
-        latest_deal_dt = max(r.trade_date for r in srows)
 
         bars = load_cached_bars(sym, MCAP_OHLCV_DIR)
         if not bars:
@@ -291,12 +285,14 @@ def load_all_bulk_deals_with_rvol(
                     break
 
         uniq_clients: List[str] = []
-        for r in sorted(srows, key=lambda x: -(x.quantity * x.price)):
-            if r.client_name and r.client_name not in uniq_clients:
-                uniq_clients.append(r.client_name)
+        for r in sorted(srows, key=lambda x: -(float(x["qty"]) * float(x["price"]))):
+            cname = str(r.get("client") or "").strip()
+            if cname and cname not in uniq_clients:
+                uniq_clients.append(cname)
         w52 = _calc_52w_fields(sym, close_px, w52_map)
+        rep_dates = repeat_map.get(sym, [])
         out.append({
-            "date": latest_deal_dt.strftime("%d %b %Y"),
+            "date": dt_disp,
             "symbol": sym,
             "mcap_cr": round(mcap_map.get(sym, 0.0), 1),
             "indices": _tags_for_symbol(sym, index_sets),
@@ -310,13 +306,103 @@ def load_all_bulk_deals_with_rvol(
             "chg_pct": round(eod_chg_pct, 2),
             "rvol": round(rvol_val, 2),
             "streak": streak,
+            "repeat_days": len(rep_dates),
+            "repeat_dates": rep_dates,
             "buyers": ", ".join(uniq_clients[:3])[:70],
             **w52,
         })
 
-    out.sort(key=lambda x: (-x["rvol"], -x["total_cr"]))
-    print(f"Prepared All NSE Bulk Deals with RVOL: {len(out)} symbols")
+    out.sort(key=lambda x: (-x["repeat_days"], -x["rvol"], -x["total_cr"]))
     return out
+
+
+def load_3day_bulk_deals_with_rvol(
+    index_sets: Dict[str, Set[str]],
+    w52_map: Dict[str, Tuple[float, str]],
+    mcap_map: Dict[str, float],
+    max_days: int = 3,
+) -> Tuple[List[Dict[str, object]], List[Dict[str, object]], Dict[str, List[str]]]:
+    """
+    Maintain a rolling 3-trading-day NSE Bulk Deals archive (`docs/data/bulk_history.json`),
+    compute daily repeat counts (`repeat_days` = 1/2/3 across those 3 days), and return:
+      (latest_day_all_deals, bulk_deal_days_list, repeat_map).
+    """
+    history: Dict[str, List[Dict[str, object]]] = {}
+    if BULK_HISTORY_FILE.exists():
+        try:
+            loaded = json.loads(BULK_HISTORY_FILE.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                history = loaded
+        except Exception:
+            history = {}
+
+    def _ingest_rows(rows_in: List[BulkDealRow]) -> None:
+        by_dt: Dict[str, List[Dict[str, object]]] = {}
+        for r in rows_in:
+            iso = r.trade_date.strftime("%Y-%m-%d")
+            by_dt.setdefault(iso, []).append({
+                "symbol": r.symbol,
+                "client": r.client_name,
+                "side": r.side,
+                "qty": r.quantity,
+                "price": r.price,
+            })
+        for iso, items in by_dt.items():
+            if items:
+                history[iso] = items
+
+    if BULK_CACHE_FILE.exists():
+        _ingest_rows(load_bulk_deals_from_csv(BULK_CACHE_FILE))
+
+    if len(history) < max_days:
+        local_csvs = sorted(config.BASE_DIR.glob("Bulk-Deals-*.csv"))
+        if local_csvs:
+            all_local = load_bulk_deals_from_csv(local_csvs[-1])
+            if all_local:
+                all_dates = sorted({r.trade_date for r in all_local}, reverse=True)
+                for dt_cand in all_dates:
+                    iso = dt_cand.strftime("%Y-%m-%d")
+                    if iso not in history:
+                        day_rows = [r for r in all_local if r.trade_date == dt_cand]
+                        _ingest_rows(day_rows)
+                    if len(history) >= max_days:
+                        break
+
+    if not history:
+        return [], [], {}
+
+    keep_dates = sorted(history.keys(), reverse=True)[:max_days]
+    trimmed_history = {d: history[d] for d in keep_dates}
+    BULK_HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    BULK_HISTORY_FILE.write_text(json.dumps(trimmed_history), encoding="utf-8")
+
+    repeat_map: Dict[str, List[str]] = {}
+    for iso in keep_dates:
+        lbl = datetime.strptime(iso, "%Y-%m-%d").strftime("%d %b")
+        syms_on_day = {str(r.get("symbol") or "").upper() for r in trimmed_history[iso] if r.get("symbol")}
+        for sym in syms_on_day:
+            repeat_map.setdefault(sym, []).append(lbl)
+
+    bulk_deal_days: List[Dict[str, object]] = []
+    for idx, iso in enumerate(keep_dates, 1):
+        lbl = datetime.strptime(iso, "%Y-%m-%d").strftime("%d %b")
+        deals = _summarize_bulk_day_rows(iso, trimmed_history[iso], index_sets, w52_map, mcap_map, repeat_map)
+        bulk_deal_days.append({
+            "day_num": idx,
+            "date": iso,
+            "label": lbl,
+            "count": len(deals),
+            "deals": deals,
+        })
+
+    latest_all = bulk_deal_days[0]["deals"] if bulk_deal_days else []
+    rep_2plus = sum(1 for v in repeat_map.values() if len(v) >= 2)
+    print(
+        f"Prepared 3-Day NSE Bulk Deals: "
+        + ", ".join(f"D{d['day_num']}({d['label']})={d['count']}" for d in bulk_deal_days)
+        + f" | Repeated(2D+)={rep_2plus}"
+    )
+    return latest_all, bulk_deal_days, repeat_map
 
 
 def _tags_for_symbol(sym: str, index_sets: Dict[str, Set[str]]) -> List[str]:
@@ -425,7 +511,11 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr, max_pause_age=3)
     triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, w52_map, mcap_map)
     bulk_deals = load_latest_institutional_bulk_deals(index_sets, w52_map, mcap_map, force_refresh=sync_latest)
-    bulk_deals_all = load_all_bulk_deals_with_rvol(index_sets, w52_map, mcap_map)
+    bulk_deals_all, bulk_deal_days, bulk_repeat_map = load_3day_bulk_deals_with_rvol(index_sets, w52_map, mcap_map)
+    for bd in bulk_deals:
+        rd = bulk_repeat_map.get(bd["symbol"], [])
+        bd["repeat_days"] = len(rd)
+        bd["repeat_dates"] = rd
 
     positive_records = []
     for h in pos_hits:
@@ -512,6 +602,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
         "w52_breakouts": w52_breakouts,
         "bulk_deals": bulk_deals,
         "bulk_deals_all": bulk_deals_all,
+        "bulk_deal_days": bulk_deal_days,
     }
 
     json_path = DOCS_DATA_DIR / "latest.json"

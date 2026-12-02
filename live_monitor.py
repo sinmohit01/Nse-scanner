@@ -323,12 +323,13 @@ def run_once(
     w52_breakouts = latest.get("w52_breakouts") or []
     bulk_deals = latest.get("bulk_deals") or []
     bulk_deals_all = latest.get("bulk_deals_all") or []
+    bulk_days_flat = [r for d in (latest.get("bulk_deal_days") or []) for r in (d.get("deals") or [])]
     positive = latest.get("positive_green") or []
 
     all_syms: List[str] = []
     prev_close_map: Dict[str, float] = {}
     seen: Set[str] = set()
-    for bucket in (red_pause, triggered_prev, w52_breakouts, bulk_deals, bulk_deals_all, positive):
+    for bucket in (red_pause, triggered_prev, w52_breakouts, bulk_deals, bulk_deals_all, bulk_days_flat, positive):
         for r in bucket:
             s = r["symbol"]
             if s not in prev_close_map:

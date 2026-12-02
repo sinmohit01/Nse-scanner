@@ -152,6 +152,7 @@ def _background_poller() -> None:
             w52_breakouts = latest.get("w52_breakouts") or []
             bulk_deals = latest.get("bulk_deals") or []
             bulk_deals_all = latest.get("bulk_deals_all") or []
+            bulk_days_flat = [r for d in (latest.get("bulk_deal_days") or []) for r in (d.get("deals") or [])]
             positive = latest.get("positive_green") or []
 
             priority_syms: List[str] = []
@@ -159,7 +160,7 @@ def _background_poller() -> None:
             prev_close_map: Dict[str, float] = {}
             seen: Set[str] = set()
 
-            for r in red_pause + triggered_prev + w52_breakouts + bulk_deals + bulk_deals_all:
+            for r in red_pause + triggered_prev + w52_breakouts + bulk_deals + bulk_deals_all + bulk_days_flat:
                 s = r["symbol"]
                 prev_close_map[s] = float(r.get("close") or r.get("today_close") or 0.0)
                 if s not in seen:
