@@ -82,6 +82,25 @@
       "w52_date": "21-SEP-2026"
     },
     {
+      "symbol": "DBOL",
+      "mcap_cr": 1078.4,
+      "indices": [],
+      "close": 162.44,
+      "rvol": 1.75,
+      "peak_rvol": 4.28,
+      "streak": 5,
+      "entry_above": 166.67,
+      "sl_below": 160.05,
+      "sl_pct": 3.97,
+      "turnover_cr": 8.3,
+      "pause_age": 1,
+      "red_date": "02 Dec",
+      "is_mid_small": true,
+      "w52_high": 162.7,
+      "pct_from_52w": -0.16,
+      "w52_date": "01-DEC-2026"
+    },
+    {
       "symbol": "HAPPYFORGE",
       "mcap_cr": 17974.0,
       "indices": [],
@@ -5407,6 +5426,30 @@
     },
     {
       "date": "02 Dec 2026",
+      "symbol": "ATALREAL",
+      "mcap_cr": 0.0,
+      "indices": [],
+      "side": "BUY",
+      "buy_cr": 0.97,
+      "sell_cr": 0,
+      "total_cr": 0.97,
+      "deals_count": 1,
+      "watp": 13.91,
+      "close": 13.91,
+      "chg_pct": 0.0,
+      "rvol": 0.0,
+      "streak": 0,
+      "repeat_days": 1,
+      "repeat_dates": [
+        "02 Dec"
+      ],
+      "buyers": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
+      "w52_high": 36.7,
+      "pct_from_52w": -62.1,
+      "w52_date": "14-AUG-2026"
+    },
+    {
+      "date": "02 Dec 2026",
       "symbol": "WOMANCART",
       "mcap_cr": 0.0,
       "indices": [],
@@ -6315,6 +6358,30 @@
           "w52_high": 0.0,
           "pct_from_52w": null,
           "w52_date": ""
+        },
+        {
+          "date": "02 Dec 2026",
+          "symbol": "ATALREAL",
+          "mcap_cr": 0.0,
+          "indices": [],
+          "side": "BUY",
+          "buy_cr": 0.97,
+          "sell_cr": 0,
+          "total_cr": 0.97,
+          "deals_count": 1,
+          "watp": 13.91,
+          "close": 13.91,
+          "chg_pct": 0.0,
+          "rvol": 0.0,
+          "streak": 0,
+          "repeat_days": 1,
+          "repeat_dates": [
+            "02 Dec"
+          ],
+          "buyers": "NOPEA CAPITAL SERVICES PRIVATE LIMITED",
+          "w52_high": 36.7,
+          "pct_from_52w": -62.1,
+          "w52_date": "14-AUG-2026"
         },
         {
           "date": "02 Dec 2026",
