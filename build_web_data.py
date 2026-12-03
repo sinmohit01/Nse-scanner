@@ -628,18 +628,31 @@ def _compute_today_follow_throughs(
 
 
 def _clean_html(text: str) -> str:
-    return re.sub(r"<[^>]+>", " ", str(text or "")).replace("&amp;", "&").strip()
+    s = re.sub(r"<a[^>]*__cf_email__[^>]*>.*?</a>", " ", str(text or ""), flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = s.replace("&amp;", "&").replace("&#160;", " ").replace("&nbsp;", " ")
+    s = re.sub(r"\[?\s*email\s*protected\s*\]?", " ", s, flags=re.I)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def _parse_opt_num(val: object) -> Optional[float]:
     s = _clean_html(str(val or "")).replace(",", "").replace("x", "").replace("X", "").replace("%", "").strip()
+    if not s or s in ("-", "--", "N/A", "NA"):
+        return None
     m = re.search(r"-?\d+(?:\.\d+)?", s)
     return float(m.group(0)) if m else None
 
 
 def _norm_company(name: str) -> str:
-    s = _clean_html(name).lower()
-    s = re.sub(r"\b(limited|ltd|india|indian|ipo|nse|bse|sme|private|pvt|industries|enterprises|technologies|solutions|infra|infrastructure|co|corp|corporation)\b", " ", s)
+    s = _clean_html(name)
+    s = re.sub(r"\s*(?:GMP\s*:|@|email\s*160\s*protected).*$", "", s, flags=re.I)
+    s = re.sub(r"\b(?:IPO|Mainboard|Mainline|SME|NSE|BSE)\b.*$", "", s, flags=re.I)
+    s = s.lower()
+    s = re.sub(
+        r"\b(limited|ltd|india|indian|ipo|nse|bse|sme|private|pvt|industries|enterprises|technologies|solutions|infra|infrastructure|holdings|holding|co|corp|corporation|services|systems|ventures)\b",
+        " ",
+        s,
+    )
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
@@ -653,9 +666,9 @@ def _parse_nse_dt(raw: str) -> Optional[date]:
     return None
 
 
-def _fetch_url_text(url: str, timeout: int = 15) -> Optional[str]:
+def _fetch_url_text(url: str, timeout: int = 18) -> Optional[str]:
     hdr = dict(YF_HEADERS)
-    hdr["Accept"] = "application/json, text/csv, text/plain, */*"
+    hdr["Accept"] = "text/html,application/xhtml+xml,application/json,text/csv,text/plain,*/*"
     req = urllib.request.Request(url, headers=hdr)
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=_build_ssl_context()) as resp:
@@ -664,35 +677,77 @@ def _fetch_url_text(url: str, timeout: int = 15) -> Optional[str]:
         return None
 
 
+def _parse_investorgain_sub_html(raw: str, qib_map: Dict[str, Dict[str, Optional[float]]]) -> int:
+    """Parse InvestorGain HTML subscription tables dynamically using <th> column headers."""
+    added = 0
+    for tbl in re.findall(r"<table[^>]*>(.*?)</table>", raw, flags=re.S | re.I):
+        ths = [_clean_html(x).lower() for x in re.findall(r"<th[^>]*>(.*?)</th>", tbl, flags=re.S | re.I)]
+        qib_idx = next((i for i, h in enumerate(ths) if "qib" in h), None)
+        tot_idx = next((i for i, h in enumerate(ths) if "total" in h), None)
+        px_idx = next((i for i, h in enumerate(ths) if "price" in h), None)
+        name_idx = next((i for i, h in enumerate(ths) if "ipo" in h or "company" in h or "name" in h), 0)
+        if qib_idx is None:
+            continue
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, flags=re.S | re.I):
+            tds = [_clean_html(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)]
+            if len(tds) <= max(name_idx, qib_idx):
+                continue
+            cname = re.sub(r"\s*(?:GMP\s*:|@).*$", "", tds[name_idx], flags=re.I).strip()
+            key = _norm_company(cname)
+            if not key:
+                continue
+            qib_v = _parse_opt_num(tds[qib_idx])
+            tot_v = _parse_opt_num(tds[tot_idx]) if (tot_idx is not None and tot_idx < len(tds)) else None
+            px_v = _parse_opt_num(tds[px_idx]) if (px_idx is not None and px_idx < len(tds)) else None
+            if qib_v is None and tot_v is None:
+                continue
+            prev = qib_map.get(key, {})
+            qib_map[key] = {
+                "qib": round(qib_v, 2) if qib_v is not None else prev.get("qib"),
+                "total": round(tot_v, 2) if tot_v is not None else prev.get("total"),
+                "issue_price": round(px_v, 2) if (px_v is not None and px_v > 0) else prev.get("issue_price"),
+            }
+            added += 1
+    return added
+
+
 def _load_ipo_qib_map(latest_dt: date, force_refresh: bool) -> Dict[str, Dict[str, Optional[float]]]:
     qib_map: Dict[str, Dict[str, Optional[float]]] = {}
     if IPO_QIB_CACHE.exists():
         try:
             loaded = json.loads(IPO_QIB_CACHE.read_text(encoding="utf-8"))
             if isinstance(loaded, dict):
-                qib_map = loaded
+                for raw_k, v in loaded.items():
+                    clean_k = _norm_company(raw_k)
+                    if clean_k and isinstance(v, dict):
+                        qib_map[clean_k] = v
         except Exception:
             qib_map = {}
 
-    if force_refresh or not qib_map:
-        # Try official InvestorGain public IPO subscription table (https://www.investorgain.com/report/ipo-subscription-live/333/)
-        raw = _fetch_url_text("https://www.investorgain.com/report/ipo-subscription-live/333/", timeout=15)
-        if raw:
-            rows_html = re.findall(r"<tr[^>]*>(.*?)</tr>", raw, flags=re.S | re.I)
-            updated = False
-            for tr in rows_html:
-                tds = [_clean_html(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)]
-                if len(tds) >= 4:
-                    cname = re.sub(r"\s*GMP:.*$", "", tds[0]).strip()
-                    qib_v = _parse_opt_num(tds[2])
-                    tot_v = _parse_opt_num(tds[1])
-                    key = _norm_company(cname)
-                    if key and (qib_v is not None or tot_v is not None):
-                        qib_map[key] = {"qib": round(qib_v, 2) if qib_v is not None else None, "total": round(tot_v, 2) if tot_v is not None else None, "issue_price": None}
-                        updated = True
-            if updated:
-                IPO_QIB_CACHE.parent.mkdir(parents=True, exist_ok=True)
-                IPO_QIB_CACHE.write_text(json.dumps(qib_map, indent=2), encoding="utf-8")
+    if force_refresh or len(qib_map) < 100:
+        mon_names = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+        urls: List[str] = [
+            "https://www.kotakneo.com/ipo/ipo-subscription-status/",
+            "https://www.investorgain.com/report/ipo-subscription-live/333/",
+        ]
+        # Backfill last 13 months if cache has < 100 companies; otherwise refresh only last 2 months
+        months_back = 13 if len(qib_map) < 100 else 2
+        y, m = latest_dt.year, latest_dt.month
+        for _ in range(months_back):
+            urls.append(f"https://trendlyne.com/ipo/screener/year-{y}/mainline/{mon_names[m - 1]}/")
+            m -= 1
+            if m == 0:
+                m = 12
+                y -= 1
+        total_parsed = 0
+        for u in urls:
+            raw = _fetch_url_text(u, timeout=18)
+            if raw:
+                total_parsed += _parse_investorgain_sub_html(raw, qib_map)
+        if total_parsed > 0 or qib_map:
+            IPO_QIB_CACHE.parent.mkdir(parents=True, exist_ok=True)
+            IPO_QIB_CACHE.write_text(json.dumps(qib_map, indent=2, sort_keys=True), encoding="utf-8")
+            print(f"Loaded IPO QIB subscription cache: {len(qib_map)} companies (parsed {total_parsed} rows)")
     return qib_map
 
 
@@ -757,18 +812,24 @@ def build_ipo_listed_bundle(
         sk = sym.lower()
         if sk in qib_map:
             return qib_map[sk]
+        nk_compact = nk.replace(" ", "")
         toks = [t for t in nk.split() if len(t) >= 3]
         best, best_sc = {}, 0.0
         for k, v in qib_map.items():
-            if sk and (sk == k.replace(" ", "") or (len(sk) >= 5 and sk in k.replace(" ", ""))):
+            kc = k.replace(" ", "")
+            if sk and (sk == kc or (len(sk) >= 5 and sk in kc)):
+                return v
+            if nk_compact and kc and (nk_compact == kc or (len(kc) >= 6 and (kc in nk_compact or nk_compact in kc))):
                 return v
             kt = [t for t in k.split() if len(t) >= 3]
             if toks and kt:
-                common = len(set(toks) & set(kt))
-                sc = common / max(len(set(toks)), len(set(kt)))
-                if common >= 2 and sc > best_sc:
-                    best_sc, best = sc, v
-        return best if best_sc >= 0.5 else {}
+                common_set = set(toks) & set(kt)
+                common = len(common_set)
+                sc = common / min(len(set(toks)), len(set(kt)))
+                if (common >= 2 and sc >= 0.6) or (common == 1 and len(toks) == 1 and len(next(iter(common_set))) >= 5):
+                    if sc > best_sc:
+                        best_sc, best = sc, v
+        return best if best_sc >= 0.6 else {}
 
     records: List[Dict[str, object]] = []
     for item in listings:
