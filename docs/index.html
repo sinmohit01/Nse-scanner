@@ -545,6 +545,9 @@
       <button class="tab-btn" id="tabPos" onclick="switchTab('pos')">
         Positive + RVOL <span class="cnt" id="cntPos">-</span>
       </button>
+      <button class="tab-btn" id="tabIPO" onclick="window.location.href='ipo.html'">
+        IPO Listed <span class="cnt cnt-amber" id="cntIPO">-</span>
+      </button>
     </div>
 
     <section class="filter-panel">
@@ -1398,6 +1401,7 @@
         document.getElementById("kpiW52Bulk").textContent = `${DATA.stats.w52_breakout_count || 0} / ${bulkAllCnt}`;
         document.getElementById("kpiW52BulkSub").textContent = `52W BO: ${DATA.stats.w52_breakout_count || 0} | Bulk: ${bulkAllCnt}`;
         document.getElementById("cntPos").textContent = DATA.stats.positive_green_count;
+        document.getElementById("cntIPO").textContent = DATA.stats.ipo_listed_count ?? "NEW";
         renderFocusCards();
         await refreshLiveQuotes();
         renderTable();

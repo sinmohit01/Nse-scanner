@@ -472,12 +472,19 @@ def run_once(
     bulk_deals_all = latest.get("bulk_deals_all") or []
     bulk_days_flat = [r for d in (latest.get("bulk_deal_days") or []) for r in (d.get("deals") or [])]
     upper_circuit = latest.get("upper_circuit") or []
+    ipo_listed = []
+    ipo_file = DOCS_DATA_DIR / "ipo_listed.json"
+    if ipo_file.exists():
+        try:
+            ipo_listed = (json.loads(ipo_file.read_text(encoding="utf-8")).get("ipos") or [])[:120]
+        except Exception:
+            ipo_listed = []
     positive = latest.get("positive_green") or []
 
     all_syms: List[str] = []
     prev_close_map: Dict[str, float] = {}
     seen: Set[str] = set()
-    for bucket in (red_pause, triggered_prev, w52_breakouts, upper_circuit, bulk_deals, bulk_deals_all, bulk_days_flat, positive):
+    for bucket in (red_pause, triggered_prev, w52_breakouts, upper_circuit, bulk_deals, bulk_deals_all, bulk_days_flat, ipo_listed, positive):
         for r in bucket:
             s = r["symbol"]
             if s not in prev_close_map:

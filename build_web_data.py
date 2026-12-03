@@ -18,10 +18,11 @@ import argparse
 import csv
 import io
 import json
+import re
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 import config
 from filters import filter_smart_money_deals
@@ -41,6 +42,9 @@ W52_CACHE_FILE = config.DATA_DIR / "nse_52w_high_low.csv"
 BULK_CACHE_FILE = config.DATA_DIR / "nse_daily_bulk.csv"
 BULK_HISTORY_FILE = DOCS_DATA_DIR / "bulk_history.json"
 PRICE_BAND_CACHE_FILE = config.DATA_DIR / "nse_price_bands.csv"
+NSE_EQ_LIST_CACHE = config.DATA_DIR / "nse_equity_l.csv"
+NSE_SME_LIST_CACHE = config.DATA_DIR / "nse_sme_equity_l.csv"
+IPO_QIB_CACHE = config.DATA_DIR / "ipo_qib_cache.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NSE_INDEX_URLS = {
@@ -52,6 +56,8 @@ NSE_INDEX_URLS = {
 NSE_52W_URL = "https://nsearchives.nseindia.com/content/CM_52_wk_High_low_{dmy}.csv"
 NSE_BULK_ARCHIVE_URL = "https://nsearchives.nseindia.com/content/equities/bulk.csv"
 NSE_PRICE_BAND_URL = "https://nsearchives.nseindia.com/content/equities/sec_list.csv"
+NSE_EQ_LIST_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+NSE_SME_LIST_URL = "https://nsearchives.nseindia.com/content/equities/SME_EQUITY_L.csv"
 
 
 def _parse_float(raw: str) -> float:
@@ -621,6 +627,230 @@ def _compute_today_follow_throughs(
     return triggered
 
 
+def _clean_html(text: str) -> str:
+    return re.sub(r"<[^>]+>", " ", str(text or "")).replace("&amp;", "&").strip()
+
+
+def _parse_opt_num(val: object) -> Optional[float]:
+    s = _clean_html(str(val or "")).replace(",", "").replace("x", "").replace("X", "").replace("%", "").strip()
+    m = re.search(r"-?\d+(?:\.\d+)?", s)
+    return float(m.group(0)) if m else None
+
+
+def _norm_company(name: str) -> str:
+    s = _clean_html(name).lower()
+    s = re.sub(r"\b(limited|ltd|india|indian|ipo|nse|bse|sme|private|pvt|industries|enterprises|technologies|solutions|infra|infrastructure|co|corp|corporation)\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def _parse_nse_dt(raw: str) -> Optional[date]:
+    s = (raw or "").strip()
+    for fmt in ("%d-%b-%Y", "%d-%B-%Y", "%d-%m-%Y", "%Y-%m-%d", "%d/%m/%Y"):
+        try:
+            return datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def _fetch_url_text(url: str, timeout: int = 15) -> Optional[str]:
+    hdr = dict(YF_HEADERS)
+    hdr["Accept"] = "application/json, text/csv, text/plain, */*"
+    req = urllib.request.Request(url, headers=hdr)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=_build_ssl_context()) as resp:
+            return resp.read().decode("utf-8-sig", errors="replace")
+    except Exception:
+        return None
+
+
+def _load_ipo_qib_map(latest_dt: date, force_refresh: bool) -> Dict[str, Dict[str, Optional[float]]]:
+    qib_map: Dict[str, Dict[str, Optional[float]]] = {}
+    if IPO_QIB_CACHE.exists():
+        try:
+            loaded = json.loads(IPO_QIB_CACHE.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                qib_map = loaded
+        except Exception:
+            qib_map = {}
+
+    if force_refresh or not qib_map:
+        # Try official InvestorGain public IPO subscription table (https://www.investorgain.com/report/ipo-subscription-live/333/)
+        raw = _fetch_url_text("https://www.investorgain.com/report/ipo-subscription-live/333/", timeout=15)
+        if raw:
+            rows_html = re.findall(r"<tr[^>]*>(.*?)</tr>", raw, flags=re.S | re.I)
+            updated = False
+            for tr in rows_html:
+                tds = [_clean_html(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)]
+                if len(tds) >= 4:
+                    cname = re.sub(r"\s*GMP:.*$", "", tds[0]).strip()
+                    qib_v = _parse_opt_num(tds[2])
+                    tot_v = _parse_opt_num(tds[1])
+                    key = _norm_company(cname)
+                    if key and (qib_v is not None or tot_v is not None):
+                        qib_map[key] = {"qib": round(qib_v, 2) if qib_v is not None else None, "total": round(tot_v, 2) if tot_v is not None else None, "issue_price": None}
+                        updated = True
+            if updated:
+                IPO_QIB_CACHE.parent.mkdir(parents=True, exist_ok=True)
+                IPO_QIB_CACHE.write_text(json.dumps(qib_map, indent=2), encoding="utf-8")
+    return qib_map
+
+
+def build_ipo_listed_bundle(
+    sync_latest: bool,
+    mcap_map: Dict[str, float],
+    w52_map: Dict[str, Tuple[float, str]],
+    latest_dt: date,
+) -> List[Dict[str, object]]:
+    """Build docs/data/ipo_listed.json and docs/data/ipo_listed.csv with QIB subscription (x)."""
+    cutoff = latest_dt - timedelta(days=365)
+    listings: List[Dict[str, object]] = []
+    seen: Set[str] = set()
+
+    for seg, url, cache_path in (
+        ("Mainboard", NSE_EQ_LIST_URL, NSE_EQ_LIST_CACHE),
+        ("SME", NSE_SME_LIST_URL, NSE_SME_LIST_CACHE),
+    ):
+        if sync_latest or not cache_path.exists():
+            raw = _fetch_url_text(url, timeout=18)
+            if raw and "SYMBOL" in raw.upper():
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                cache_path.write_text(raw, encoding="utf-8")
+        if not cache_path.exists():
+            continue
+        with open(cache_path, "r", encoding="utf-8-sig", errors="replace") as f:
+            for rec in csv.DictReader(f):
+                norm = {str(k).strip().lower(): str(v).strip() for k, v in rec.items() if k}
+                sym = norm.get("symbol", "").upper()
+                if not sym or sym in seen or sym.endswith("BEES") or sym.endswith("ETF"):
+                    continue
+                srs = norm.get("series", "").upper()
+                if seg == "Mainboard" and srs not in ("EQ", "BE", "BZ", ""):
+                    continue
+                dt = _parse_nse_dt(norm.get("date of listing", ""))
+                if not dt or dt < cutoff:
+                    continue
+                seen.add(sym)
+                listings.append({"symbol": sym, "company_name": norm.get("name of company", sym), "segment": seg, "listing_date": dt})
+
+    if not listings and MCAP_OHLCV_DIR.exists():
+        bar_counts = []
+        max_bars = 0
+        for fp in sorted(MCAP_OHLCV_DIR.glob("*.csv")):
+            b = load_cached_bars(fp.stem.upper(), MCAP_OHLCV_DIR)
+            if b:
+                max_bars = max(max_bars, len(b))
+                bar_counts.append((fp.stem.upper(), b))
+        thresh = max(20, max_bars - 10)
+        for sym, b in bar_counts:
+            if len(b) < thresh and b[0].trade_date >= cutoff:
+                listings.append({"symbol": sym, "company_name": sym, "segment": "Mainboard", "listing_date": b[0].trade_date})
+
+    qib_map = _load_ipo_qib_map(latest_dt, force_refresh=sync_latest)
+
+    def _find_qib(sym: str, cname: str) -> Dict[str, Optional[float]]:
+        if not qib_map:
+            return {}
+        nk = _norm_company(cname)
+        if nk in qib_map:
+            return qib_map[nk]
+        sk = sym.lower()
+        if sk in qib_map:
+            return qib_map[sk]
+        toks = [t for t in nk.split() if len(t) >= 3]
+        best, best_sc = {}, 0.0
+        for k, v in qib_map.items():
+            if sk and (sk == k.replace(" ", "") or (len(sk) >= 5 and sk in k.replace(" ", ""))):
+                return v
+            kt = [t for t in k.split() if len(t) >= 3]
+            if toks and kt:
+                common = len(set(toks) & set(kt))
+                sc = common / max(len(set(toks)), len(set(kt)))
+                if common >= 2 and sc > best_sc:
+                    best_sc, best = sc, v
+        return best if best_sc >= 0.5 else {}
+
+    records: List[Dict[str, object]] = []
+    for item in listings:
+        sym = str(item["symbol"])
+        cname = str(item["company_name"])
+        seg = str(item["segment"])
+        list_dt: date = item["listing_date"]
+        bars = load_cached_bars(sym, MCAP_OHLCV_DIR) or load_cached_bars(sym, config.OHLCV_CACHE_DIR)
+        if not bars:
+            continue
+        first_b, last_b = bars[0], bars[-1]
+        prev_c = bars[-2].close if len(bars) >= 2 else first_b.open
+        day_chg = ((last_b.close - prev_c) / prev_c * 100.0) if prev_c > 0 else 0.0
+        listing_hi = round(first_b.high, 2)
+        listing_cl = round(first_b.close, 2)
+        post_hi = round(max(b.high for b in bars), 2)
+        if sym in w52_map and w52_map[sym][0] > post_hi:
+            post_hi = round(w52_map[sym][0], 2)
+        pct_from_hi = round(((last_b.close - post_hi) / post_hi) * 100.0, 2) if post_hi > 0 else None
+
+        qinfo = _find_qib(sym, cname)
+        qib_sub = qinfo.get("qib")
+        tot_sub = qinfo.get("total")
+        issue_px = qinfo.get("issue_price")
+        base_ref = issue_px if (issue_px and issue_px > 0) else listing_cl
+        gain_list = round(((last_b.close - base_ref) / base_ref) * 100.0, 2) if base_ref > 0 else 0.0
+        rv_val = round(_rvol(last_b), 2)
+        streak = 0
+        for idx in range(len(bars) - 1, -1, -1):
+            if _rvol(bars[idx]) > 1.0:
+                streak += 1
+            else:
+                break
+        records.append({
+            "symbol": sym,
+            "company_name": cname[:42],
+            "segment": seg,
+            "listing_date": list_dt.strftime("%Y-%m-%d"),
+            "listing_date_disp": list_dt.strftime("%d %b %Y"),
+            "days_listed": max(0, (latest_dt - list_dt).days),
+            "mcap_cr": round(mcap_map.get(sym, 0.0), 1),
+            "issue_price": issue_px,
+            "qib_sub": qib_sub,
+            "total_sub": tot_sub,
+            "close": round(last_b.close, 2),
+            "chg_pct": round(day_chg, 2),
+            "listing_high": listing_hi,
+            "listing_close": listing_cl,
+            "post_ipo_high": post_hi,
+            "pct_from_ipo_high": pct_from_hi,
+            "gain_since_listing": gain_list,
+            "above_listing_high": bool(last_b.close >= listing_hi),
+            "rvol": rv_val,
+            "streak": streak,
+        })
+
+    records.sort(key=lambda r: (r["listing_date"], r["rvol"]), reverse=True)
+    ipo_payload = {
+        "trade_date": latest_dt.strftime("%Y-%m-%d"),
+        "trade_date_display": latest_dt.strftime("%d %b %Y"),
+        "updated_ist": datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
+        "stats": {
+            "total_count": len(records),
+            "mainboard_count": sum(1 for r in records if r["segment"] == "Mainboard"),
+            "sme_count": sum(1 for r in records if r["segment"] == "SME"),
+            "near_ipo_high_count": sum(1 for r in records if r["pct_from_ipo_high"] is not None and r["pct_from_ipo_high"] >= -3.0),
+            "high_qib_count": sum(1 for r in records if r["qib_sub"] is not None and r["qib_sub"] >= 50.0),
+            "high_rvol_count": sum(1 for r in records if r["rvol"] >= 2.0),
+            "positive_since_listing_count": sum(1 for r in records if r["gain_since_listing"] > 0),
+        },
+        "ipos": records,
+    }
+    (DOCS_DATA_DIR / "ipo_listed.json").write_text(json.dumps(ipo_payload, indent=2), encoding="utf-8")
+    with open(DOCS_DATA_DIR / "ipo_listed.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Symbol", "Company", "Segment", "Listing_Date", "Days_Listed", "QIB_Sub_x", "Close", "Day_Chg_Pct", "Gain_Since_Listing_Pct", "Listing_High", "Post_IPO_High", "From_IPO_High_Pct", "RVOL", "Streak_Days", "Market_Cap_Cr"])
+        for r in records:
+            w.writerow([r["symbol"], r["company_name"], r["segment"], r["listing_date_disp"], r["days_listed"], f"{r['qib_sub']}x" if r["qib_sub"] is not None else "", r["close"], f"{r['chg_pct']}%", f"{r['gain_since_listing']}%", r["listing_high"], r["post_ipo_high"], r["pct_from_ipo_high"], r["rvol"], r["streak"], r["mcap_cr"]])
+    print(f"Prepared IPO Listed Bundle -> ipo_listed.json | Total={len(records)} | QIB Matched={sum(1 for r in records if r['qib_sub'] is not None)}")
+    return records
+
+
 def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> Path:
     DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
     index_sets = load_nifty_indices(force_refresh=sync_latest)
@@ -640,6 +870,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr, max_pause_age=3)
     triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, w52_map, mcap_map)
     upper_circuit = compute_upper_circuit_watchlist(latest_dt, index_sets, w52_map, mcap_map, band_map)
+    ipo_listed = build_ipo_listed_bundle(sync_latest=sync_latest, mcap_map=mcap_map, w52_map=w52_map, latest_dt=latest_dt)
     bulk_deals = load_latest_institutional_bulk_deals(index_sets, w52_map, mcap_map, force_refresh=sync_latest)
     bulk_deals_all, bulk_deal_days, bulk_repeat_map = load_3day_bulk_deals_with_rvol(index_sets, w52_map, mcap_map)
     for bd in bulk_deals:
@@ -724,6 +955,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
             "bulk_deals_count": len(bulk_deals),
             "bulk_deals_all_count": len(bulk_deals_all),
             "upper_circuit_count": len(upper_circuit),
+            "ipo_listed_count": len(ipo_listed),
         },
         "focus_tight_sl": focus_tight_sl,
         "focus_high_rvol": focus_high_rvol,

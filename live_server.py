@@ -162,6 +162,13 @@ def _background_poller() -> None:
             bulk_deals_all = latest.get("bulk_deals_all") or []
             bulk_days_flat = [r for d in (latest.get("bulk_deal_days") or []) for r in (d.get("deals") or [])]
             upper_circuit = latest.get("upper_circuit") or []
+            ipo_listed = []
+            ipo_file = config.BASE_DIR / "docs" / "data" / "ipo_listed.json"
+            if ipo_file.exists():
+                try:
+                    ipo_listed = (json.loads(ipo_file.read_text(encoding="utf-8")).get("ipos") or [])[:120]
+                except Exception:
+                    ipo_listed = []
             positive = latest.get("positive_green") or []
 
             priority_syms: List[str] = []
@@ -176,7 +183,7 @@ def _background_poller() -> None:
                     seen.add(s)
                     priority_syms.append(s)
 
-            for r in positive:
+            for r in ipo_listed + positive:
                 s = r["symbol"]
                 if s not in prev_close_map:
                     prev_close_map[s] = float(r.get("close") or 0.0)

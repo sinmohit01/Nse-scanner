@@ -1,7 +1,7 @@
 {
   "trade_date": "2026-12-02",
   "trade_date_display": "02 Dec 2026",
-  "updated_ist": "02 Dec 2026, 07:32 PM IST",
+  "updated_ist": "03 Dec 2026, 05:06 PM IST",
   "min_mcap_cr": 1000.0,
   "stats": {
     "red_pause_count": 43,
@@ -18,7 +18,8 @@
     "w52_breakout_count": 30,
     "bulk_deals_count": 5,
     "bulk_deals_all_count": 36,
-    "upper_circuit_count": 0
+    "upper_circuit_count": 0,
+    "ipo_listed_count": 99
   },
   "focus_tight_sl": [
     {
@@ -1841,7 +1842,7 @@
     },
     {
       "symbol": "SMCGLOBAL",
-      "mcap_cr": 1780.9,
+      "mcap_cr": 1781.0,
       "indices": [],
       "close": 85.05,
       "chg_pct": 1.86,
@@ -2373,7 +2374,7 @@
     },
     {
       "symbol": "WEBELSOLAR",
-      "mcap_cr": 2922.4,
+      "mcap_cr": 2922.3,
       "indices": [],
       "close": 67.31,
       "chg_pct": 2.51,
@@ -2898,7 +2899,7 @@
     },
     {
       "symbol": "IKS",
-      "mcap_cr": 27947.6,
+      "mcap_cr": 27947.5,
       "indices": [
         "NIFTY500"
       ],
@@ -2934,7 +2935,7 @@
     },
     {
       "symbol": "INDIAGLYCO",
-      "mcap_cr": 1933.1,
+      "mcap_cr": 1933.0,
       "indices": [],
       "close": 288.4,
       "chg_pct": 4.4,
@@ -3056,7 +3057,7 @@
     },
     {
       "symbol": "SANGAMIND",
-      "mcap_cr": 3618.3,
+      "mcap_cr": 3618.2,
       "indices": [],
       "close": 720.1,
       "chg_pct": 2.72,
@@ -3246,7 +3247,7 @@
     },
     {
       "symbol": "BANCOINDIA",
-      "mcap_cr": 10122.7,
+      "mcap_cr": 10122.8,
       "indices": [],
       "close": 707.7,
       "chg_pct": 0.93,
@@ -3370,7 +3371,7 @@
     },
     {
       "symbol": "BERGEPAINT",
-      "mcap_cr": 55758.3,
+      "mcap_cr": 55758.2,
       "indices": [
         "NIFTY500"
       ],
@@ -3387,7 +3388,7 @@
     },
     {
       "symbol": "AARTIDRUGS",
-      "mcap_cr": 4556.7,
+      "mcap_cr": 4556.6,
       "indices": [],
       "close": 499.25,
       "chg_pct": 0.96,
@@ -3421,7 +3422,7 @@
     },
     {
       "symbol": "HONASA",
-      "mcap_cr": 17569.4,
+      "mcap_cr": 17569.5,
       "indices": [
         "NIFTY500"
       ],
@@ -3637,7 +3638,7 @@
     },
     {
       "symbol": "SANGAMIND",
-      "mcap_cr": 3618.3,
+      "mcap_cr": 3618.2,
       "indices": [],
       "close": 720.1,
       "chg_pct": 2.72,
@@ -3941,7 +3942,7 @@
     },
     {
       "symbol": "HONASA",
-      "mcap_cr": 17569.4,
+      "mcap_cr": 17569.5,
       "indices": [
         "NIFTY500"
       ],
