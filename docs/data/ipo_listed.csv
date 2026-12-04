@@ -1,179 +1,173 @@
 Symbol,Company,Segment,Listing_Date,Days_Listed,QIB_Sub_x,Close,Day_Chg_Pct,Gain_Since_Listing_Pct,Listing_High,Post_IPO_High,From_IPO_High_Pct,RVOL,Streak_Days,Market_Cap_Cr
-MAHACOAL,Mahanadi Coalfields Limited,Mainboard,27 Nov 2026,6,5.0x,138.34,1.8%,1.72%,137.89,140.93,-1.84,0.0,0,91558.4
-CRYSTALCP,Crystal Crop Protection Limited,Mainboard,26 Nov 2026,7,15.5x,250.72,-0.22%,-7.82%,283.65,283.65,-11.61,0.13,0,4091.2
-BLUECLOUDS,Blue Cloud Softech Solutions Limited,Mainboard,25 Nov 2026,8,,15.5,1.04%,-29.0%,24.5,24.5,-36.73,12.79,1,1430.8
-IGLSPIRITS,IGL Spirits Limited,Mainboard,04 Nov 2026,29,,752.05,-1.78%,-18.37%,921.27,967.33,-22.26,0.41,0,5040.8
-BLSPOLY,BLS Polymers Limited,Mainboard,03 Nov 2026,30,200.3x,293.7,5.53%,95.8%,285.0,303.7,-3.29,0.37,0,1821.9
-SFCTECH,SFC Environmental Technologies Limited,Mainboard,03 Nov 2026,30,18.8x,468.5,1.29%,41.97%,426.1,510.1,-8.16,0.17,0,4589.3
-EDELALTS,EAAA India Alternatives Limited,Mainboard,02 Nov 2026,31,13.1x,2001.2,1.36%,20.19%,1762.5,2049.9,-2.38,0.26,0,12938.8
-BONDADA,Bondada Engineering Limited,Mainboard,29 Oct 2026,35,,261.75,-0.21%,-4.26%,287.0,308.0,-15.02,0.19,0,2923.0
-JPL,Jio Platforms Limited,Mainboard,28 Oct 2026,36,70.5x,1403.0,0.5%,25.38%,1423.9,1489.7,-5.82,0.33,0,1292027.0
-PARASHLTH,Paras Healthcare Limited,Mainboard,28 Oct 2026,36,3.1x,883.7,1.74%,27.52%,748.85,949.0,-6.88,0.33,0,9561.7
-KHAZANCHI,Khazanchi Jewellers Limited,Mainboard,27 Oct 2026,37,,712.75,0.61%,-2.16%,739.0,852.8,-16.42,0.81,0,1763.8
-ZETWERK,Zetwerk Manufacturing Businesses Limited,Mainboard,23 Oct 2026,41,4.7x,200.87,6.26%,33.03%,161.0,206.75,-2.84,0.71,0,34032.5
-TONBO,Tonbo Imaging India Limited,Mainboard,23 Oct 2026,41,293.6x,1504.8,0.98%,114.97%,1211.0,1673.3,-10.07,0.33,0,8619.8
-BONFIG,Bonfiglioli Transmissions Limited,Mainboard,23 Oct 2026,41,120.8x,830.7,0.28%,41.76%,607.0,871.75,-4.71,0.1,0,15616.8
-SMT,Sahajanand Medical Technologies Limited,Mainboard,23 Oct 2026,41,34.7x,521.35,-0.53%,51.56%,409.95,578.7,-9.91,0.05,0,5299.4
-FUSIONCX,Fusion CX Limited,Mainboard,22 Oct 2026,42,4.0x,269.5,0.48%,-6.75%,312.95,314.9,-14.42,0.13,0,3890.5
-HDFIRE,HD Fire Protect Limited,Mainboard,21 Oct 2026,43,256.6x,301.2,1.38%,11.14%,340.0,340.0,-11.41,0.26,0,5277.9
-TRIVENIPT,Triveni Power Transmission Limited,Mainboard,12 Oct 2026,52,3.6x,524.7,-1.53%,199.83%,720.0,720.0,-27.12,1.48,1,5496.5
-BELDING,Belding India Limited,Mainboard,12 Oct 2026,52,,751.5,-0.88%,-18.29%,965.0,1008.0,-25.45,0.04,0,1088.1
-JYOTIRES,Jyoti Resins & Adhesives Limited,Mainboard,08 Oct 2026,56,,963.4,-0.53%,12.61%,884.95,1005.0,-4.14,0.89,0,1156.1
-RUNWALENTR,Runwal Enterprises Limited,Mainboard,05 Oct 2026,59,3.9x,261.48,4.37%,-14.27%,307.75,307.75,-15.03,0.19,0,3864.4
-ACEVECTOR,AceVector Limited,Mainboard,05 Oct 2026,59,3.4x,18.82,-0.05%,-41.19%,28.75,33.27,-43.43,0.12,0,1024.2
-ORIENTCABL,Orient Cables (India) Limited,Mainboard,05 Oct 2026,59,182.8x,355.7,-1.47%,30.77%,464.85,464.85,-23.48,0.07,0,4047.9
-AONESTEELS,A-One Steels India Limited,Mainboard,01 Oct 2026,63,7.3x,531.55,2.49%,31.25%,470.0,553.0,-3.88,4.82,2,4105.4
-MONEYVIEW,Moneyview Limited,Mainboard,01 Oct 2026,63,227.4x,53.77,-0.94%,58.15%,62.0,65.47,-17.87,0.08,0,9464.8
-GSPLTRANS,GSPL Transmission Limited,Mainboard,30 Sep 2026,64,,110.42,-0.4%,-23.53%,159.6,159.6,-30.81,1.79,2,3453.3
-ELEVATE,Elevate Campuses Limited,Mainboard,30 Sep 2026,64,2.5x,318.0,-0.73%,-12.15%,372.75,372.75,-14.69,0.13,0,5359.3
-VARMORA,Varmora Granito Limited,Mainboard,29 Sep 2026,65,3.2x,127.41,-1.47%,-13.91%,163.77,163.77,-22.2,0.23,0,2879.6
-JSIPL,Jindal Supreme (India) Limited,Mainboard,23 Sep 2026,71,126.4x,158.47,-0.63%,70.4%,126.0,214.96,-26.28,0.07,0,0.0
-HEROMOTORS,Hero Motors Limited,Mainboard,23 Sep 2026,71,1.5x,113.02,-0.56%,34.55%,98.4,178.84,-36.8,0.06,0,5133.5
-SSRETAIL,SS Retail Limited,Mainboard,23 Sep 2026,71,203.6x,663.35,-0.42%,56.45%,748.8,888.0,-25.3,0.03,0,4933.2
-KARAMTARA,Karamtara Engineering Limited,Mainboard,17 Sep 2026,77,159.6x,416.05,6.28%,63.8%,352.0,444.0,-6.3,0.7,0,13389.4
-STEAMHOUSE,Steamhouse India Limited,Mainboard,17 Sep 2026,77,43.9x,167.88,-6.93%,107.26%,103.95,186.0,-9.74,0.39,0,4640.3
-RENTOMOJO,Rentomojo Limited,Mainboard,17 Sep 2026,77,177.3x,615.6,1.31%,52.38%,546.8,652.0,-5.58,0.13,0,6409.3
-MPIMANIPAL,Manipal Payment and Identity Solutions Lim,Mainboard,17 Sep 2026,77,1.3x,305.15,-0.42%,-9.99%,350.5,458.0,-33.37,0.07,0,7073.5
-LCCPROJECT,LCC Projects Limited,Mainboard,17 Sep 2026,77,78.7x,121.77,-2.1%,-16.6%,189.0,189.0,-35.57,0.06,0,3527.3
-ARCIL,Asset Reconstruction Company (India) Limit,Mainboard,17 Sep 2026,77,52.6x,125.49,-2.21%,-9.72%,141.5,164.9,-23.9,0.05,0,4077.1
-PRASOLCHEM,Prasol Chemicals Limited,Mainboard,16 Sep 2026,78,7.2x,788.4,-1.47%,16.63%,671.0,933.1,-15.51,0.16,0,4666.0
-KANOHAR,Kanohar Electricals Limited,Mainboard,16 Sep 2026,78,215.4x,1051.0,-0.78%,66.3%,787.0,1207.7,-12.98,0.13,0,8322.5
-GLASSWALL,Glass Wall Systems (India) Limited,Mainboard,16 Sep 2026,78,167.9x,265.3,-0.6%,45.77%,229.0,317.9,-16.55,0.1,0,2332.9
-DEEPA,Deepa Jewellers Limited,Mainboard,08 Sep 2026,86,37.0x,178.31,-0.23%,0.74%,222.0,277.0,-35.63,0.11,0,1714.0
-PERNIASPOP,Purple Style Labs Limited,Mainboard,07 Sep 2026,87,1.4x,482.6,-3.92%,-16.07%,588.9,588.9,-18.05,0.13,0,3863.8
-ESDS,ESDS Software Solution Limited,Mainboard,04 Sep 2026,90,,1101.3,2.1%,21.24%,908.4,1859.2,-40.76,0.39,0,12908.4
-LUMINO,Lumino Industries Limited,Mainboard,03 Sep 2026,91,,89.16,0.94%,-19.18%,118.99,122.0,-26.92,0.16,0,2715.4
-SKYWAYS,Skyways Air Services Limited,Mainboard,01 Sep 2026,93,,115.44,-0.1%,-8.06%,136.45,138.3,-16.53,0.11,0,1677.8
-SYMBIOTEC,Symbiotec Pharmalab Limited,Mainboard,01 Sep 2026,93,,1550.4,0.73%,41.24%,1180.0,1664.9,-6.88,0.1,0,9962.3
-AUGMONT,Augmont Enterprises Limited,Mainboard,31 Aug 2026,94,227.0x,940.55,0.2%,19.36%,1019.8,1404.6,-33.04,0.08,0,8594.1
-TEMPSENS,Tempsens Instruments (India) Limited,Mainboard,28 Aug 2026,97,302.9x,522.55,-0.27%,74.18%,634.85,634.85,-17.69,0.1,0,4380.7
-GAJA,Gaja Alternative Asset Management Limited,Mainboard,26 Aug 2026,99,43.6x,123.38,-1.43%,-22.89%,191.65,191.65,-35.62,0.11,0,1739.8
-SHANKESH,Shankesh Jewellers Limited,Mainboard,25 Aug 2026,100,1.3x,72.48,-1.75%,-22.06%,111.0,115.9,-37.46,0.08,0,1065.7
-SUNSHINE,Sunshine Pictures Limited,Mainboard,25 Aug 2026,100,123.5x,551.3,-0.75%,53.14%,395.9,567.45,-2.85,0.08,0,1717.2
-HORIZONIND,Horizon Industrial Parks Limited,Mainboard,24 Aug 2026,101,1.9x,47.16,-1.4%,-21.4%,60.25,60.25,-21.73,0.56,0,13595.8
-LALITHAA,Lalithaa Jewellery Mart Limited,Mainboard,24 Aug 2026,101,145.4x,317.45,-0.49%,57.94%,274.4,414.1,-23.34,0.24,0,17768.0
-SHIPROCKET,Shiprocket Limited,Mainboard,19 Aug 2026,106,122.8x,124.3,10.23%,28.14%,156.0,156.9,-20.78,2.78,1,9043.8
-BLEL,Behari Lal Engineering Limited,Mainboard,19 Aug 2026,106,165.3x,388.3,-1.02%,36.25%,537.0,548.0,-29.14,0.07,0,1642.6
-MILKYMIST,Milky Mist Dairy Food Limited,Mainboard,18 Aug 2026,107,155.8x,364.9,0.76%,160.64%,181.5,372.0,-1.91,0.07,0,28091.6
-MIIL,Meghna Infracon Infrastructure Limited,Mainboard,17 Aug 2026,108,,710.75,3.49%,4.13%,715.0,742.9,-4.33,3.5,2,1544.0
-FREDUN,Fredun Pharmaceuticals Limited,Mainboard,17 Aug 2026,108,,1758.8,2.14%,19.32%,1590.0,1794.0,-1.96,0.89,0,2908.7
-SUNRAKSHAK,Sunrakshakk Industries India Limited,Mainboard,17 Aug 2026,108,,341.45,-0.25%,-9.76%,380.25,382.4,-10.71,0.87,0,1058.7
-PERMAGN,Permanent Magnets Limited,Mainboard,17 Aug 2026,108,,1288.2,-1.49%,58.33%,832.0,1563.0,-17.58,0.77,0,1107.7
-PANORAMA,Panorama Studios International Limited,Mainboard,17 Aug 2026,108,,54.39,1.47%,15.33%,51.0,69.5,-21.74,0.75,0,1417.0
-BPLPHARMA,Bharat Parenterals Limited,Mainboard,17 Aug 2026,108,,2475.8,-3.61%,89.43%,1619.0,2596.0,-4.63,0.53,0,1706.3
-ONIXSOLAR,Onix Solar Energy Limited,Mainboard,17 Aug 2026,108,,283.5,0.19%,-24.48%,393.95,464.2,-38.93,0.45,0,1045.2
-ANDREWYU,Andrew Yule & Company Limited,Mainboard,17 Aug 2026,108,,22.56,-1.74%,-13.99%,27.0,30.49,-26.01,0.43,0,1103.1
-TGVSL,TGV Sraac Limited,Mainboard,17 Aug 2026,108,,119.68,1.47%,12.33%,111.5,137.87,-13.19,0.25,0,1281.7
-INDOKEM,Indokem Limited,Mainboard,17 Aug 2026,108,,493.65,-2.69%,-16.41%,610.0,770.95,-35.97,0.22,0,1376.7
-KMCSHIL,K M C Speciality Hospitals (India) Limited,Mainboard,17 Aug 2026,108,,190.98,1.62%,33.43%,148.0,210.25,-9.17,0.2,0,3114.6
-ACGL,Automobile Corporation of Goa Limited,Mainboard,17 Aug 2026,108,,1766.7,-1.25%,0.0%,1880.0,1961.9,-9.95,0.16,0,1075.7
-DHOOTTRANS,Dhoot Transmission Limited,Mainboard,17 Aug 2026,108,212.9x,1660.4,-1.16%,90.63%,1205.0,1735.3,-4.32,0.1,0,33963.2
-MOLBIO,Molbio Diagnostics Limited,Mainboard,17 Aug 2026,108,186.4x,1449.3,0.01%,79.59%,1064.75,1686.8,-14.08,0.07,0,16701.7
-ARYAMAN,Aryaman Financial Services Limited,Mainboard,17 Aug 2026,108,,839.75,-1.08%,39.98%,599.9,921.0,-8.82,0.05,0,1028.4
-BENARAS,Benares Hotels Limited,Mainboard,17 Aug 2026,108,,10216.0,0.03%,0.37%,10178.0,11499.0,-11.16,0.01,0,1328.1
-SHUKRAMED,Shukra Medtech Limited,Mainboard,14 Aug 2026,111,,85.26,1.52%,1.31%,84.8,107.33,-20.56,2.49,4,3748.2
-TECHNOCRAF,Technocraft Ventures Limited,Mainboard,14 Aug 2026,111,42.3x,551.65,-0.38%,160.21%,334.4,574.8,-4.03,0.52,0,2184.9
-LEAPIND,LEAP India Limited,Mainboard,14 Aug 2026,111,16.8x,143.14,2.88%,-9.97%,167.0,172.29,-16.92,0.28,0,6305.8
-ARDEE,Ardee Industries Limited,Mainboard,12 Aug 2026,113,197.8x,40.67,-0.02%,-23.26%,73.19,73.19,-44.43,0.17,0,1281.9
-MVELECTRO,MV Electrosystems Limited,Mainboard,06 Aug 2026,119,90.5x,735.55,-1.41%,73.07%,624.0,1015.0,-27.53,0.06,0,2006.8
-JNPR,Juniper Green Energy Limited,Mainboard,06 Aug 2026,119,24.9x,234.39,-1.97%,4.17%,264.72,284.5,-17.61,0.04,0,13336.8
-MANIPALHOS,Manipal Health Enterprises Limited,Mainboard,05 Aug 2026,120,8.3x,757.45,6.23%,28.38%,675.8,815.0,-7.06,0.67,0,99633.2
-FERMENTA,Fermenta Biotech Limited,Mainboard,04 Aug 2026,121,,439.0,0.94%,30.99%,345.0,582.65,-24.65,0.47,0,1292.0
-LCL,Lohia Corp Limited,Mainboard,30 Jul 2026,126,9.1x,465.2,5.5%,9.46%,508.65,680.7,-31.66,0.72,0,4914.8
-INDOMIM,INDO-MIM Limited,Mainboard,30 Jul 2026,126,204.3x,1397.8,3.1%,188.21%,757.75,1458.2,-4.14,0.26,0,69118.5
-XTRANET,Xtranet Technologies Limited,Mainboard,30 Jul 2026,126,7.1x,269.85,4.47%,112.48%,136.9,358.5,-24.73,0.22,0,1410.9
-CMLL,Caliber Mining and Logistics Limited,Mainboard,24 Jul 2026,132,240.7x,550.25,1.53%,29.78%,538.75,653.0,-15.74,0.12,0,3597.3
-SBIFUNDS,SBI Funds Management Limited,Mainboard,21 Jul 2026,135,140.1x,505.45,1.33%,-11.94%,624.95,624.95,-19.12,0.2,0,102951.4
-ALPINETEX,Alpine Texworld Limited,Mainboard,21 Jul 2026,135,1.1x,39.71,0.99%,-62.18%,105.0,105.0,-62.18,0.09,0,0.0
-LASERPOWER,Laser Power & Infra Limited,Mainboard,16 Jul 2026,140,92.3x,194.55,-0.62%,-9.09%,270.0,343.5,-43.36,0.12,0,2730.9
-RIR,RIR Power Electronics Limited,Mainboard,16 Jul 2026,140,,136.72,0.82%,-16.6%,170.5,213.94,-36.09,0.11,0,1087.9
-KUSUMGAR,Kusumgar Limited,Mainboard,15 Jul 2026,141,284.1x,529.8,-2.18%,26.44%,625.9,659.5,-19.67,0.18,0,5562.4
-GYFTR,Gyftr Limited,Mainboard,10 Jul 2026,146,,214.38,0.07%,26.69%,174.9,233.99,-8.38,0.13,0,1646.6
-KNACK,Knack Packaging Limited,Mainboard,08 Jul 2026,148,154.3x,199.08,-2.02%,17.11%,192.0,222.0,-10.32,0.13,0,2436.1
-AGL,Allcargo Global Limited,Mainboard,03 Jul 2026,153,,12.39,-1.27%,-40.72%,22.0,22.0,-43.68,0.15,0,1217.7
-CORDELIA,Waterways Leisure Tourism Limited,Mainboard,01 Jul 2026,155,1.0x,93.1,4.01%,-88.48%,722.7,1054.7,-91.17,3.16,2,6739.9
-VOEPL,Virtuoso Optoelectronics Limited,Mainboard,01 Jul 2026,155,,493.7,0.53%,13.39%,468.7,593.45,-16.81,0.45,0,1691.0
-RAMBHAJO,Advit Jewels Limited,Mainboard,01 Jul 2026,155,175.0x,320.1,-2.42%,131.96%,192.0,406.8,-21.31,0.07,0,0.0
-TURTLEMINT,Turtlemint Fintech Solutions Limited,Mainboard,29 Jun 2026,157,1.6x,66.26,1.77%,-56.41%,144.95,160.0,-58.59,0.13,0,1951.2
-VAML,Vedanta Aluminium Metal Limited,Mainboard,15 Jun 2026,171,,392.45,-2.16%,-20.86%,537.0,537.0,-26.92,0.8,0,153463.2
-VEDPOWER,Vedanta Power Limited,Mainboard,15 Jun 2026,171,,34.89,0.63%,-14.78%,43.89,49.88,-30.05,0.79,0,13643.3
-VISL,Vedanta Iron and Steel Limited,Mainboard,15 Jun 2026,171,,24.32,1.93%,15.48%,21.06,44.78,-45.69,0.5,0,9510.1
-VOGL,Vedanta Oil and Gas Limited,Mainboard,15 Jun 2026,171,,29.31,-0.58%,-18.81%,38.0,47.6,-38.42,0.38,0,11461.4
-CMRGREEN,CMR Green Technologies Limited,Mainboard,10 Jun 2026,176,270.5x,192.8,-0.03%,0.42%,268.96,268.96,-28.32,0.74,0,4223.4
-KISSHT,OnEMI Technology Solutions Limited,Mainboard,08 May 2026,209,24.9x,327.25,-2.15%,91.37%,273.2,388.15,-15.69,0.41,0,6698.1
-GNRL,Gujarat Natural Resources Limited,Mainboard,20 Apr 2026,227,,10.63,-2.12%,-88.89%,98.6,120.9,-91.21,2.99,2,1364.9
-BNAGROCHEM,BN Agrochem Limited,Mainboard,20 Apr 2026,227,,11.63,-2.35%,-96.0%,291.0,303.9,-96.17,2.77,4,1137.1
-PRADPME,Pradeep Metals Limited,Mainboard,20 Apr 2026,227,,633.05,5.1%,39.79%,487.95,725.45,-12.74,2.67,1,1093.3
-SEIL,Shanti Educational Initiatives Limited,Mainboard,20 Apr 2026,227,,185.4,-1.56%,0.5%,185.95,239.96,-22.74,2.08,5,2984.9
-ASHIKAG,Ashika Global Securities Limited,Mainboard,20 Apr 2026,227,,411.0,4.94%,-4.34%,434.0,520.95,-21.11,1.91,1,1838.2
-DISAQ,Disa India Limited,Mainboard,20 Apr 2026,227,,10852.0,1.63%,-3.21%,11345.0,12864.0,-15.64,1.85,1,1578.1
-BLIL,Balmer Lawrie Investments Limited,Mainboard,20 Apr 2026,227,,65.11,-0.44%,-8.53%,71.99,79.5,-18.1,0.92,0,1445.3
-TAALTECH,Taal Tech Limited,Mainboard,20 Apr 2026,227,,874.95,-5.09%,-74.11%,3429.9,5799.0,-84.91,0.84,0,1363.3
-KOVAI,Kovai Medical Center & Hospital Limited,Mainboard,20 Apr 2026,227,,6730.0,2.51%,17.12%,5816.5,6810.0,-1.17,0.69,0,7364.1
-FRONTSP,Frontier Springs Limited,Mainboard,20 Apr 2026,227,,1523.6,0.45%,2.65%,1522.5,1869.0,-18.48,0.67,0,1800.2
-KPL,Kwality Pharmaceuticals Limited,Mainboard,20 Apr 2026,227,,4256.2,3.94%,82.0%,2358.0,4299.0,-1.0,0.63,0,4416.3
-TIMEX,Timex Group India Limited,Mainboard,20 Apr 2026,227,,749.95,-4.46%,62.93%,466.4,796.2,-5.81,0.57,0,7570.8
-3BBLACKBIO,3B Blackbio Dx Limited,Mainboard,20 Apr 2026,227,,1318.2,0.35%,9.71%,1219.1,1740.0,-24.24,0.56,0,1131.4
-KLBRENG-B,Kilburn Engineering Limited,Mainboard,20 Apr 2026,227,,400.55,2.32%,-14.91%,484.4,544.85,-26.48,0.56,0,2095.4
-GRANDOAK,Grand Oak Canyons Distillery Limited,Mainboard,20 Apr 2026,227,,29.44,-2.87%,-6.86%,32.49,55.76,-47.2,0.55,0,1527.6
-KENNAMET,Kennametal India Limited,Mainboard,20 Apr 2026,227,,3483.8,1.34%,24.7%,2828.3,5136.0,-32.17,0.45,0,7656.8
-TECHNVISN,TechNVision Ventures Limited,Mainboard,20 Apr 2026,227,,3783.3,2.43%,-30.84%,5500.0,6198.0,-38.96,0.44,0,2374.0
-SIKA,Sika Interplant Systems Limited,Mainboard,20 Apr 2026,227,,881.95,0.68%,-3.53%,928.0,1359.4,-35.12,0.41,0,1869.8
-BENGALASM,Bengal & Assam Company Limited,Mainboard,20 Apr 2026,227,,5653.5,0.1%,-14.62%,6894.0,7268.0,-22.21,0.4,0,6447.2
-HAWKINCOOK,Hawkins Cookers Limited,Mainboard,20 Apr 2026,227,,8262.0,-0.13%,6.72%,7850.0,9600.0,-13.94,0.37,0,4368.8
-KAMAHOLD,Kama Holdings Limited,Mainboard,20 Apr 2026,227,,2367.2,0.36%,-7.36%,2600.0,2783.9,-14.97,0.37,0,7596.5
-EVONILE,Evonile Pharma Limited,Mainboard,20 Apr 2026,227,,1536.1,-3.62%,-10.39%,1738.0,2175.46,-29.39,0.32,0,3792.8
-INVPRECQ,Investment & Precision Castings Limited,Mainboard,20 Apr 2026,227,,1337.2,-0.13%,122.02%,609.9,1675.0,-20.17,0.3,0,1337.2
-WPIL,WPIL Limited,Mainboard,20 Apr 2026,227,,341.35,-0.63%,-19.11%,429.0,510.35,-33.11,0.29,0,3334.0
-WELSPLSOL,Welspun Specialty Solutions Limited,Mainboard,20 Apr 2026,227,,42.93,-2.23%,-16.69%,52.2,63.25,-32.13,0.28,0,2844.6
-AKCAPIT,AK Capital Services Limited,Mainboard,20 Apr 2026,227,,2065.1,-0.53%,20.62%,1747.9,2230.0,-7.39,0.27,0,1363.0
-NIRLON,Nirlon Limited,Mainboard,20 Apr 2026,227,,640.3,0.04%,4.09%,623.95,661.95,-3.27,0.27,0,5770.3
-NITTAGELA,Nitta Gelatin India Limited,Mainboard,20 Apr 2026,227,,1624.8,-2.23%,-6.91%,1844.9,2087.2,-22.15,0.27,0,1475.2
-COCKERILL,John Cockerill India Limited,Mainboard,20 Apr 2026,227,,7317.5,-1.05%,-20.15%,9500.0,10871.5,-32.69,0.24,0,3613.2
-DECNGOLD,Deccan Gold Mines Limited,Mainboard,20 Apr 2026,227,,161.61,-1.07%,-4.97%,170.7,250.8,-35.56,0.21,0,3198.3
-GOODYEAR,Goodyear India Limited,Mainboard,20 Apr 2026,227,,673.3,-0.6%,-8.14%,739.0,876.0,-23.14,0.2,0,1553.1
-GRAUWEIL,Grauer & Weil India Limited,Mainboard,20 Apr 2026,227,,76.21,-2.79%,-0.63%,79.5,88.75,-14.13,0.19,0,3455.4
-ZSARACOM,Saraswati Commercial India Limited,Mainboard,20 Apr 2026,227,,9485.5,-0.15%,2.55%,9600.0,14400.0,-34.13,0.19,0,1039.5
-KIRLFER,Kirloskar Ferrous Industries Limited,Mainboard,20 Apr 2026,227,,382.8,-0.35%,-10.57%,433.7,513.0,-25.38,0.17,0,6313.2
-ASTAR,Asian Star Company Limited,Mainboard,20 Apr 2026,227,,647.9,-0.16%,5.73%,639.0,848.0,-23.6,0.14,0,1037.1
-KOTIC,Kothari Industrial Corporation Limited,Mainboard,20 Apr 2026,227,,108.58,0.28%,-29.08%,159.9,223.7,-51.46,0.12,0,1172.9
-ULTRAMAR,Ultramarine & Pigments Limited,Mainboard,20 Apr 2026,227,,394.0,0.2%,1.52%,398.8,455.75,-13.55,0.11,0,1150.5
-ELANTAS,Elantas Beck India Limited,Mainboard,20 Apr 2026,227,,12012.0,0.66%,20.52%,10165.5,15150.0,-20.71,0.1,0,9522.7
-INDPRUD,Industrial & Prudential Investment Company,Mainboard,20 Apr 2026,227,,6050.0,0.67%,-5.86%,6600.0,7052.5,-14.21,0.1,0,1013.9
-FEDDERSHOL,Fedders Holding Limited,Mainboard,20 Apr 2026,227,,53.96,-1.32%,53.82%,36.64,75.99,-28.99,0.05,0,1086.8
-AEROPLANE,Amir Chand Jagdish Kumar (Exports) Limited,Mainboard,02 Apr 2026,245,1.1x,245.95,2.16%,16.01%,194.36,252.0,-2.4,0.57,0,2546.8
-SAIPARENT,Sai Parenterals Limited,Mainboard,02 Apr 2026,245,1.7x,470.9,-0.13%,20.13%,570.5,706.0,-33.3,0.41,0,2080.4
-POWERICA,Powerica Limited,Mainboard,02 Apr 2026,245,4.5x,481.9,0.32%,22.0%,522.6,676.95,-28.81,0.18,0,6098.5
-CMPDI,Central Mine Planning & Design Institute L,Mainboard,30 Mar 2026,248,3.5x,206.98,4.95%,20.34%,244.3,283.69,-27.04,20.03,1,14778.4
-GSPCROP,GSP Crop Science Limited,Mainboard,24 Mar 2026,254,2.7x,515.05,-0.88%,60.95%,450.95,667.95,-22.89,0.24,0,2395.9
-INNOVISION,Innovision Limited,Mainboard,23 Mar 2026,255,13.8x,230.54,-0.37%,-55.58%,470.0,470.0,-50.95,0.09,0,0.0
-RSL,Rajputana Stainless Limited,Mainboard,19 Mar 2026,259,2.5x,173.79,0.35%,42.45%,131.9,202.22,-14.06,0.81,0,1452.3
-MARSONS,Marsons Limited,Mainboard,13 Mar 2026,265,,173.36,14.36%,34.47%,137.3,175.99,-1.49,6.14,1,2983.5
-SEDEMAC,SEDEMAC Mechatronics Limited,Mainboard,11 Mar 2026,267,8.5x,3416.1,2.37%,152.67%,2443.8,3650.0,-6.41,0.61,0,15089.1
-INA,Insolation Energy Limited,Mainboard,09 Mar 2026,269,,69.59,-0.71%,-40.84%,122.78,161.81,-56.99,0.34,0,1534.1
-PNGSREVA,PNGS Reva Diamond Jewellery Limited,Mainboard,04 Mar 2026,274,1.0x,545.05,2.31%,41.2%,397.4,738.0,-26.14,0.09,0,1727.7
-CLEANMAX,Clean Max Enviro Energy Solutions Limited,Mainboard,02 Mar 2026,276,2.8x,1302.1,0.98%,23.66%,1223.8,1536.0,-15.23,0.38,0,15306.1
-GAUDIUMIVF,Gaudium IVF and Women Health Limited,Mainboard,27 Feb 2026,279,1.6x,96.5,1.2%,22.15%,87.15,163.18,-40.86,0.27,0,0.0
-CEINSYS,Ceinsys Tech Limited,Mainboard,19 Feb 2026,287,,631.75,-1.06%,-33.43%,958.0,1249.9,-49.46,0.27,0,1322.7
-KWIL,Kwality Wall's (India) Limited,Mainboard,16 Feb 2026,290,,39.42,-1.03%,14.23%,36.57,50.68,-22.22,0.33,0,9262.1
-AYE,Aye Finance Limited,Mainboard,16 Feb 2026,290,1.5x,130.29,0.23%,1.0%,155.85,197.29,-33.96,0.21,0,3215.4
-FRACTAL,Fractal Analytics Limited,Mainboard,16 Feb 2026,290,4.2x,824.3,-0.36%,-8.41%,1034.8,1118.0,-26.27,0.2,0,14281.4
-SHADOWFAX,Shadowfax Technologies Limited,Mainboard,28 Jan 2026,309,3.8x,320.0,2.32%,158.06%,204.2,321.0,-0.31,0.45,0,18780.4
-AMAGI,Amagi Media Labs Limited,Mainboard,21 Jan 2026,316,33.8x,565.7,-1.63%,56.7%,430.9,727.4,-22.23,0.22,0,12454.1
-ADVAIT,Advait Energy Transitions Limited,Mainboard,20 Jan 2026,317,,1836.0,-0.85%,-15.83%,2288.0,2485.0,-26.12,0.45,0,2010.5
-BHARATCOAL,Bharat Coking Coal Limited,Mainboard,19 Jan 2026,318,310.8x,30.57,-0.49%,32.91%,42.2,45.09,-32.2,0.69,0,14236.5
-BUILDPRO,Shankara Buildpro Limited,Mainboard,09 Jan 2026,328,,163.65,-2.19%,-85.58%,1170.9,1380.0,-88.14,0.35,0,1984.2
-ALGOQUANT,Algoquant Fintech Limited,Mainboard,06 Jan 2026,331,,73.55,-0.12%,34.56%,55.4,87.39,-15.84,0.76,0,2067.5
-KRISHNADEF,Krishna Defence And Allied Industries Limi,Mainboard,30 Dec 2025,338,,1432.2,0.3%,22.95%,1229.5,1462.0,-2.04,0.67,0,2140.8
-GKSL,Gujarat Kidney And Super Speciality Limite,Mainboard,30 Dec 2025,338,1.1x,144.6,0.84%,26.84%,134.57,209.8,-31.08,0.14,0,1140.1
-KSHINTL,KSH International Limited,Mainboard,23 Dec 2025,345,1.1x,1020.0,1.67%,165.62%,847.95,1198.0,-14.86,0.26,0,6911.1
-ICICIAMC,ICICI Prudential Asset Management Company ,Mainboard,19 Dec 2025,349,123.9x,2870.7,-1.82%,32.6%,3380.0,3611.0,-20.5,0.88,0,141886.8
-NEPHROPLUS,Nephrocare Health Services Limited,Mainboard,17 Dec 2025,351,27.5x,683.15,0.57%,48.51%,683.1,781.5,-12.58,0.37,0,6869.7
-PARKHOSPS,Park Medi World Limited,Mainboard,17 Dec 2025,351,11.5x,233.53,-2.29%,44.15%,290.9,305.0,-23.43,0.35,0,10086.9
-CORONA,CORONA Remedies Limited,Mainboard,15 Dec 2025,353,278.5x,2251.4,3.15%,112.0%,1735.2,2719.3,-17.21,1.19,3,13769.6
-WAKEFIT,Wakefit Innovations Limited,Mainboard,15 Dec 2025,353,3.0x,135.01,0.33%,-30.76%,118.8,224.0,-39.73,0.04,0,4477.5
-MEESHO,Meesho Limited,Mainboard,10 Dec 2025,358,120.2x,264.8,2.36%,138.56%,168.71,275.52,-3.89,1.54,1,122502.3
-VIDYAWIRES,Vidya Wires Limited,Mainboard,10 Dec 2025,358,5.1x,68.12,-2.53%,31.0%,98.03,117.35,-41.95,0.83,0,1448.9
-AEQUS,Aequs Limited,Mainboard,10 Dec 2025,358,120.9x,244.43,3.28%,97.12%,194.0,294.7,-17.06,0.61,0,16393.1
-SKFINDUS,SKF India (Industrial) Limited,Mainboard,05 Dec 2025,363,,2753.1,4.15%,13.93%,2479.8,3218.7,-14.47,0.58,0,13610.8
-JAYKAY,Jaykay Enterprises Limited,Mainboard,03 Dec 2025,365,,195.4,-1.06%,8.71%,183.0,273.0,-28.42,0.48,0,2545.8
+MAHACOAL,Mahanadi Coalfields Limited,Mainboard,27 Nov 2026,7,4.95x,135.1,-2.34%,1.96%,137.89,140.93,-4.14,0.16,0,89414.1
+CRYSTALCP,Crystal Crop Protection Limited,Mainboard,26 Nov 2026,8,15.47x,255.23,1.8%,-8.14%,283.65,283.65,-10.02,0.15,0,4164.8
+BLUECLOUDS,Blue Cloud Softech Solutions Limited,Mainboard,25 Nov 2026,9,,15.6,0.65%,-28.54%,24.5,24.5,-36.33,0.98,0,1440.0
+IGLSPIRITS,IGL Spirits Limited,Mainboard,04 Nov 2026,30,,752.0,-0.01%,-18.37%,921.27,967.33,-22.26,0.5,0,5040.4
+BLSPOLY,BLS Polymers Limited,Mainboard,03 Nov 2026,31,,299.8,2.08%,11.53%,285.0,308.65,-2.87,0.44,0,1859.7
+SFCTECH,SFC Environmental Technologies Limited,Mainboard,03 Nov 2026,31,,459.55,-1.91%,7.85%,426.1,510.1,-9.91,0.12,0,4501.6
+EDELALTS,EAAA India Alternatives Limited,Mainboard,02 Nov 2026,32,,1970.7,-1.52%,14.06%,1762.5,2049.9,-3.86,0.1,0,12741.6
+BONDADA,Bondada Engineering Limited,Mainboard,29 Oct 2026,36,,258.0,-1.43%,-5.63%,287.0,308.0,-16.23,0.22,0,2881.1
+JPL,Jio Platforms Limited,Mainboard,28 Oct 2026,37,,1400.8,-0.16%,-1.18%,1423.9,1489.7,-5.97,0.54,0,1290001.0
+PARASHLTH,Paras Healthcare Limited,Mainboard,28 Oct 2026,37,,887.0,0.37%,20.58%,748.85,949.0,-6.53,0.29,0,9597.5
+KHAZANCHI,Khazanchi Jewellers Limited,Mainboard,27 Oct 2026,38,,712.65,-0.01%,-2.18%,739.0,852.8,-16.43,3.82,1,1763.6
+ZETWERK,Zetwerk Manufacturing Businesses Limited,Mainboard,23 Oct 2026,42,,201.55,0.34%,45.79%,161.0,206.75,-2.52,0.62,0,34147.7
+TONBO,Tonbo Imaging India Limited,Mainboard,23 Oct 2026,42,,1516.3,0.76%,33.74%,1211.0,1673.3,-9.38,0.19,0,8685.7
+BONFIG,Bonfiglioli Transmissions Limited,Mainboard,23 Oct 2026,42,,797.6,-3.98%,38.83%,607.0,871.75,-8.51,0.15,0,14994.5
+SMT,Sahajanand Medical Technologies Limited,Mainboard,23 Oct 2026,42,,514.95,-1.23%,36.36%,409.95,578.7,-11.02,0.05,0,5234.3
+FUSIONCX,Fusion CX Limited,Mainboard,22 Oct 2026,43,,270.6,0.41%,-6.58%,312.95,314.9,-14.07,0.1,0,3906.4
+HDFIRE,HD Fire Protect Limited,Mainboard,21 Oct 2026,44,,310.55,3.1%,1.24%,340.0,340.0,-8.66,0.41,0,5441.8
+TRIVENIPT,Triveni Power Transmission Limited,Mainboard,12 Oct 2026,53,,529.8,0.97%,-22.54%,720.0,720.0,-26.42,0.84,0,5549.9
+BELDING,Belding India Limited,Mainboard,12 Oct 2026,53,,741.65,-1.31%,-19.36%,965.0,1008.0,-26.42,0.02,0,1073.8
+JYOTIRES,Jyoti Resins & Adhesives Limited,Mainboard,08 Oct 2026,57,,952.0,-1.18%,11.28%,884.95,1005.0,-5.27,1.77,1,1142.4
+RUNWALENTR,Runwal Enterprises Limited,Mainboard,05 Oct 2026,60,,265.16,1.41%,-12.04%,307.75,307.75,-13.84,0.13,0,3918.8
+ACEVECTOR,AceVector Limited,Mainboard,05 Oct 2026,60,,18.85,0.16%,-27.72%,28.75,33.27,-43.34,0.05,0,1025.8
+ORIENTCABL,Orient Cables (India) Limited,Mainboard,05 Oct 2026,60,,354.25,-0.41%,-12.53%,464.85,464.85,-23.79,0.05,0,4031.3
+AONESTEELS,A-One Steels India Limited,Mainboard,01 Oct 2026,64,,538.2,1.25%,29.2%,470.0,553.0,-2.68,0.87,0,4156.8
+MONEYVIEW,Moneyview Limited,Mainboard,01 Oct 2026,64,,53.51,-0.48%,-0.69%,62.0,65.47,-18.27,0.11,0,9419.0
+GSPLTRANS,GSPL Transmission Limited,Mainboard,30 Sep 2026,65,,109.72,-0.63%,-24.02%,159.6,159.6,-31.25,0.8,0,3431.4
+ELEVATE,Elevate Campuses Limited,Mainboard,30 Sep 2026,65,,313.85,-1.31%,-2.82%,372.75,372.75,-15.8,0.08,0,5289.4
+VARMORA,Varmora Granito Limited,Mainboard,29 Sep 2026,66,,132.81,4.24%,-12.73%,163.77,163.77,-18.9,0.45,0,3001.7
+HEROMOTORS,Hero Motors Limited,Mainboard,23 Sep 2026,72,,112.48,-0.48%,14.31%,98.4,178.84,-37.11,0.05,0,5109.0
+SSRETAIL,SS Retail Limited,Mainboard,23 Sep 2026,72,,654.5,-1.33%,-12.59%,748.8,888.0,-26.3,0.03,0,4867.4
+STEAMHOUSE,Steamhouse India Limited,Mainboard,17 Sep 2026,78,,173.06,3.09%,68.76%,103.95,186.0,-6.96,0.22,0,4783.5
+KARAMTARA,Karamtara Engineering Limited,Mainboard,17 Sep 2026,78,,404.8,-2.7%,15.0%,352.0,444.0,-8.83,0.16,0,13027.4
+MPIMANIPAL,Manipal Payment and Identity Solutions Lim,Mainboard,17 Sep 2026,78,,303.65,-0.49%,-12.02%,350.5,458.0,-33.7,0.07,0,7038.7
+RENTOMOJO,Rentomojo Limited,Mainboard,17 Sep 2026,78,,607.4,-1.33%,13.69%,546.8,652.0,-6.84,0.04,0,6323.9
+ARCIL,Asset Reconstruction Company (India) Limit,Mainboard,17 Sep 2026,78,,124.44,-0.84%,-9.18%,141.5,164.9,-24.54,0.03,0,4043.0
+LCCPROJECT,LCC Projects Limited,Mainboard,17 Sep 2026,78,,120.49,-1.05%,-29.17%,189.0,189.0,-36.25,0.03,0,3490.2
+KANOHAR,Kanohar Electricals Limited,Mainboard,16 Sep 2026,79,,1017.9,-3.15%,35.45%,787.0,1207.7,-15.72,0.14,0,8060.4
+PRASOLCHEM,Prasol Chemicals Limited,Mainboard,16 Sep 2026,79,,776.0,-1.57%,15.65%,671.0,933.1,-16.84,0.08,0,4592.6
+GLASSWALL,Glass Wall Systems (India) Limited,Mainboard,16 Sep 2026,79,,259.45,-2.21%,20.76%,229.0,317.9,-18.39,0.06,0,2281.5
+DEEPA,Deepa Jewellers Limited,Mainboard,08 Sep 2026,87,,181.16,1.6%,-6.8%,222.0,277.0,-34.6,0.15,0,1741.4
+PERNIASPOP,Purple Style Labs Limited,Mainboard,07 Sep 2026,88,,483.75,0.24%,-14.92%,588.9,588.9,-17.86,0.28,0,3873.0
+ESDS,ESDS Software Solution Limited,Mainboard,04 Sep 2026,91,,1100.0,-0.12%,21.09%,908.4,1859.2,-40.83,0.16,0,12893.2
+LUMINO,Lumino Industries Limited,Mainboard,03 Sep 2026,92,,89.72,0.63%,-18.67%,118.99,122.0,-26.46,0.15,0,2732.5
+SKYWAYS,Skyways Air Services Limited,Mainboard,01 Sep 2026,94,,121.33,5.1%,-3.37%,136.45,138.3,-12.27,1.53,1,1763.5
+SYMBIOTEC,Symbiotec Pharmalab Limited,Mainboard,01 Sep 2026,94,,1525.2,-1.63%,38.95%,1180.0,1664.9,-8.39,0.12,0,9800.3
+AUGMONT,Augmont Enterprises Limited,Mainboard,31 Aug 2026,95,,963.35,2.42%,6.08%,1019.8,1404.6,-31.41,0.23,0,8802.5
+TEMPSENS,Tempsens Instruments (India) Limited,Mainboard,28 Aug 2026,98,,521.6,-0.18%,-11.09%,634.85,634.85,-17.84,0.13,0,4372.7
+GAJA,Gaja Alternative Asset Management Limited,Mainboard,26 Aug 2026,100,,126.05,2.16%,-25.27%,191.65,191.65,-34.23,0.09,0,1777.4
+SUNSHINE,Sunshine Pictures Limited,Mainboard,25 Aug 2026,101,,553.0,0.31%,49.78%,395.9,567.45,-2.55,0.31,0,1722.5
+SHANKESH,Shankesh Jewellers Limited,Mainboard,25 Aug 2026,101,,71.78,-0.97%,-24.3%,111.0,115.9,-38.07,0.09,0,1055.4
+HORIZONIND,Horizon Industrial Parks Limited,Mainboard,24 Aug 2026,102,,48.65,3.16%,-16.35%,60.25,60.25,-19.25,0.54,0,14025.3
+LALITHAA,Lalithaa Jewellery Mart Limited,Mainboard,24 Aug 2026,102,,311.0,-2.03%,25.18%,274.4,414.1,-24.9,0.08,0,17407.0
+SHIPROCKET,Shiprocket Limited,Mainboard,19 Aug 2026,107,,118.87,-4.37%,-17.13%,156.0,156.9,-24.24,3.12,2,8648.7
+BLEL,Behari Lal Engineering Limited,Mainboard,19 Aug 2026,107,,404.15,4.08%,-19.52%,537.0,548.0,-26.25,0.29,0,1709.7
+MILKYMIST,Milky Mist Dairy Food Limited,Mainboard,18 Aug 2026,108,,346.7,-4.99%,91.02%,181.5,372.0,-6.8,0.23,0,26690.5
+MIIL,Meghna Infracon Infrastructure Limited,Mainboard,17 Aug 2026,109,,710.1,-0.09%,4.04%,715.0,742.9,-4.42,2.81,3,1542.6
+SUNRAKSHAK,Sunrakshakk Industries India Limited,Mainboard,17 Aug 2026,109,,342.9,0.42%,-9.38%,380.25,382.4,-10.33,1.27,1,1063.2
+PERMAGN,Permanent Magnets Limited,Mainboard,17 Aug 2026,109,,1255.6,-2.53%,54.33%,832.0,1563.0,-19.67,0.66,0,1079.6
+BENARAS,Benares Hotels Limited,Mainboard,17 Aug 2026,109,,10224.0,0.08%,0.45%,10178.0,11499.0,-11.09,0.63,0,1329.1
+PANORAMA,Panorama Studios International Limited,Mainboard,17 Aug 2026,109,,54.99,1.1%,16.6%,51.0,69.5,-20.88,0.58,0,1432.7
+ACGL,Automobile Corporation of Goa Limited,Mainboard,17 Aug 2026,109,,1769.7,0.17%,0.17%,1880.0,1961.9,-9.8,0.49,0,1077.5
+FREDUN,Fredun Pharmaceuticals Limited,Mainboard,17 Aug 2026,109,,1745.0,-0.78%,18.39%,1590.0,1794.0,-2.73,0.36,0,2885.9
+ANDREWYU,Andrew Yule & Company Limited,Mainboard,17 Aug 2026,109,,22.79,1.02%,-13.11%,27.0,30.49,-25.25,0.27,0,1114.3
+BPLPHARMA,Bharat Parenterals Limited,Mainboard,17 Aug 2026,109,,2456.8,-0.77%,87.97%,1619.0,2596.0,-5.36,0.21,0,1693.2
+KMCSHIL,K M C Speciality Hospitals (India) Limited,Mainboard,17 Aug 2026,109,,187.85,-1.64%,31.24%,148.0,210.25,-10.65,0.21,0,3063.6
+INDOKEM,Indokem Limited,Mainboard,17 Aug 2026,109,,501.75,1.64%,-15.04%,610.0,770.95,-34.92,0.19,0,1399.3
+ARYAMAN,Aryaman Financial Services Limited,Mainboard,17 Aug 2026,109,,832.0,-0.92%,38.69%,599.9,921.0,-9.66,0.16,0,1019.0
+TGVSL,TGV Sraac Limited,Mainboard,17 Aug 2026,109,,118.32,-1.14%,11.06%,111.5,137.87,-14.18,0.11,0,1267.1
+DHOOTTRANS,Dhoot Transmission Limited,Mainboard,17 Aug 2026,109,,1643.5,-1.02%,38.45%,1205.0,1735.3,-5.29,0.07,0,33617.5
+MOLBIO,Molbio Diagnostics Limited,Mainboard,17 Aug 2026,109,,1422.9,-1.82%,36.59%,1064.75,1686.8,-15.65,0.05,0,16397.5
+ONIXSOLAR,Onix Solar Energy Limited,Mainboard,17 Aug 2026,109,,282.75,-0.26%,-24.68%,393.95,464.2,-39.09,0.05,0,1042.4
+SHUKRAMED,Shukra Medtech Limited,Mainboard,14 Aug 2026,112,,85.45,0.22%,1.53%,84.8,107.33,-20.39,1.02,5,3756.5
+LEAPIND,LEAP India Limited,Mainboard,14 Aug 2026,112,,145.96,1.97%,0.71%,167.0,172.29,-15.28,0.43,0,6430.1
+TECHNOCRAF,Technocraft Ventures Limited,Mainboard,14 Aug 2026,112,,556.35,0.85%,78.8%,334.4,574.8,-3.21,0.34,0,2203.5
+SWARAJ,Swaraj Suiting Limited,Mainboard,13 Aug 2026,113,,427.05,-0.18%,84.35%,240.65,449.9,-5.08,1.33,3,1128.2
+ARDEE,Ardee Industries Limited,Mainboard,12 Aug 2026,114,,39.92,-1.84%,-40.52%,73.19,73.19,-45.46,0.13,0,1258.3
+JNPR,Juniper Green Energy Limited,Mainboard,06 Aug 2026,120,,238.12,1.59%,-8.31%,264.72,284.5,-16.3,0.09,0,13549.0
+MVELECTRO,MV Electrosystems Limited,Mainboard,06 Aug 2026,120,,732.6,-0.4%,17.4%,624.0,1015.0,-27.82,0.05,0,1998.7
+MANIPALHOS,Manipal Health Enterprises Limited,Mainboard,05 Aug 2026,121,,770.1,1.67%,15.47%,675.8,815.0,-5.51,0.41,0,101297.2
+FERMENTA,Fermenta Biotech Limited,Mainboard,04 Aug 2026,122,,444.0,1.14%,30.01%,350.0,582.65,-23.8,0.15,0,1306.7
+LCL,Lohia Corp Limited,Mainboard,30 Jul 2026,127,,469.8,0.99%,-5.01%,508.65,680.7,-30.98,0.76,0,4963.4
+XTRANET,Xtranet Technologies Limited,Mainboard,30 Jul 2026,127,,256.5,-4.95%,98.53%,136.9,358.5,-28.45,0.22,0,1341.1
+INDOMIM,INDO-MIM Limited,Mainboard,30 Jul 2026,127,,1389.2,-0.62%,87.29%,757.75,1458.2,-4.73,0.12,0,68693.3
+CMLL,Caliber Mining and Logistics Limited,Mainboard,24 Jul 2026,133,,554.55,0.78%,4.99%,538.75,653.0,-15.08,0.09,0,3625.4
+SBIFUNDS,SBI Funds Management Limited,Mainboard,21 Jul 2026,136,,511.2,1.14%,-16.16%,624.95,624.95,-18.2,0.2,0,104122.6
+LASERPOWER,Laser Power & Infra Limited,Mainboard,16 Jul 2026,141,,194.72,0.09%,-25.8%,270.0,343.5,-43.31,0.14,0,2733.2
+RIR,RIR Power Electronics Limited,Mainboard,16 Jul 2026,141,,136.22,-0.37%,-16.91%,170.5,213.94,-36.33,0.08,0,1083.9
+KUSUMGAR,Kusumgar Limited,Mainboard,15 Jul 2026,142,,542.35,2.37%,-10.03%,625.9,659.5,-17.76,0.23,0,5694.2
+GYFTR,Gyftr Limited,Mainboard,10 Jul 2026,147,,212.39,-0.93%,25.52%,174.9,233.99,-9.23,0.46,0,1631.3
+KNACK,Knack Packaging Limited,Mainboard,08 Jul 2026,149,,195.63,-1.73%,6.91%,192.0,222.0,-11.88,0.09,0,2393.8
+AGL,Allcargo Global Limited,Mainboard,03 Jul 2026,154,,12.39,0.0%,-40.72%,22.0,22.0,-43.68,0.13,0,1217.7
+CORDELIA,Waterways Leisure Tourism Limited,Mainboard,01 Jul 2026,156,,94.51,1.51%,-85.85%,722.7,1054.7,-91.04,2.19,3,6842.0
+VOEPL,Virtuoso Optoelectronics Limited,Mainboard,01 Jul 2026,156,,495.2,0.3%,13.73%,468.7,593.45,-16.56,0.19,0,1696.1
+TURTLEMINT,Turtlemint Fintech Solutions Limited,Mainboard,29 Jun 2026,158,,64.78,-2.23%,-52.15%,144.95,160.0,-59.51,0.07,0,1907.6
+VAML,Vedanta Aluminium Metal Limited,Mainboard,15 Jun 2026,172,,403.55,2.83%,-18.62%,537.0,537.0,-24.85,0.61,0,157803.7
+VEDPOWER,Vedanta Power Limited,Mainboard,15 Jun 2026,172,,35.22,0.95%,-13.97%,43.89,49.88,-29.39,0.54,0,13772.4
+VISL,Vedanta Iron and Steel Limited,Mainboard,15 Jun 2026,172,,24.4,0.33%,15.86%,21.06,44.78,-45.51,0.4,0,9541.4
+VOGL,Vedanta Oil and Gas Limited,Mainboard,15 Jun 2026,172,,29.33,0.07%,-18.75%,38.0,47.6,-38.38,0.27,0,11469.2
+CMRGREEN,CMR Green Technologies Limited,Mainboard,10 Jun 2026,177,,196.88,2.12%,-18.37%,268.96,268.96,-26.8,0.35,0,4312.8
+KISSHT,OnEMI Technology Solutions Limited,Mainboard,08 May 2026,210,,322.35,-1.5%,13.46%,288.8,388.15,-16.95,0.42,0,6597.8
+GNRL,Gujarat Natural Resources Limited,Mainboard,20 Apr 2026,228,,10.92,2.73%,-88.27%,94.2,120.9,-90.97,5.67,3,1402.2
+WPIL,WPIL Limited,Mainboard,20 Apr 2026,228,,369.5,8.25%,-12.55%,425.1,510.35,-27.6,3.49,1,3608.9
+BENGALASM,Bengal & Assam Company Limited,Mainboard,20 Apr 2026,228,,5693.5,0.71%,-14.01%,6894.0,7268.0,-21.66,2.49,1,6492.8
+BNAGROCHEM,BN Agrochem Limited,Mainboard,20 Apr 2026,228,,11.41,-1.89%,-95.66%,273.7,303.9,-96.25,2.17,5,1115.6
+SIKA,Sika Interplant Systems Limited,Mainboard,20 Apr 2026,228,,906.15,2.74%,-0.88%,928.0,1359.4,-33.34,2.04,1,1921.1
+KAMAHOLD,Kama Holdings Limited,Mainboard,20 Apr 2026,228,,2333.0,-1.44%,-8.7%,2600.0,2783.9,-16.2,1.13,1,7486.7
+BLIL,Balmer Lawrie Investments Limited,Mainboard,20 Apr 2026,228,,65.2,0.14%,-8.4%,71.99,79.5,-17.99,1.04,1,1447.3
+3BBLACKBIO,3B Blackbio Dx Limited,Mainboard,20 Apr 2026,228,,1278.0,-3.05%,6.37%,1219.1,1740.0,-26.55,1.0,1,1096.9
+TECHNVISN,TechNVision Ventures Limited,Mainboard,20 Apr 2026,228,,3620.9,-4.29%,-33.8%,5500.0,6198.0,-41.58,0.98,0,2272.1
+KLBRENG-B,Kilburn Engineering Limited,Mainboard,20 Apr 2026,228,,415.9,3.83%,-11.65%,484.4,544.85,-23.67,0.92,0,2175.7
+TAALTECH,Taal Tech Limited,Mainboard,20 Apr 2026,228,,894.6,2.25%,-73.53%,3429.9,5799.0,-84.57,0.89,0,1393.9
+ASHIKAG,Ashika Global Securities Limited,Mainboard,20 Apr 2026,228,,396.1,-3.63%,-7.81%,434.0,520.95,-23.97,0.84,0,1771.6
+INVPRECQ,Investment & Precision Castings Limited,Mainboard,20 Apr 2026,228,,1381.8,3.34%,125.31%,620.0,1675.0,-17.5,0.76,0,1381.8
+KOVAI,Kovai Medical Center & Hospital Limited,Mainboard,20 Apr 2026,228,,6745.5,0.23%,17.39%,5816.5,6810.0,-0.95,0.74,0,7381.1
+NIRLON,Nirlon Limited,Mainboard,20 Apr 2026,228,,640.55,0.04%,3.79%,620.0,661.95,-3.23,0.7,0,5772.5
+KPL,Kwality Pharmaceuticals Limited,Mainboard,20 Apr 2026,228,,4142.4,-2.67%,77.13%,2358.0,4299.0,-3.64,0.6,0,4298.2
+COCKERILL,John Cockerill India Limited,Mainboard,20 Apr 2026,228,,7375.0,0.79%,-25.38%,10011.5,10871.5,-32.16,0.49,0,3641.6
+DECNGOLD,Deccan Gold Mines Limited,Mainboard,20 Apr 2026,228,,158.22,-2.1%,-5.12%,168.0,250.8,-36.91,0.48,0,3131.2
+AKCAPIT,AK Capital Services Limited,Mainboard,20 Apr 2026,228,,2027.3,-1.83%,17.12%,1744.0,2230.0,-9.09,0.39,0,1338.0
+FRONTSP,Frontier Springs Limited,Mainboard,20 Apr 2026,228,,1527.6,0.26%,2.92%,1522.5,1869.0,-18.27,0.37,0,1804.9
+TIMEX,Timex Group India Limited,Mainboard,20 Apr 2026,228,,768.75,2.51%,67.01%,466.4,796.2,-3.45,0.36,0,7760.5
+GOODYEAR,Goodyear India Limited,Mainboard,20 Apr 2026,228,,670.6,-0.4%,-8.39%,737.95,876.0,-23.45,0.35,0,1546.8
+PRADPME,Pradeep Metals Limited,Mainboard,20 Apr 2026,228,,627.7,-0.85%,34.89%,482.9,725.45,-13.47,0.35,0,1084.0
+KIRLFER,Kirloskar Ferrous Industries Limited,Mainboard,20 Apr 2026,228,,385.9,0.81%,-8.2%,426.65,513.0,-24.78,0.33,0,6364.3
+KOTIC,Kothari Industrial Corporation Limited,Mainboard,20 Apr 2026,228,,108.69,0.1%,-32.84%,164.09,223.7,-51.41,0.25,0,1174.1
+HAWKINCOOK,Hawkins Cookers Limited,Mainboard,20 Apr 2026,228,,8325.0,0.76%,7.53%,7850.0,9600.0,-13.28,0.24,0,4402.1
+KENNAMET,Kennametal India Limited,Mainboard,20 Apr 2026,228,,3448.7,-1.01%,23.45%,2828.3,5136.0,-32.85,0.24,0,7579.6
+EVONILE,Evonile Pharma Limited,Mainboard,20 Apr 2026,228,,1518.9,-1.12%,-11.4%,1738.0,2175.46,-30.18,0.23,0,3750.3
+INDPRUD,Industrial & Prudential Investment Company,Mainboard,20 Apr 2026,228,,6169.0,1.97%,-4.33%,6497.0,7052.5,-12.53,0.23,0,1033.8
+GRAUWEIL,Grauer & Weil India Limited,Mainboard,20 Apr 2026,228,,75.12,-1.43%,0.94%,76.22,88.75,-15.36,0.2,0,3406.0
+SEIL,Shanti Educational Initiatives Limited,Mainboard,20 Apr 2026,228,,184.83,-0.31%,-6.99%,199.99,239.96,-22.97,0.17,0,2975.8
+ZSARACOM,Saraswati Commercial India Limited,Mainboard,20 Apr 2026,228,,9482.5,-0.03%,-0.58%,9537.5,14400.0,-34.15,0.17,0,1039.2
+ELANTAS,Elantas Beck India Limited,Mainboard,20 Apr 2026,228,,12140.0,1.07%,25.77%,9841.0,15150.0,-19.87,0.16,0,9624.2
+NITTAGELA,Nitta Gelatin India Limited,Mainboard,20 Apr 2026,228,,1663.8,2.4%,13.11%,1525.0,2087.2,-20.29,0.16,0,1510.6
+WELSPLSOL,Welspun Specialty Solutions Limited,Mainboard,20 Apr 2026,228,,42.65,-0.65%,-28.02%,60.5,63.25,-32.57,0.15,0,2826.0
+FEDDERSHOL,Fedders Holding Limited,Mainboard,20 Apr 2026,228,,53.88,-0.15%,55.05%,35.43,75.99,-29.1,0.13,0,1085.2
+DISAQ,Disa India Limited,Mainboard,20 Apr 2026,228,,10940.0,0.81%,-2.43%,11345.0,12864.0,-14.96,0.09,0,1590.9
+ULTRAMAR,Ultramarine & Pigments Limited,Mainboard,20 Apr 2026,228,,394.7,0.18%,-0.03%,400.35,455.75,-13.4,0.09,0,1152.5
+GRANDOAK,Grand Oak Canyons Distillery Limited,Mainboard,20 Apr 2026,228,,30.15,2.41%,-4.62%,32.49,55.76,-45.93,0.05,0,1564.4
+AEROPLANE,Amir Chand Jagdish Kumar (Exports) Limited,Mainboard,02 Apr 2026,246,,258.05,4.92%,33.66%,194.36,258.9,-0.33,6.63,1,2672.2
+POWERICA,Powerica Limited,Mainboard,02 Apr 2026,246,,491.5,1.99%,1.92%,504.55,676.95,-27.39,0.55,0,6220.0
+SAIPARENT,Sai Parenterals Limited,Mainboard,02 Apr 2026,246,,468.65,-0.48%,-16.32%,571.8,706.0,-33.62,0.43,0,2070.5
+CMPDI,Central Mine Planning & Design Institute L,Mainboard,30 Mar 2026,249,,207.1,0.06%,-15.19%,247.4,283.69,-27.0,1.39,2,14786.9
+GSPCROP,GSP Crop Science Limited,Mainboard,24 Mar 2026,255,,512.35,-0.52%,17.65%,443.9,667.95,-23.3,0.17,0,2383.4
+RSL,Rajputana Stainless Limited,Mainboard,19 Mar 2026,260,,166.93,-3.95%,28.16%,133.4,202.22,-17.45,0.56,0,1395.0
+MARSONS,Marsons Limited,Mainboard,13 Mar 2026,266,,174.82,0.84%,41.95%,136.94,184.7,-5.35,2.63,2,3008.7
+SEDEMAC,SEDEMAC Mechatronics Limited,Mainboard,11 Mar 2026,268,,3344.4,-2.1%,27.41%,2659.9,3650.0,-8.37,0.28,0,14772.4
+INA,Insolation Energy Limited,Mainboard,09 Mar 2026,270,,70.16,0.82%,-40.76%,119.4,161.81,-56.64,0.37,0,1546.7
+PNGSREVA,PNGS Reva Diamond Jewellery Limited,Mainboard,04 Mar 2026,275,,538.45,-1.21%,38.38%,398.25,738.0,-27.04,0.08,0,1706.8
+CLEANMAX,Clean Max Enviro Energy Solutions Limited,Mainboard,02 Mar 2026,277,,1290.7,-0.88%,4.73%,1240.0,1536.0,-15.97,0.19,0,15172.1
+CEINSYS,Ceinsys Tech Limited,Mainboard,19 Feb 2026,288,,630.75,-0.16%,-32.94%,950.0,1249.9,-49.54,0.23,0,1320.6
+AYE,Aye Finance Limited,Mainboard,16 Feb 2026,291,,131.22,0.71%,-13.69%,154.5,197.29,-33.49,0.63,0,3238.3
+KWIL,Kwality Wall's (India) Limited,Mainboard,16 Feb 2026,291,,39.25,-0.43%,19.63%,33.65,50.68,-22.55,0.25,0,9222.1
+FRACTAL,Fractal Analytics Limited,Mainboard,16 Feb 2026,291,,822.55,-0.21%,-16.31%,995.6,1118.0,-26.43,0.21,0,14251.1
+SHADOWFAX,Shadowfax Technologies Limited,Mainboard,28 Jan 2026,310,,315.4,-1.44%,45.41%,219.0,321.75,-1.97,0.19,0,18510.4
+AMAGI,Amagi Media Labs Limited,Mainboard,21 Jan 2026,317,,566.45,0.13%,40.19%,419.65,727.4,-22.13,0.26,0,12470.6
+ADVAIT,Advait Energy Transitions Limited,Mainboard,20 Jan 2026,318,,1850.0,0.76%,-21.15%,2375.0,2485.0,-25.55,0.58,0,2025.8
+BHARATCOAL,Bharat Coking Coal Limited,Mainboard,19 Jan 2026,319,,30.39,-0.59%,-24.78%,40.92,45.09,-32.6,0.31,0,14152.6
+BUILDPRO,Shankara Buildpro Limited,Mainboard,09 Jan 2026,329,,162.02,-1.0%,-85.09%,1111.7,1380.0,-88.26,0.2,0,1964.4
+ALGOQUANT,Algoquant Fintech Limited,Mainboard,06 Jan 2026,332,,75.1,2.11%,42.97%,54.5,87.39,-14.06,0.94,0,2111.0
+KRISHNADEF,Krishna Defence And Allied Industries Limi,Mainboard,30 Dec 2025,339,,1525.4,6.51%,22.94%,1257.9,1629.0,-6.36,5.12,1,2280.1
+GKSL,Gujarat Kidney And Super Speciality Limite,Mainboard,30 Dec 2025,339,,144.2,-0.28%,11.53%,133.57,209.8,-31.27,0.18,0,1136.9
+KSHINTL,KSH International Limited,Mainboard,23 Dec 2025,346,,1107.9,8.62%,35.13%,828.0,1198.0,-7.52,32.7,1,7506.6
+ICICIAMC,ICICI Prudential Asset Management Company ,Mainboard,19 Dec 2025,350,,2857.2,-0.47%,-12.03%,3309.8,3611.0,-20.88,0.78,0,141219.5
+PARKHOSPS,Park Medi World Limited,Mainboard,17 Dec 2025,352,,230.53,-1.28%,-21.19%,293.8,305.0,-24.42,0.28,0,9957.3
+NEPHROPLUS,Nephrocare Health Services Limited,Mainboard,17 Dec 2025,352,,680.15,-0.44%,-4.1%,724.0,781.5,-12.97,0.17,0,6839.5
+CORONA,CORONA Remedies Limited,Mainboard,15 Dec 2025,354,,2364.6,5.03%,33.53%,1797.6,2719.3,-13.04,3.21,4,14461.9
+WAKEFIT,Wakefit Innovations Limited,Mainboard,15 Dec 2025,354,,138.02,2.23%,16.95%,121.0,224.0,-38.38,0.06,0,4577.4
+MEESHO,Meesho Limited,Mainboard,10 Dec 2025,359,,268.7,1.47%,61.16%,169.6,275.52,-2.48,1.03,2,124306.6
+VIDYAWIRES,Vidya Wires Limited,Mainboard,10 Dec 2025,359,,67.33,-1.16%,-28.37%,96.95,117.35,-42.62,0.72,0,1432.1
+AEQUS,Aequs Limited,Mainboard,10 Dec 2025,359,,242.29,-0.88%,31.6%,189.0,294.7,-17.78,0.32,0,16249.6
+SKFINDUS,SKF India (Industrial) Limited,Mainboard,05 Dec 2025,364,,2746.6,-0.24%,15.44%,2444.9,3218.7,-14.67,0.38,0,13578.6
