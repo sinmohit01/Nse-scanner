@@ -34,10 +34,13 @@ jobs:
       - name: Sync latest NSE Bhavcopy and build live website data
         run: python3 build_web_data.py
 
+      - name: Check IPO subscription history and published JSON and CSV
+        run: python3 -m unittest discover -s tests -p 'test_ipo_qib.py'
+
       - name: Commit updated website data to GitHub Pages
         run: |
           git config user.name "NSE RVOL Bot"
           git config user.email "actions@github.com"
-          git add docs/data/market.json docs/data/latest.json docs/data/bulk_history.json docs/data/ipo_listed.json docs/data/ipo_listed.csv docs/data/red_pause_latest.csv docs/data/rvol_positive_latest.csv
+          git add data/ipo_qib_by_listing.json docs/data/market.json docs/data/latest.json docs/data/bulk_history.json docs/data/ipo_listed.json docs/data/ipo_listed.csv docs/data/red_pause_latest.csv docs/data/rvol_positive_latest.csv
           git diff --staged --quiet || git commit -m "Auto-update NSE RVOL Screener ($(date -u +'%Y-%m-%d'))"
           git push

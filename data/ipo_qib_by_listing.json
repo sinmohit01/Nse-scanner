@@ -1,0 +1,442 @@
+{
+  "ACEVECTOR|2026-10-05": {
+    "issue_price": 32.0,
+    "qib_sub": 3.38,
+    "total_sub": 4.93
+  },
+  "AEROPLANE|2026-04-02": {
+    "issue_price": 212.0,
+    "qib_sub": 1.11,
+    "total_sub": 3.23
+  },
+  "AMAGI|2026-01-21": {
+    "issue_price": 361.0,
+    "qib_sub": 33.77,
+    "total_sub": 30.22
+  },
+  "AONESTEELS|2026-10-01": {
+    "issue_price": 405.0,
+    "qib_sub": 7.3,
+    "total_sub": 11.61
+  },
+  "ARCIL|2026-09-17": {
+    "issue_price": 139.0,
+    "qib_sub": 52.65,
+    "total_sub": 20.1
+  },
+  "ARDEE|2026-08-12": {
+    "issue_price": 53.0,
+    "qib_sub": 197.77,
+    "total_sub": 133.66
+  },
+  "AUGMONT|2026-08-31": {
+    "issue_price": 788.0,
+    "qib_sub": 226.96,
+    "total_sub": 105.78
+  },
+  "AYE|2026-02-16": {
+    "issue_price": 129.0,
+    "qib_sub": 1.5,
+    "total_sub": 0.97
+  },
+  "BHARATCOAL|2026-01-19": {
+    "issue_price": 23.0,
+    "qib_sub": 310.81,
+    "total_sub": 146.87
+  },
+  "BLEL|2026-08-19": {
+    "issue_price": 285.0,
+    "qib_sub": 165.33,
+    "total_sub": 108.44
+  },
+  "BLSPOLY|2026-11-03": {
+    "issue_price": 150.0,
+    "qib_sub": 200.25,
+    "total_sub": 241.22
+  },
+  "BONFIG|2026-10-23": {
+    "issue_price": 586.0,
+    "qib_sub": 120.78,
+    "total_sub": 46.06
+  },
+  "CLEANMAX|2026-03-02": {
+    "issue_price": 1053.0,
+    "qib_sub": 2.83,
+    "total_sub": 0.94
+  },
+  "CMLL|2026-07-24": {
+    "issue_price": 424.0,
+    "qib_sub": 240.71,
+    "total_sub": 146.64
+  },
+  "CMPDI|2026-03-30": {
+    "issue_price": 172.0,
+    "qib_sub": 3.48,
+    "total_sub": 1.05
+  },
+  "CMRGREEN|2026-06-10": {
+    "issue_price": 192.0,
+    "qib_sub": 270.46,
+    "total_sub": 127.04
+  },
+  "CORDELIA|2026-07-01": {
+    "issue_price": 808.0,
+    "qib_sub": 1.01,
+    "total_sub": 1.63
+  },
+  "CORONA|2025-12-15": {
+    "issue_price": 1062.0,
+    "qib_sub": 278.52,
+    "total_sub": 137.04
+  },
+  "CRYSTALCP|2026-11-26": {
+    "issue_price": 272.0,
+    "qib_sub": 15.47,
+    "total_sub": 17.07
+  },
+  "DEEPA|2026-09-08": {
+    "issue_price": 177.0,
+    "qib_sub": 37.01,
+    "total_sub": 42.61
+  },
+  "DHOOTTRANS|2026-08-17": {
+    "issue_price": 871.0,
+    "qib_sub": 212.92,
+    "total_sub": 74.21
+  },
+  "EDELALTS|2026-11-02": {
+    "issue_price": 1665.0,
+    "qib_sub": 13.13,
+    "total_sub": 5.25
+  },
+  "ELEVATE|2026-09-30": {
+    "issue_price": 362.0,
+    "qib_sub": 2.52,
+    "total_sub": 1.79
+  },
+  "ESDS|2026-09-04": {
+    "issue_price": 429.0,
+    "qib_sub": 261.51,
+    "total_sub": 135.88
+  },
+  "FRACTAL|2026-02-16": {
+    "issue_price": 900.0,
+    "qib_sub": 4.18,
+    "total_sub": 2.66
+  },
+  "FUSIONCX|2026-10-22": {
+    "issue_price": 289.0,
+    "qib_sub": 4.01,
+    "total_sub": 4.45
+  },
+  "GAJA|2026-08-26": {
+    "issue_price": 160.0,
+    "qib_sub": 43.58,
+    "total_sub": 31.33
+  },
+  "GKSL|2025-12-30": {
+    "issue_price": 114.0,
+    "qib_sub": 1.06,
+    "total_sub": 5.21
+  },
+  "GLASSWALL|2026-09-16": {
+    "issue_price": 182.0,
+    "qib_sub": 167.93,
+    "total_sub": 81.65
+  },
+  "GSPCROP|2026-03-24": {
+    "issue_price": 320.0,
+    "qib_sub": 2.66,
+    "total_sub": 1.61
+  },
+  "HDFIRE|2026-10-21": {
+    "issue_price": 271.0,
+    "qib_sub": 256.65,
+    "total_sub": 131.7
+  },
+  "HEROMOTORS|2026-09-23": {
+    "issue_price": 84.0,
+    "qib_sub": 1.49,
+    "total_sub": 6.66
+  },
+  "HORIZONIND|2026-08-24": {
+    "issue_price": 60.0,
+    "qib_sub": 1.85,
+    "total_sub": 1.45
+  },
+  "ICICIAMC|2025-12-19": {
+    "issue_price": 2165.0,
+    "qib_sub": 123.87,
+    "total_sub": 39.17
+  },
+  "INDOMIM|2026-07-30": {
+    "issue_price": 485.0,
+    "qib_sub": 204.34,
+    "total_sub": 72.34
+  },
+  "JNPR|2026-08-06": {
+    "issue_price": 225.0,
+    "qib_sub": 24.94,
+    "total_sub": 7.97
+  },
+  "JPL|2026-10-28": {
+    "issue_price": 1119.0,
+    "qib_sub": 70.55,
+    "total_sub": 22.19
+  },
+  "KANOHAR|2026-09-16": {
+    "issue_price": 632.0,
+    "qib_sub": 215.37,
+    "total_sub": 90.59
+  },
+  "KARAMTARA|2026-09-17": {
+    "issue_price": 254.0,
+    "qib_sub": 159.59,
+    "total_sub": 62.63
+  },
+  "KISSHT|2026-05-08": {
+    "issue_price": 171.0,
+    "qib_sub": 24.87,
+    "total_sub": 9.5
+  },
+  "KNACK|2026-07-08": {
+    "issue_price": 170.0,
+    "qib_sub": 154.34,
+    "total_sub": 83.33
+  },
+  "KSHINTL|2025-12-23": {
+    "issue_price": 384.0,
+    "qib_sub": 1.06,
+    "total_sub": 0.83
+  },
+  "KUSUMGAR|2026-07-15": {
+    "issue_price": 419.0,
+    "qib_sub": 284.1,
+    "total_sub": 128.85
+  },
+  "LALITHAA|2026-08-24": {
+    "issue_price": 201.0,
+    "qib_sub": 145.38,
+    "total_sub": 62.97
+  },
+  "LASERPOWER|2026-07-16": {
+    "issue_price": 214.0,
+    "qib_sub": 92.25,
+    "total_sub": 38.94
+  },
+  "LCCPROJECT|2026-09-17": {
+    "issue_price": 146.0,
+    "qib_sub": 78.69,
+    "total_sub": 48.51
+  },
+  "LCL|2026-07-30": {
+    "issue_price": 425.0,
+    "qib_sub": 9.11,
+    "total_sub": 7.25
+  },
+  "LEAPIND|2026-08-14": {
+    "issue_price": 159.0,
+    "qib_sub": 16.84,
+    "total_sub": 8.38
+  },
+  "LUMINO|2026-09-03": {
+    "issue_price": 82.0,
+    "qib_sub": 221.43,
+    "total_sub": 118.12
+  },
+  "MAHACOAL|2026-11-27": {
+    "issue_price": 136.0,
+    "qib_sub": 4.95,
+    "total_sub": 1.52
+  },
+  "MANIPALHOS|2026-08-05": {
+    "issue_price": 590.0,
+    "qib_sub": 8.25,
+    "total_sub": 4.92
+  },
+  "MILKYMIST|2026-08-18": {
+    "issue_price": 140.0,
+    "qib_sub": 155.83,
+    "total_sub": 56.12
+  },
+  "MOLBIO|2026-08-17": {
+    "issue_price": 807.0,
+    "qib_sub": 186.39,
+    "total_sub": 70.26
+  },
+  "MONEYVIEW|2026-10-01": {
+    "issue_price": 34.0,
+    "qib_sub": 227.45,
+    "total_sub": 98.46
+  },
+  "MPIMANIPAL|2026-09-17": {
+    "issue_price": 339.0,
+    "qib_sub": 1.26,
+    "total_sub": 1.42
+  },
+  "MVELECTRO|2026-08-06": {
+    "issue_price": 425.0,
+    "qib_sub": 90.47,
+    "total_sub": 188.85
+  },
+  "NEPHROPLUS|2025-12-17": {
+    "issue_price": 460.0,
+    "qib_sub": 27.47,
+    "total_sub": 13.96
+  },
+  "ORIENTCABL|2026-10-05": {
+    "issue_price": 272.0,
+    "qib_sub": 182.76,
+    "total_sub": 92.27
+  },
+  "PARASHLTH|2026-10-28": {
+    "issue_price": 693.0,
+    "qib_sub": 3.09,
+    "total_sub": 2.23
+  },
+  "PARKHOSPS|2025-12-17": {
+    "issue_price": 162.0,
+    "qib_sub": 11.48,
+    "total_sub": 8.1
+  },
+  "PERNIASPOP|2026-09-07": {
+    "issue_price": 575.0,
+    "qib_sub": 1.43,
+    "total_sub": 1.29
+  },
+  "PNGSREVA|2026-03-04": {
+    "issue_price": 386.0,
+    "qib_sub": 1.04,
+    "total_sub": 1.23
+  },
+  "POWERICA|2026-04-02": {
+    "issue_price": 395.0,
+    "qib_sub": 4.5,
+    "total_sub": 1.45
+  },
+  "PRASOLCHEM|2026-09-16": {
+    "issue_price": 676.0,
+    "qib_sub": 7.22,
+    "total_sub": 3.3
+  },
+  "RENTOMOJO|2026-09-17": {
+    "issue_price": 404.0,
+    "qib_sub": 177.29,
+    "total_sub": 72.88
+  },
+  "RSL|2026-03-19": {
+    "issue_price": 122.0,
+    "qib_sub": 2.51,
+    "total_sub": 1.12
+  },
+  "RUNWALENTR|2026-10-05": {
+    "issue_price": 305.0,
+    "qib_sub": 3.89,
+    "total_sub": 2.5
+  },
+  "SAIPARENT|2026-04-02": {
+    "issue_price": 392.0,
+    "qib_sub": 1.71,
+    "total_sub": 1.05
+  },
+  "SBIFUNDS|2026-07-21": {
+    "issue_price": 574.0,
+    "qib_sub": 140.11,
+    "total_sub": 41.66
+  },
+  "SEDEMAC|2026-03-11": {
+    "issue_price": 1352.0,
+    "qib_sub": 8.46,
+    "total_sub": 2.68
+  },
+  "SFCTECH|2026-11-03": {
+    "issue_price": 330.0,
+    "qib_sub": 18.81,
+    "total_sub": 9.47
+  },
+  "SHADOWFAX|2026-01-28": {
+    "issue_price": 124.0,
+    "qib_sub": 3.81,
+    "total_sub": 2.72
+  },
+  "SHANKESH|2026-08-25": {
+    "issue_price": 93.0,
+    "qib_sub": 1.32,
+    "total_sub": 2.8
+  },
+  "SHIPROCKET|2026-08-19": {
+    "issue_price": 97.0,
+    "qib_sub": 122.8,
+    "total_sub": 99.38
+  },
+  "SKYWAYS|2026-09-01": {
+    "issue_price": 138.0,
+    "qib_sub": 139.69,
+    "total_sub": 71.25
+  },
+  "SMT|2026-10-23": {
+    "issue_price": 344.0,
+    "qib_sub": 34.7,
+    "total_sub": 14.2
+  },
+  "SSRETAIL|2026-09-23": {
+    "issue_price": 424.0,
+    "qib_sub": 203.61,
+    "total_sub": 103.3
+  },
+  "STEAMHOUSE|2026-09-17": {
+    "issue_price": 81.0,
+    "qib_sub": 43.91,
+    "total_sub": 30.49
+  },
+  "SUNSHINE|2026-08-25": {
+    "issue_price": 360.0,
+    "qib_sub": 123.52,
+    "total_sub": 105.81
+  },
+  "SYMBIOTEC|2026-09-01": {
+    "issue_price": 988.0,
+    "qib_sub": 172.03,
+    "total_sub": 71.26
+  },
+  "TECHNOCRAF|2026-08-14": {
+    "issue_price": 212.0,
+    "qib_sub": 42.26,
+    "total_sub": 38.69
+  },
+  "TEMPSENS|2026-08-28": {
+    "issue_price": 300.0,
+    "qib_sub": 302.88,
+    "total_sub": 184.07
+  },
+  "TONBO|2026-10-23": {
+    "issue_price": 700.0,
+    "qib_sub": 293.56,
+    "total_sub": 135.9
+  },
+  "TURTLEMINT|2026-06-29": {
+    "issue_price": 152.0,
+    "qib_sub": 1.59,
+    "total_sub": 1.2
+  },
+  "VARMORA|2026-09-29": {
+    "issue_price": 148.0,
+    "qib_sub": 3.16,
+    "total_sub": 1.58
+  },
+  "WAKEFIT|2025-12-15": {
+    "issue_price": 195.0,
+    "qib_sub": 3.04,
+    "total_sub": 2.52
+  },
+  "XTRANET|2026-07-30": {
+    "issue_price": 127.0,
+    "qib_sub": 7.13,
+    "total_sub": 12.24
+  },
+  "ZETWERK|2026-10-23": {
+    "issue_price": 151.0,
+    "qib_sub": 4.73,
+    "total_sub": 3.06
+  }
+}

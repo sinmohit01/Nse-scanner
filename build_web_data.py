@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 import config
+import ipo_subscriptions
 from market_snapshot import build_market_snapshot
 from filters import filter_smart_money_deals
 from nse_bulk_fetcher import (
@@ -45,7 +46,7 @@ BULK_HISTORY_FILE = DOCS_DATA_DIR / "bulk_history.json"
 PRICE_BAND_CACHE_FILE = config.DATA_DIR / "nse_price_bands.csv"
 NSE_EQ_LIST_CACHE = config.DATA_DIR / "nse_equity_l.csv"
 NSE_SME_LIST_CACHE = config.DATA_DIR / "nse_sme_equity_l.csv"
-IPO_QIB_CACHE = config.DATA_DIR / "ipo_qib_cache.json"
+IPO_QIB_CACHE = config.DATA_DIR / "ipo_qib_by_listing.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 NSE_INDEX_URLS = {
@@ -628,35 +629,6 @@ def _compute_today_follow_throughs(
     return triggered
 
 
-def _clean_html(text: str) -> str:
-    s = re.sub(r"<a[^>]*__cf_email__[^>]*>.*?</a>", " ", str(text or ""), flags=re.S | re.I)
-    s = re.sub(r"<[^>]+>", " ", s)
-    s = s.replace("&amp;", "&").replace("&#160;", " ").replace("&nbsp;", " ")
-    s = re.sub(r"\[?\s*email\s*protected\s*\]?", " ", s, flags=re.I)
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def _parse_opt_num(val: object) -> Optional[float]:
-    s = _clean_html(str(val or "")).replace(",", "").replace("x", "").replace("X", "").replace("%", "").strip()
-    if not s or s in ("-", "--", "N/A", "NA"):
-        return None
-    m = re.search(r"-?\d+(?:\.\d+)?", s)
-    return float(m.group(0)) if m else None
-
-
-def _norm_company(name: str) -> str:
-    s = _clean_html(name)
-    s = re.sub(r"\s*(?:GMP\s*:|@|email\s*160\s*protected).*$", "", s, flags=re.I)
-    s = re.sub(r"\b(?:IPO|Mainboard|Mainline|SME|NSE|BSE)\b.*$", "", s, flags=re.I)
-    s = s.lower()
-    s = re.sub(
-        r"\b(limited|ltd|india|indian|ipo|nse|bse|sme|private|pvt|industries|enterprises|technologies|solutions|infra|infrastructure|holdings|holding|co|corp|corporation|services|systems|ventures)\b",
-        " ",
-        s,
-    )
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
-
-
 def _parse_nse_dt(raw: str) -> Optional[date]:
     s = (raw or "").strip()
     for fmt in ("%d-%b-%Y", "%d-%B-%Y", "%d-%m-%Y", "%Y-%m-%d", "%d/%m/%Y"):
@@ -678,80 +650,6 @@ def _fetch_url_text(url: str, timeout: int = 18) -> Optional[str]:
         return None
 
 
-def _parse_investorgain_sub_html(raw: str, qib_map: Dict[str, Dict[str, Optional[float]]]) -> int:
-    """Parse InvestorGain HTML subscription tables dynamically using <th> column headers."""
-    added = 0
-    for tbl in re.findall(r"<table[^>]*>(.*?)</table>", raw, flags=re.S | re.I):
-        ths = [_clean_html(x).lower() for x in re.findall(r"<th[^>]*>(.*?)</th>", tbl, flags=re.S | re.I)]
-        qib_idx = next((i for i, h in enumerate(ths) if "qib" in h), None)
-        tot_idx = next((i for i, h in enumerate(ths) if "total" in h), None)
-        px_idx = next((i for i, h in enumerate(ths) if "price" in h), None)
-        name_idx = next((i for i, h in enumerate(ths) if "ipo" in h or "company" in h or "name" in h), 0)
-        if qib_idx is None:
-            continue
-        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, flags=re.S | re.I):
-            tds = [_clean_html(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)]
-            if len(tds) <= max(name_idx, qib_idx):
-                continue
-            cname = re.sub(r"\s*(?:GMP\s*:|@).*$", "", tds[name_idx], flags=re.I).strip()
-            key = _norm_company(cname)
-            if not key:
-                continue
-            qib_v = _parse_opt_num(tds[qib_idx])
-            tot_v = _parse_opt_num(tds[tot_idx]) if (tot_idx is not None and tot_idx < len(tds)) else None
-            px_v = _parse_opt_num(tds[px_idx]) if (px_idx is not None and px_idx < len(tds)) else None
-            if qib_v is None and tot_v is None:
-                continue
-            prev = qib_map.get(key, {})
-            qib_map[key] = {
-                "qib": round(qib_v, 2) if qib_v is not None else prev.get("qib"),
-                "total": round(tot_v, 2) if tot_v is not None else prev.get("total"),
-                "issue_price": round(px_v, 2) if (px_v is not None and px_v > 0) else prev.get("issue_price"),
-            }
-            added += 1
-    return added
-
-
-def _load_ipo_qib_map(latest_dt: date, force_refresh: bool) -> Dict[str, Dict[str, Optional[float]]]:
-    qib_map: Dict[str, Dict[str, Optional[float]]] = {}
-    if IPO_QIB_CACHE.exists():
-        try:
-            loaded = json.loads(IPO_QIB_CACHE.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                for raw_k, v in loaded.items():
-                    clean_k = _norm_company(raw_k)
-                    if clean_k and isinstance(v, dict):
-                        qib_map[clean_k] = v
-        except Exception:
-            qib_map = {}
-
-    if force_refresh or len(qib_map) < 100:
-        mon_names = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
-        urls: List[str] = [
-            "https://www.kotakneo.com/ipo/ipo-subscription-status/",
-            "https://www.investorgain.com/report/ipo-subscription-live/333/",
-        ]
-        # Backfill last 13 months if cache has < 100 companies; otherwise refresh only last 2 months
-        months_back = 13 if len(qib_map) < 100 else 2
-        y, m = latest_dt.year, latest_dt.month
-        for _ in range(months_back):
-            urls.append(f"https://trendlyne.com/ipo/screener/year-{y}/mainline/{mon_names[m - 1]}/")
-            m -= 1
-            if m == 0:
-                m = 12
-                y -= 1
-        total_parsed = 0
-        for u in urls:
-            raw = _fetch_url_text(u, timeout=18)
-            if raw:
-                total_parsed += _parse_investorgain_sub_html(raw, qib_map)
-        if total_parsed > 0 or qib_map:
-            IPO_QIB_CACHE.parent.mkdir(parents=True, exist_ok=True)
-            IPO_QIB_CACHE.write_text(json.dumps(qib_map, indent=2, sort_keys=True), encoding="utf-8")
-            print(f"Loaded IPO QIB subscription cache: {len(qib_map)} companies (parsed {total_parsed} rows)")
-    return qib_map
-
-
 def build_ipo_listed_bundle(
     sync_latest: bool,
     mcap_map: Dict[str, float],
@@ -762,6 +660,8 @@ def build_ipo_listed_bundle(
     cutoff = latest_dt - timedelta(days=365)
     listings: List[Dict[str, object]] = []
     seen: Set[str] = set()
+    published = DOCS_DATA_DIR / "ipo_listed.json"
+    previous = json.loads(published.read_text(encoding="utf-8"))["ipos"] if published.exists() else []
 
     for seg, url, cache_path in (
         ("Mainboard", NSE_EQ_LIST_URL, NSE_EQ_LIST_CACHE),
@@ -769,10 +669,19 @@ def build_ipo_listed_bundle(
     ):
         if sync_latest or not cache_path.exists():
             raw = _fetch_url_text(url, timeout=18)
-            if raw and "SYMBOL" in raw.upper():
+            header = raw.partition("\n")[0].upper() if raw else ""
+            if "SYMBOL" in header and "DATE OF LISTING" in header:
                 cache_path.parent.mkdir(parents=True, exist_ok=True)
                 cache_path.write_text(raw, encoding="utf-8")
         if not cache_path.exists():
+            # On a fresh Actions runner the NSE listing file can also be unavailable.
+            # Use the last listing identities, never stale prices or daily signals.
+            for row in previous:
+                dt = date.fromisoformat(row["listing_date"])
+                if row["segment"] == seg and dt >= cutoff and row["symbol"] not in seen:
+                    seen.add(row["symbol"])
+                    listings.append({"symbol": row["symbol"], "company_name": row["company_name"],
+                                     "segment": seg, "listing_date": dt})
             continue
         with open(cache_path, "r", encoding="utf-8-sig", errors="replace") as f:
             for rec in csv.DictReader(f):
@@ -802,35 +711,9 @@ def build_ipo_listed_bundle(
             if len(b) < thresh and b[0].trade_date >= cutoff:
                 listings.append({"symbol": sym, "company_name": sym, "segment": "Mainboard", "listing_date": b[0].trade_date})
 
-    qib_map = _load_ipo_qib_map(latest_dt, force_refresh=sync_latest)
-
-    def _find_qib(sym: str, cname: str) -> Dict[str, Optional[float]]:
-        if not qib_map:
-            return {}
-        nk = _norm_company(cname)
-        if nk in qib_map:
-            return qib_map[nk]
-        sk = sym.lower()
-        if sk in qib_map:
-            return qib_map[sk]
-        nk_compact = nk.replace(" ", "")
-        toks = [t for t in nk.split() if len(t) >= 3]
-        best, best_sc = {}, 0.0
-        for k, v in qib_map.items():
-            kc = k.replace(" ", "")
-            if sk and (sk == kc or (len(sk) >= 5 and sk in kc)):
-                return v
-            if nk_compact and kc and (nk_compact == kc or (len(kc) >= 6 and (kc in nk_compact or nk_compact in kc))):
-                return v
-            kt = [t for t in k.split() if len(t) >= 3]
-            if toks and kt:
-                common_set = set(toks) & set(kt)
-                common = len(common_set)
-                sc = common / min(len(set(toks)), len(set(kt)))
-                if (common >= 2 and sc >= 0.6) or (common == 1 and len(toks) == 1 and len(next(iter(common_set))) >= 5):
-                    if sc > best_sc:
-                        best_sc, best = sc, v
-        return best if best_sc >= 0.6 else {}
+    history = ipo_subscriptions.read_history(IPO_QIB_CACHE, previous)
+    if sync_latest:
+        ipo_subscriptions.refresh(history, listings, latest_dt, _fetch_url_text)
 
     records: List[Dict[str, object]] = []
     for item in listings:
@@ -851,12 +734,6 @@ def build_ipo_listed_bundle(
             post_hi = round(w52_map[sym][0], 2)
         pct_from_hi = round(((last_b.close - post_hi) / post_hi) * 100.0, 2) if post_hi > 0 else None
 
-        qinfo = _find_qib(sym, cname)
-        qib_sub = qinfo.get("qib")
-        tot_sub = qinfo.get("total")
-        issue_px = qinfo.get("issue_price")
-        base_ref = issue_px if (issue_px and issue_px > 0) else listing_cl
-        gain_list = round(((last_b.close - base_ref) / base_ref) * 100.0, 2) if base_ref > 0 else 0.0
         rv_val = round(_rvol(last_b), 2)
         streak = 0
         for idx in range(len(bars) - 1, -1, -1):
@@ -872,26 +749,40 @@ def build_ipo_listed_bundle(
             "listing_date_disp": list_dt.strftime("%d %b %Y"),
             "days_listed": max(0, (latest_dt - list_dt).days),
             "mcap_cr": round(mcap_map.get(sym, 0.0), 1),
-            "issue_price": issue_px,
-            "qib_sub": qib_sub,
-            "total_sub": tot_sub,
+            **_ipo_subscription_fields(item, history, last_b.close, listing_cl),
             "close": round(last_b.close, 2),
             "chg_pct": round(day_chg, 2),
             "listing_high": listing_hi,
             "listing_close": listing_cl,
             "post_ipo_high": post_hi,
             "pct_from_ipo_high": pct_from_hi,
-            "gain_since_listing": gain_list,
             "above_listing_high": bool(last_b.close >= listing_hi),
             "rvol": rv_val,
             "streak": streak,
         })
 
     records.sort(key=lambda r: (r["listing_date"], r["rvol"]), reverse=True)
+    _write_ipo_bundle(records, history, latest_dt)
+    return records
+
+
+def _ipo_subscription_fields(item, history, close, listing_close):
+    info = history.get(ipo_subscriptions.listing_key(item), {})
+    base_ref = info.get("issue_price") or listing_close
+    return {
+        "issue_price": info.get("issue_price"),
+        "qib_sub": info.get("qib_sub"),
+        "total_sub": info.get("total_sub"),
+        "gain_since_listing": round((close - base_ref) / base_ref * 100.0, 2) if base_ref > 0 else 0.0,
+    }
+
+
+def _write_ipo_bundle(records, history, latest_dt, updated_ist=None):
+    ipo_subscriptions.validate(records, history)
     ipo_payload = {
         "trade_date": latest_dt.strftime("%Y-%m-%d"),
         "trade_date_display": latest_dt.strftime("%d %b %Y"),
-        "updated_ist": datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
+        "updated_ist": updated_ist or datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
         "stats": {
             "total_count": len(records),
             "mainboard_count": sum(1 for r in records if r["segment"] == "Mainboard"),
@@ -903,14 +794,15 @@ def build_ipo_listed_bundle(
         },
         "ipos": records,
     }
-    (DOCS_DATA_DIR / "ipo_listed.json").write_text(json.dumps(ipo_payload, indent=2), encoding="utf-8")
+    IPO_QIB_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    IPO_QIB_CACHE.write_text(json.dumps(history, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+    (DOCS_DATA_DIR / "ipo_listed.json").write_text(json.dumps(ipo_payload, indent=2, allow_nan=False), encoding="utf-8")
     with open(DOCS_DATA_DIR / "ipo_listed.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Symbol", "Company", "Segment", "Listing_Date", "Days_Listed", "QIB_Sub_x", "Close", "Day_Chg_Pct", "Gain_Since_Listing_Pct", "Listing_High", "Post_IPO_High", "From_IPO_High_Pct", "RVOL", "Streak_Days", "Market_Cap_Cr"])
         for r in records:
             w.writerow([r["symbol"], r["company_name"], r["segment"], r["listing_date_disp"], r["days_listed"], f"{r['qib_sub']}x" if r["qib_sub"] is not None else "", r["close"], f"{r['chg_pct']}%", f"{r['gain_since_listing']}%", r["listing_high"], r["post_ipo_high"], r["pct_from_ipo_high"], r["rvol"], r["streak"], r["mcap_cr"]])
     print(f"Prepared IPO Listed Bundle -> ipo_listed.json | Total={len(records)} | QIB Matched={sum(1 for r in records if r['qib_sub'] is not None)}")
-    return records
 
 
 def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> Path:
