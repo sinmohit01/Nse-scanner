@@ -238,6 +238,11 @@ class LiveScreenerHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(DOCS_DIR), **kwargs)
 
+    def end_headers(self) -> None:
+        # Let static clients discover the API without probing a missing GitHub Pages URL.
+        self.send_header("X-AMX-Live", "1")
+        super().end_headers()
+
     def do_GET(self) -> None:
         if self.path.startswith("/api/live"):
             with _STATE_LOCK:

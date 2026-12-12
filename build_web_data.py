@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 import config
+from market_snapshot import build_market_snapshot
 from filters import filter_smart_money_deals
 from nse_bulk_fetcher import (
     BulkDealRow,
@@ -929,6 +930,7 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
 
     mcap_map = fetch_mcap_universe(min_mcap_cr=min_mcap_cr, force_refresh=False)
     latest_dt, red_hits = build_red_pause_watchlist(min_mcap_cr=min_mcap_cr, max_pause_age=3)
+    build_market_snapshot(DOCS_DATA_DIR / "market.json", mcap_map, index_sets, latest_dt)
     triggered_today = _compute_today_follow_throughs(latest_dt, index_sets, w52_map, mcap_map)
     upper_circuit = compute_upper_circuit_watchlist(latest_dt, index_sets, w52_map, mcap_map, band_map)
     ipo_listed = build_ipo_listed_bundle(sync_latest=sync_latest, mcap_map=mcap_map, w52_map=w52_map, latest_dt=latest_dt)

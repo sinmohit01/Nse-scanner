@@ -38,6 +38,6 @@ jobs:
         run: |
           git config user.name "NSE RVOL Bot"
           git config user.email "actions@github.com"
-          git add docs/data/latest.json docs/data/bulk_history.json docs/data/ipo_listed.json docs/data/ipo_listed.csv docs/data/red_pause_latest.csv docs/data/rvol_positive_latest.csv
+          git add docs/data/market.json docs/data/latest.json docs/data/bulk_history.json docs/data/ipo_listed.json docs/data/ipo_listed.csv docs/data/red_pause_latest.csv docs/data/rvol_positive_latest.csv
           git diff --staged --quiet || git commit -m "Auto-update NSE RVOL Screener ($(date -u +'%Y-%m-%d'))"
           git push
