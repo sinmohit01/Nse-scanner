@@ -23,6 +23,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check first trigger retention
+        run: python3 -m unittest discover -s tests -p 'test_trigger_history.py'
+
       - name: Fetch live quotes and check Red-Pause breakout triggers
         env:
           ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
@@ -31,7 +34,7 @@ jobs:
           ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 live_monitor.py --once
+        run: python3 live_monitor.py --once --sync-render
 
       - name: Push updated live quotes to GitHub Pages
         run: |

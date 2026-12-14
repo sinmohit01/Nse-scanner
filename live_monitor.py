@@ -36,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
 import config
+from trigger_history import merge_triggers, read_snapshot, render_history, save_snapshot
 from ohlcv_fetcher import YF_HEADERS, _build_ssl_context
 
 DOCS_DATA_DIR = config.BASE_DIR / "docs" / "data"
@@ -357,6 +358,7 @@ def update_and_evaluate_uc_orb(
     angel: AngelSmartAPIFeed,
     sent_alerts: Set[str],
     init_from_eod: bool = False,
+    recorded: Optional[dict] = None,
 ) -> List[Dict[str, object]]:
     """
     Track 09:15-09:20 AM IST 5-min candle High/Low for Upper Circuit watchlist stocks.
@@ -380,6 +382,10 @@ def update_and_evaluate_uc_orb(
             continue
         ltp = float(q["ltp"])
         st = orb_state.get(sym) or {}
+        hit = (recorded or {}).get(sym)
+        if hit:
+            # A redeploy can lose the local opening candle. Never re-lock a fired setup.
+            st = {"high": hit["orb_5m_high"], "low": hit["orb_5m_low"], "locked": True}
 
         if not init_from_eod and in_orb_window:
             cur_hi = max(float(st.get("high") or 0.0), ltp, float(q.get("high") or ltp) if q.get("volume", 0) > 0 else ltp)
@@ -456,10 +462,84 @@ def _is_market_hours(now_ist: datetime) -> bool:
     return (9 * 60 + 14) <= hm <= (15 * 60 + 35)
 
 
+def evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod=False):
+    """Keep recorded events independent from the current quote and notification state."""
+    today_str = now_ist.date().isoformat()
+    history = merge_triggers(today_str, previous)
+    if init_from_eod or not _is_market_hours(now_ist) or not quotes:
+        return history
+    red_pause = latest.get("red_pause") or []
+    upper_circuit = latest.get("upper_circuit") or []
+    sent_alerts = _load_sent_alerts(today_str)
+    recorded_uc = {r["symbol"]: r for r in history["uc_live_triggers"]}
+    # A saved signal and successful Telegram delivery are separate facts.
+    for field, prefix in (("live_triggers", ""), ("uc_live_triggers", "UC5M:")):
+        for hit in history[field]:
+            if hit.get("notified", True):  # Do not replay historical alerts on migration.
+                sent_alerts.add(prefix + hit["symbol"])
+    live_triggers: List[Dict[str, object]] = []
+
+    for r in red_pause:
+        sym = r["symbol"]
+        q = quotes.get(sym)
+        if not q:
+            continue
+        ltp = q["ltp"]
+        entry = r["entry_above"]
+        sl = r["sl_below"]
+        open_px = q.get("open", ltp)
+        gap_above_entry = ((open_px - entry) / entry * 100.0) if entry > 0 else 0.0
+
+        is_triggered = (ltp >= entry) and (gap_above_entry <= 5.0)
+        is_sl_hit = (ltp <= sl)
+        q["live_status"] = "TRIGGERED" if is_triggered else ("SL_BREACHED" if is_sl_hit else "WATCHING")
+
+        if is_triggered:
+            live_triggers.append({
+                "symbol": sym,
+                "mcap_cr": r["mcap_cr"],
+                "pause_age": r.get("pause_age", 1),
+                "red_date": r.get("red_date", ""),
+                "ltp": ltp,
+                "entry_above": entry,
+                "sl_below": sl,
+                "sl_pct": r["sl_pct"],
+                "chg_pct": q["chg_pct"],
+                "triggered_at": now_ist.strftime("%I:%M:%S %p IST"),
+            })
+            if sym not in sent_alerts:
+                cap_label = "Mid/Small-Cap" if r["mcap_cr"] <= 20000 else "Large-Cap"
+                msg = (
+                    f"<b>LIVE BREAKOUT TRIGGERED: {sym}</b> ({cap_label})\n"
+                    f"LTP: Rs {ltp:.2f} ({q['chg_pct']:+.2f}%)\n"
+                    f"Entry Level: &gt; Rs {entry:.2f}\n"
+                    f"Stop Loss: &lt; Rs {sl:.2f} ({r['sl_pct']:.1f}%)\n"
+                    f"Chart: https://www.tradingview.com/chart/?symbol=NSE%3A{sym}"
+                )
+                if _send_telegram(msg):
+                    sent_alerts.add(sym)
+
+    uc_live_triggers = update_and_evaluate_uc_orb(
+        upper_circuit, quotes, now_ist, angel, sent_alerts, recorded=recorded_uc
+    )
+    _save_sent_alerts(today_str, sent_alerts)
+
+    recorded = merge_triggers(today_str, history, {
+        "trigger_date": today_str,
+        "live_triggers": live_triggers,
+        "uc_live_triggers": uc_live_triggers,
+    })
+    for field, prefix in (("live_triggers", ""), ("uc_live_triggers", "UC5M:")):
+        for hit in recorded[field]:
+            hit["notified"] = prefix + hit["symbol"] in sent_alerts
+    return recorded
+
+
 def run_once(
     angel: AngelSmartAPIFeed,
     init_from_eod: bool = False,
     auto_push: bool = False,
+    sync_render: bool = False,
 ) -> Dict[str, object]:
     if not LATEST_JSON.exists():
         raise FileNotFoundError(f"Missing {LATEST_JSON}. Run `python3 build_web_data.py` first.")
@@ -533,51 +613,10 @@ def run_once(
             if quotes:
                 source_name = "GOOGLE_FINANCE_LIVE"
 
-    sent_alerts = _load_sent_alerts(today_str)
-    live_triggers: List[Dict[str, object]] = []
-
-    for r in red_pause:
-        sym = r["symbol"]
-        q = quotes.get(sym)
-        if not q:
-            continue
-        ltp = q["ltp"]
-        entry = r["entry_above"]
-        sl = r["sl_below"]
-        open_px = q.get("open", ltp)
-        gap_above_entry = ((open_px - entry) / entry * 100.0) if entry > 0 else 0.0
-
-        is_triggered = (not init_from_eod) and (ltp >= entry) and (gap_above_entry <= 5.0)
-        is_sl_hit = (not init_from_eod) and (ltp <= sl)
-        q["live_status"] = "TRIGGERED" if is_triggered else ("SL_BREACHED" if is_sl_hit else "WATCHING")
-
-        if is_triggered:
-            live_triggers.append({
-                "symbol": sym,
-                "mcap_cr": r["mcap_cr"],
-                "pause_age": r.get("pause_age", 1),
-                "red_date": r.get("red_date", ""),
-                "ltp": ltp,
-                "entry_above": entry,
-                "sl_below": sl,
-                "sl_pct": r["sl_pct"],
-                "chg_pct": q["chg_pct"],
-                "triggered_at": now_ist.strftime("%I:%M %p IST"),
-            })
-            if sym not in sent_alerts:
-                cap_label = "Mid/Small-Cap" if r["mcap_cr"] <= 20000 else "Large-Cap"
-                msg = (
-                    f"<b>LIVE BREAKOUT TRIGGERED: {sym}</b> ({cap_label})\n"
-                    f"LTP: Rs {ltp:.2f} ({q['chg_pct']:+.2f}%)\n"
-                    f"Entry Level: &gt; Rs {entry:.2f}\n"
-                    f"Stop Loss: &lt; Rs {sl:.2f} ({r['sl_pct']:.1f}%)\n"
-                    f"Chart: https://www.tradingview.com/chart/?symbol=NSE%3A{sym}"
-                )
-                if _send_telegram(msg):
-                    sent_alerts.add(sym)
-
-    uc_live_triggers = update_and_evaluate_uc_orb(upper_circuit, quotes, now_ist, angel, sent_alerts, init_from_eod=init_from_eod)
-    _save_sent_alerts(today_str, sent_alerts)
+    previous = read_snapshot(LIVE_QUOTES_JSON)
+    if sync_render:
+        previous = merge_triggers(today_str, previous, render_history())
+    history = evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod)
 
     payload = {
         "updated_ist": now_ist.strftime("%d %b %Y, %I:%M:%S %p IST"),
@@ -585,18 +624,14 @@ def run_once(
         "source": source_name,
         "quoted_count": len(quotes),
         "total_watched": len(all_syms),
-        "live_triggers_count": len(live_triggers),
-        "live_triggers": live_triggers,
-        "uc_live_triggers_count": len(uc_live_triggers),
-        "uc_live_triggers": uc_live_triggers,
+        **history,
         "quotes": quotes,
     }
 
-    LIVE_QUOTES_JSON.parent.mkdir(parents=True, exist_ok=True)
-    LIVE_QUOTES_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    save_snapshot(LIVE_QUOTES_JSON, payload)
     print(
         f"[{payload['updated_ist']}] Source={source_name} | Quoted={len(quotes)}/{len(all_syms)} | "
-        f"Live Triggers={len(live_triggers)}"
+        f"Live Triggers={len(history['live_triggers']) + len(history['uc_live_triggers'])}"
     )
 
     if auto_push and quotes:
@@ -623,12 +658,13 @@ def main() -> None:
     parser.add_argument("--interval", type=int, default=60, help="Refresh interval in seconds for --loop")
     parser.add_argument("--push", action="store_true", help="Auto git-push live_quotes.json on updates")
     parser.add_argument("--init-from-eod", action="store_true", help="Initialize live_quotes.json from EOD closes")
+    parser.add_argument("--sync-render", action="store_true", help="Include today's observed Render triggers in the snapshot")
     args = parser.parse_args()
 
     angel = AngelSmartAPIFeed()
 
     if args.init_from_eod or args.once or not args.loop:
-        run_once(angel, init_from_eod=args.init_from_eod, auto_push=args.push)
+        run_once(angel, init_from_eod=args.init_from_eod, auto_push=args.push, sync_render=args.sync_render)
         return
 
     print(f"Starting continuous live monitor (every {args.interval}s during 9:15 AM - 3:30 PM IST)...")

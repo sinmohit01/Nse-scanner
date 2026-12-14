@@ -11,7 +11,7 @@ export const metrics = {
 };
 export const defaults = {
   all: 'mcap_cr', saved: 'mcap_cr', red: 'streak', pos: 'rvol', w52: 'distance',
-  trig: 'change', uc: 'change', live: 'change', bulk: 'total_cr', smart: 'net_buy_cr', ipo: 'listing_date',
+  trig: 'change', uc: 'change', live: 'triggered_at', bulk: 'total_cr', smart: 'net_buy_cr', ipo: 'listing_date',
 };
 
 export const fields = {
@@ -19,7 +19,7 @@ export const fields = {
   rvol: 'RVOL', mcap_cr: 'Market Cap (Cr)', turnover_cr: 'Turnover (Cr)', streak: 'Streak',
   open: 'Open', high: 'High', low: 'Low', pause_age: 'Pause', entry_above: 'Entry', sl_below: 'Stop loss',
   sl_pct: 'SL %', peak_rvol: 'Peak RVOL', distance: 'From 52W high', w52_high: '52W high',
-  trigger_high: 'Red high', status: 'Status', source: 'Setup', triggered_at: 'Triggered at',
+  trigger_high: 'Red high', status: 'Status', source: 'Setup', triggered_at: 'First seen', trigger_price: 'At trigger',
   band_pct: 'Band', uc_status: 'Circuit', side: 'Side', repeat_days: 'Repeat', total_cr: 'Value (Cr)',
   buyers: 'Top clients', buy_cr: 'Buy (Cr)', sell_cr: 'Sell (Cr)', net_buy_cr: 'Net buy (Cr)',
   watp: 'Deal price', date: 'Deal date', listing_date: 'Listed', segment: 'Segment',
@@ -36,6 +36,8 @@ export const fieldHelp = {
   mcap_cr: 'Market capitalisation in ₹ crore',
   distance: 'Percentage below the 52-week high',
   repeat_days: 'Consecutive bulk deal sessions',
+  trigger_price: 'Price when this setup was first recorded today',
+  triggered_at: 'First recorded trigger today, in India Standard Time',
   status: 'Distance to the entry level or latest trigger status',
   watp: 'Weighted average trade price',
   qib_sub: 'Qualified institutional buyer subscription multiple',
@@ -49,7 +51,7 @@ export const baseColumns = {
   w52: 'symbol price change trend w52_high distance rvol streak',
   trig: 'symbol price change trend pause_age trigger_high rvol streak',
   uc: 'symbol price change uc_status band_pct rvol status distance',
-  live: 'symbol price change source entry_above sl_below sl_pct triggered_at',
+  live: 'symbol trigger_price price change triggered_at source entry_above sl_below sl_pct status',
   bulk: 'symbol price change side repeat_days total_cr rvol buyers',
   smart: 'symbol date price net_buy_cr watp distance buyers',
   ipo: 'symbol listing_date price change qib_sub gain ipoDistance rvol',
@@ -112,9 +114,34 @@ export function recentQuotes(feed, now = Date.now()) {
   if (!feed.max_age_seconds) return feed;
   const fresh = q => q && now / 1000 - q.received_at < feed.max_age_seconds;
   const quotes = Object.fromEntries(Object.entries(feed.quotes || {}).filter(([,q]) => fresh(q)));
-  const active = hit => Object.hasOwn(quotes, hit.symbol);
-  return {...feed, quotes, live_triggers:(feed.live_triggers || []).filter(active),
-    uc_live_triggers:(feed.uc_live_triggers || []).filter(active), quoted_count:Object.keys(quotes).length};
+  return {...feed, quotes, quoted_count:Object.keys(quotes).length};
+}
+
+// A price can expire in minutes. A recorded breakout stays until the IST date changes.
+export const istDay = (now = Date.now()) => new Date(now + 330 * 60000).toISOString().slice(0,10);
+export function triggerTime(value) {
+  const match = /^(\d{1,2}):(\d{2})(?::(\d{2}))? (AM|PM) IST$/.exec(value);
+  if (!match) return null;
+  const [,h,m,s,period] = match;
+  return (+h % 12 + (period==='PM'?12:0))*3600 + (+m)*60 + +(s || 0);
+}
+
+export function sessionTriggers(day, ...snapshots) {
+  const result = {trigger_date:day, live_triggers:[], uc_live_triggers:[]};
+  for (const bucket of ['live_triggers', 'uc_live_triggers']) {
+    const first = new Map();
+    for (const snapshot of snapshots) {
+      if (snapshot?.trigger_date !== day || !Array.isArray(snapshot[bucket])) continue;
+      for (const event of snapshot[bucket]) {
+        const time = triggerTime(event?.triggered_at);
+        if (time == null || !event.symbol) continue;
+        const prior = first.get(event.symbol);
+        if (!prior || time < triggerTime(prior.triggered_at)) first.set(event.symbol,event);
+      }
+    }
+    result[bucket] = [...first.values()];
+  }
+  return result;
 }
 
 const fromHigh = (price, high, fallback) =>
@@ -126,6 +153,8 @@ export function buildSources(market, scan, ipo, feed, saved) {
   const bySymbol = rows => new Map((rows || []).map(r => [r.symbol, r]));
   const red = bySymbol(scan.red_pause);
   const uc = bySymbol(scan.upper_circuit);
+  const redHits = bySymbol(feed.live_triggers);
+  const ucHits = bySymbol(feed.uc_live_triggers);
   const triggers = [
     ...(feed.live_triggers || []).map(r => ({ ...red.get(r.symbol), ...r, source: 'Red Pause' })),
     ...(feed.uc_live_triggers || []).map(r => ({ ...uc.get(r.symbol), ...r, source: 'Upper Circuit' })),
@@ -133,8 +162,8 @@ export function buildSources(market, scan, ipo, feed, saved) {
   const days = scan.bulk_deal_days?.length ? scan.bulk_deal_days :
     [{label: scan.bulk_deals_all?.[0]?.date || 'Latest', deals: scan.bulk_deals_all || []}];
   const lists = {
-    all: stocks, red: scan.red_pause || [], pos: scan.positive_green || [], w52: scan.w52_breakouts || [],
-    trig: scan.triggered_today || [], uc: scan.upper_circuit || [], live: triggers,
+    all: stocks, red: (scan.red_pause || []).map(r=>({...r,hit:redHits.get(r.symbol)})), pos: scan.positive_green || [], w52: scan.w52_breakouts || [],
+    trig: scan.triggered_today || [], uc: (scan.upper_circuit || []).map(r=>({...r,hit:ucHits.get(r.symbol)})), live: triggers,
     ipo: ipo.ipos || [], smart: scan.bulk_deals || [], ...Object.fromEntries(days.map((d,i) => ['day'+i,d.deals])),
   };
   const lookup = bySymbol([...days.flatMap(d => d.deals), ...lists.smart, ...lists.trig, ...lists.uc, ...lists.pos, ...lists.red]);
@@ -160,19 +189,26 @@ export function rowData(row, key, context) {
   const q = feed.quotes?.[row.symbol] || {};
   const quote = q.ltp > 0 ? q : null;
   const close = row.close ?? row.today_close;
-  const price = quote?.ltp ?? row.ltp ?? close;
+  const live = key === 'live';
+  const hit = live ? row : row.hit;
+  const price = quote?.ltp ?? (live ? null : row.ltp ?? close);
   const daily = prev && last[0] === date && prev[1] > 0 && close > 0 ? (close/prev[1]-1)*100 : null;
-  const change = quote?.chg_pct ?? row.chg_pct ?? daily;
+  const change = quote?.chg_pct ?? (live ? null : row.chg_pct ?? daily);
   const base = row.issue_price > 0 ? row.issue_price : row.listing_close;
   const gain = base > 0 && price > 0 ? (price / base - 1) * 100 : row.gain_since_listing;
   const isUC = key === 'uc' || row.source === 'Upper Circuit';
-  const entry = isUC ? q.orb_5m_high || row.orb_5m_high || null : row.entry_above;
-  const stop = isUC ? q.orb_5m_low || row.orb_5m_low || null : row.sl_below;
-  const sl = row.sl_pct ?? (entry && stop ? (entry-stop)/entry*100 : null);
+  const entry = isUC ? hit?.orb_5m_high || q.orb_5m_high || null : hit?.entry_above ?? row.entry_above;
+  const stop = isUC ? hit?.orb_5m_low || q.orb_5m_low || null : hit?.sl_below ?? row.sl_below;
+  const sl = hit?.sl_pct ?? row.sl_pct ?? (entry && stop ? (entry-stop)/entry*100 : null);
   const code = isUC ? q.uc_live_status : q.live_status;
-  const triggered = code === 'TRIGGERED' || code === 'UC_5M_TRIGGERED';
+  const triggered = !!hit || code === 'TRIGGERED' || code === 'UC_5M_TRIGGERED';
   const gap = entry && price ? (entry/price-1)*100 : null;
-  const status = triggered ? 'Triggered' : code === 'SL_BREACHED' ? 'SL hit' :
+  const belowStop = quote && stop > 0 && (isUC ? price < stop : price <= stop);
+  const belowEntry = quote && entry > 0 && price < entry;
+  const status = live ? (!quote ? 'Quote unavailable' : belowStop ? 'At/below SL' :
+    belowEntry ? 'Below entry' : 'Triggered') :
+    hit && belowStop ? 'Triggered · SL hit' : hit && belowEntry ? 'Triggered · Below entry' :
+    triggered ? 'Triggered' : code === 'SL_BREACHED' ? 'SL hit' :
     code === 'FORMING_5M' ? 'Forming 5m' : gap > 0 ? gap.toFixed(1)+'% away' :
       isUC && !entry ? 'Wait 9:15' : 'Watching';
   return {
@@ -211,6 +247,7 @@ export function sortRows(rows, field, dir) {
   return rows.sort((a,b) => {
     const x = a[key], y = b[key];
     if (x == null || y == null) return Number(x == null) - Number(y == null);
+    if (key === 'triggered_at') return (triggerTime(x) - triggerTime(y)) * dir;
     if (key === 'date') return (Date.parse(x) - Date.parse(y)) * dir;
     return (typeof x === 'string' ? x.localeCompare(y) : x-y) * dir;
   });
@@ -225,7 +262,7 @@ export function csvContent(rows, columns, date) {
   const keys = columns.filter(k => k !== 'trend');
   const lines = [['Scan date','Company','Price source', ...keys.map(k => fields[k])]];
   for (const row of rows) {
-    lines.push([row.snapshotDate || date, row.company_name, row.quoted ? 'Quote' : 'Snapshot',
+    lines.push([row.snapshotDate || date, row.company_name, row.quoted ? 'Quote' : row.triggered_at ? 'Unavailable' : 'Snapshot',
       ...keys.map(k => typeof row[k] === 'number' ? +row[k].toFixed(4) : row[k])]);
   }
   return '\uFEFF' + lines.map(line => line.map(escapeCell).join(',')).join('\r\n');

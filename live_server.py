@@ -30,12 +30,10 @@ from live_monitor import (
     LIVE_QUOTES_JSON,
     AngelSmartAPIFeed,
     _is_market_hours,
-    _load_sent_alerts,
-    _save_sent_alerts,
-    _send_telegram,
+    evaluate_triggers,
     fetch_google_finance_quotes,
-    update_and_evaluate_uc_orb,
 )
+from trigger_history import BUCKETS, merge_triggers, save_snapshot
 
 DOCS_DIR = config.BASE_DIR / "docs"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -50,6 +48,7 @@ def _load_initial_state() -> None:
     if LIVE_QUOTES_JSON.exists():
         try:
             _LIVE_PAYLOAD = json.loads(LIVE_QUOTES_JSON.read_text(encoding="utf-8"))
+            _LIVE_PAYLOAD.update(merge_triggers(datetime.now(IST).date().isoformat(), _LIVE_PAYLOAD))
             return
         except Exception:
             pass
@@ -76,76 +75,41 @@ def _evaluate_and_store(
 ) -> None:
     global _LIVE_PAYLOAD
     now_ist = datetime.now(IST)
-    today_str = now_ist.strftime("%Y-%m-%d")
-    red_pause = latest.get("red_pause") or []
-
-    sent_alerts = _load_sent_alerts(today_str)
-    live_triggers = []
-
-    for r in red_pause:
-        sym = r["symbol"]
-        q = quotes_map.get(sym)
-        if not q:
-            continue
-        ltp = q["ltp"]
-        entry = r["entry_above"]
-        sl = r["sl_below"]
-        open_px = q.get("open", ltp)
-        gap_above = ((open_px - entry) / entry * 100.0) if entry > 0 else 0.0
-
-        is_trig = (ltp >= entry) and (gap_above <= 5.0)
-        is_sl = ltp <= sl
-        q["live_status"] = "TRIGGERED" if is_trig else ("SL_BREACHED" if is_sl else "WATCHING")
-
-        if is_trig:
-            live_triggers.append({
-                "symbol": sym,
-                "mcap_cr": r["mcap_cr"],
-                "pause_age": r.get("pause_age", 1),
-                "red_date": r.get("red_date", ""),
-                "ltp": ltp,
-                "entry_above": entry,
-                "sl_below": sl,
-                "sl_pct": r["sl_pct"],
-                "chg_pct": q["chg_pct"],
-                "triggered_at": now_ist.strftime("%I:%M:%S %p IST"),
-            })
-            if sym not in sent_alerts:
-                cap_label = "Mid/Small-Cap" if r["mcap_cr"] <= 20000 else "Large-Cap"
-                msg = (
-                    f"<b>LIVE BREAKOUT TRIGGERED: {sym}</b> ({cap_label})\n"
-                    f"LTP: Rs {ltp:.2f} ({q['chg_pct']:+.2f}%)\n"
-                    f"Entry Level: &gt; Rs {entry:.2f}\n"
-                    f"Stop Loss: &lt; Rs {sl:.2f} ({r['sl_pct']:.1f}%)\n"
-                    f"Chart: https://www.tradingview.com/chart/?symbol=NSE%3A{sym}"
-                )
-                if _send_telegram(msg):
-                    sent_alerts.add(sym)
-
-    upper_circuit = latest.get("upper_circuit") or []
-    uc_live_triggers = update_and_evaluate_uc_orb(upper_circuit, quotes_map, now_ist, angel, sent_alerts, init_from_eod=False)
-    _save_sent_alerts(today_str, sent_alerts)
-
+    previous = _LIVE_PAYLOAD
+    history = evaluate_triggers(latest, quotes_map, now_ist, angel, previous)
     payload = {
         "updated_ist": now_ist.strftime("%d %b %Y, %I:%M:%S %p IST"),
         "is_market_live": _is_market_hours(now_ist) and bool(quotes_map),
         "source": source_name,
         "quoted_count": len(quotes_map),
         "total_watched": total_watched,
-        "live_triggers_count": len(live_triggers),
-        "live_triggers": live_triggers,
-        "uc_live_triggers_count": len(uc_live_triggers),
-        "uc_live_triggers": uc_live_triggers,
+        **history,
+        "max_age_seconds": QUOTE_TTL,
         "quotes": quotes_map,
     }
 
     with _STATE_LOCK:
         _LIVE_PAYLOAD = payload
+    # A restart on the same filesystem should recover even if a hit lasted one poll.
+    if any(history[k] != previous.get(k) for k in ("trigger_date", *BUCKETS)):
+        save_snapshot(LIVE_QUOTES_JSON, payload)
+
+
+QUOTE_TTL = 180
+
+
+def _merge_quotes(cache, fresh, watched, now):
+    # Expire only the rolling quotes. A new session starts with no prior day's prices.
+    kept = {symbol: dict(q) for symbol, q in cache.items()
+            if symbol in watched and now - q["received_at"] < QUOTE_TTL}
+    kept.update({symbol: {**q, "received_at": now} for symbol, q in fresh.items()})
+    return kept
 
 
 def _background_poller() -> None:
     angel = AngelSmartAPIFeed()
-    quotes_cache: Dict[str, Dict[str, float]] = dict(_LIVE_PAYLOAD.get("quotes") or {})
+    quotes_cache = {}
+    quote_day = None
     cycle = 0
 
     while True:
@@ -197,15 +161,16 @@ def _background_poller() -> None:
             _FORCE_REFRESH.clear()
 
             if should_poll:
+                if quote_day != now_ist.date():
+                    quote_day = now_ist.date()
+                    quotes_cache = {}
                 if angel.is_configured:
+                    source = "ANGEL_ONE_LIVE"
                     fresh = angel.fetch_quotes(all_syms)
-                    if fresh:
-                        quotes_cache.update(fresh)
-                        _evaluate_and_store(latest, quotes_cache, "ANGEL_ONE_LIVE", len(all_syms), angel)
                 else:
+                    source = "GOOGLE_FINANCE_LIVE"
                     # Fast lane: refresh ALL priority Red-Pause + Prev-Day Breakouts every cycle (~1.5s)
-                    fresh_prio = fetch_google_finance_quotes(priority_syms, prev_close_map, max_workers=16)
-                    quotes_cache.update(fresh_prio)
+                    fresh = fetch_google_finance_quotes(priority_syms, prev_close_map, max_workers=16)
 
                     # Rolling lane: refresh 80 positive-tab stocks per cycle so all ~340 stay fresh
                     if other_syms:
@@ -215,10 +180,11 @@ def _background_poller() -> None:
                         if len(batch) < chunk_size and len(other_syms) > chunk_size:
                             batch += other_syms[: chunk_size - len(batch)]
                         fresh_other = fetch_google_finance_quotes(batch, prev_close_map, max_workers=16)
-                        quotes_cache.update(fresh_other)
+                        fresh.update(fresh_other)
 
-                    if quotes_cache:
-                        _evaluate_and_store(latest, quotes_cache, "GOOGLE_FINANCE_LIVE", len(all_syms), angel)
+                quotes_cache = _merge_quotes(quotes_cache, fresh, seen, time.time())
+                if fresh or quote_day.isoformat() != _LIVE_PAYLOAD.get("trigger_date"):
+                    _evaluate_and_store(latest, quotes_cache, source, len(all_syms), angel)
 
                 print(
                     f"[LIVE SERVER {datetime.now(IST).strftime('%H:%M:%S IST')}] "

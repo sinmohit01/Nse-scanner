@@ -4,8 +4,60 @@
   "source": "GOOGLE_FINANCE_LIVE",
   "quoted_count": 291,
   "total_watched": 345,
-  "live_triggers_count": 4,
+  "live_triggers_count": 8,
   "live_triggers": [
+    {
+      "symbol": "IVALUE",
+      "mcap_cr": 1566.1,
+      "pause_age": 1,
+      "red_date": "11 Dec",
+      "ltp": 325.0,
+      "entry_above": 304.58,
+      "sl_below": 279.26,
+      "sl_pct": 8.31,
+      "chg_pct": 13.62,
+      "triggered_at": "10:58 AM IST",
+      "trigger_price": 325.0
+    },
+    {
+      "symbol": "GOKEX",
+      "mcap_cr": 6504.5,
+      "pause_age": 2,
+      "red_date": "10 Dec",
+      "ltp": 933.2,
+      "entry_above": 906.91,
+      "sl_below": 868.39,
+      "sl_pct": 4.25,
+      "chg_pct": 5.13,
+      "triggered_at": "10:58 AM IST",
+      "trigger_price": 933.2
+    },
+    {
+      "symbol": "KPRMILL",
+      "mcap_cr": 42425.9,
+      "pause_age": 1,
+      "red_date": "11 Dec",
+      "ltp": 1259.1,
+      "entry_above": 1251.25,
+      "sl_below": 1211.36,
+      "sl_pct": 3.19,
+      "chg_pct": 1.44,
+      "triggered_at": "10:58 AM IST",
+      "trigger_price": 1259.1
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "mcap_cr": 167832.8,
+      "pause_age": 2,
+      "red_date": "10 Dec",
+      "ltp": 57925.0,
+      "entry_above": 57687.63,
+      "sl_below": 56485.03,
+      "sl_pct": 2.08,
+      "chg_pct": 1.8,
+      "triggered_at": "10:58 AM IST",
+      "trigger_price": 57925.0
+    },
     {
       "symbol": "NELCAST",
       "mcap_cr": 1626.6,
@@ -16,19 +68,8 @@
       "sl_below": 184.61,
       "sl_pct": 7.32,
       "chg_pct": 9.3,
-      "triggered_at": "01:05 PM IST"
-    },
-    {
-      "symbol": "IVALUE",
-      "mcap_cr": 1566.1,
-      "pause_age": 1,
-      "red_date": "11 Dec",
-      "ltp": 312.26,
-      "entry_above": 304.58,
-      "sl_below": 279.26,
-      "sl_pct": 8.31,
-      "chg_pct": 9.17,
-      "triggered_at": "01:05 PM IST"
+      "triggered_at": "01:05 PM IST",
+      "trigger_price": 204.34
     },
     {
       "symbol": "ROTO",
@@ -40,23 +81,52 @@
       "sl_below": 73.98,
       "sl_pct": 5.25,
       "chg_pct": 7.46,
-      "triggered_at": "01:05 PM IST"
+      "triggered_at": "01:05 PM IST",
+      "trigger_price": 80.12
     },
     {
-      "symbol": "GOKEX",
-      "mcap_cr": 6504.5,
-      "pause_age": 2,
-      "red_date": "10 Dec",
-      "ltp": 939.2,
-      "entry_above": 906.91,
-      "sl_below": 868.39,
-      "sl_pct": 4.25,
-      "chg_pct": 5.81,
-      "triggered_at": "01:05 PM IST"
+      "symbol": "SPAL",
+      "mcap_cr": 2496.3,
+      "pause_age": 1,
+      "red_date": "11 Dec",
+      "ltp": 209.6,
+      "entry_above": 209.21,
+      "sl_below": 191.72,
+      "sl_pct": 8.36,
+      "chg_pct": 5.54,
+      "triggered_at": "03:03:37 PM IST",
+      "trigger_price": 209.6
+    },
+    {
+      "symbol": "CDSL",
+      "mcap_cr": 29076.1,
+      "pause_age": 1,
+      "red_date": "11 Dec",
+      "ltp": 1433.1,
+      "entry_above": 1424.42,
+      "sl_below": 1352.93,
+      "sl_pct": 5.02,
+      "chg_pct": 3.01,
+      "triggered_at": "03:11:47 PM IST",
+      "trigger_price": 1433.1
     }
   ],
-  "uc_live_triggers_count": 0,
-  "uc_live_triggers": [],
+  "uc_live_triggers_count": 1,
+  "uc_live_triggers": [
+    {
+      "symbol": "BANCOINDIA",
+      "mcap_cr": 11415.8,
+      "uc_status": "UC TOUCHED",
+      "band_pct": 20,
+      "ltp": 777.0,
+      "orb_5m_high": 776.0,
+      "orb_5m_low": 776.0,
+      "sl_pct": 0.0,
+      "chg_pct": -2.64,
+      "triggered_at": "11:56:35 AM IST",
+      "trigger_price": 777.0
+    }
+  ],
   "quotes": {
     "CENTRALBK": {
       "ltp": 34.84,
@@ -2717,5 +2787,6 @@
       "chg_pct": -1.31,
       "volume": 0
     }
-  }
+  },
+  "trigger_date": "2026-12-14"
 }

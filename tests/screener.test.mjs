@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildSources, csvContent, filterRows, isFresh, parseIST, recentQuotes, rowData, sortRows}
+import {buildSources, csvContent, filterRows, isFresh, parseIST, recentQuotes, sessionTriggers, istDay, rowData, sortRows}
   from '../docs/assets/model.js';
 
 test('IST clock includes the date and distinguishes noon from midnight', () => {
@@ -11,11 +11,11 @@ test('IST clock includes the date and distinguishes noon from midnight', () => {
   assert.ok(!isFresh({...feed,updated_ist:'unknown'}));
 });
 
-test('stale quotes cannot keep a trigger on the screen', () => {
+test('only expired quotes disappear, trigger records remain', () => {
   const feed = recentQuotes({max_age_seconds:180,quotes:{A:{received_at:20},B:{received_at:100}},
     live_triggers:[{symbol:'A'}], uc_live_triggers:[{symbol:'B'}]}, 200000);
   assert.deepEqual(Object.keys(feed.quotes),['B']);
-  assert.equal(feed.live_triggers.length,0);
+  assert.equal(feed.live_triggers.length,1);
   assert.equal(feed.uc_live_triggers.length,1);
 });
 
@@ -50,4 +50,41 @@ test('combined filters, numeric sorting and CSV use the displayed rows', () => {
   assert.match(csv,/"'=formula"/);
   assert.match(csv,/"A, Ltd"/);
   assert.doesNotMatch(csv,/Trend/);
+});
+
+test('same-day triggers survive an empty update, stale cache, restart and recross, then reset at IST midnight', () => {
+  const day=istDay(Date.parse('2026-12-14T18:29:59Z'));
+  const later=istDay(Date.parse('2026-12-14T18:30:00Z'));
+  const red={symbol:'A',triggered_at:'11:07:02 AM IST',trigger_price:107};
+  const recross={...red,triggered_at:'01:15:01 PM IST',trigger_price:114};
+  const first=sessionTriggers(day,{trigger_date:day,live_triggers:[red]});
+  const cache=JSON.parse(JSON.stringify(first));
+  const feed=sessionTriggers(day,{},cache,{trigger_date:day,live_triggers:[recross],uc_live_triggers:[recross]});
+  assert.deepEqual(feed.live_triggers,[red]);
+  assert.deepEqual(feed.uc_live_triggers,[recross]);
+  assert.deepEqual(sessionTriggers(later,feed).live_triggers,[]);
+  assert.deepEqual(sortRows([recross,red],'triggered_at',1),[red,recross]);
+});
+
+test('trigger price, time and levels stay fixed while the live price can fall or expire', () => {
+  const scan = {red_pause:[{symbol:'A',close:94,entry_above:110}], upper_circuit:[{symbol:'A'}]};
+  const feed = {
+    live_triggers:[{symbol:'A',trigger_price:102,ltp:102,entry_above:100,sl_below:96,triggered_at:'10:30 AM IST'}],
+    uc_live_triggers:[{symbol:'A',trigger_price:104,ltp:104,orb_5m_high:103,orb_5m_low:95,triggered_at:'10:35 AM IST'}],
+    quotes:{A:{ltp:92,chg_pct:-3,live_status:'SL_BREACHED',orb_5m_high:108,orb_5m_low:98}}
+  };
+  const {lists,stockMap}=buildSources({},scan,{},feed,new Set());
+  const context={stockMap,dates:[],date:'2026-12-14',feed};
+  const rows=lists.live.map(r=>rowData(r,'live',context));
+  assert.deepEqual(rows.map(r=>[r.trigger_price,r.price,r.entry_above,r.sl_below]),[[102,92,100,96],[104,92,103,95]]);
+  for (const key of ['red','uc']) {
+    const row=rowData(lists[key][0],key,context);
+    assert.equal(filterRows([row],{triggered:true}).length,1);
+  }
+  const stale=rowData(lists.live[0],'live',{...context,feed:{quotes:{}}});
+  assert.equal(stale.price,null);
+  assert.equal(stale.change,null);
+  assert.equal(stale.quoted,false);
+  assert.equal(stale.trigger_price,102);
+  assert.equal(stale.triggered,true);
 });
