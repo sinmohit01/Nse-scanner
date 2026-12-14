@@ -35,7 +35,7 @@ from nse_bulk_fetcher import (
     fetch_daily_bulk_deals,
     load_bulk_deals_from_csv,
 )
-from ohlcv_fetcher import YF_HEADERS, _build_ssl_context, load_cached_bars
+from ohlcv_fetcher import YF_HEADERS, _build_ssl_context, load_cached_bars, read_nse_archive
 from run_daily_scan import build_red_pause_watchlist
 from rvol_screener import MCAP_OHLCV_DIR, _rvol, fetch_mcap_universe, run_screener
 
@@ -83,9 +83,7 @@ def load_nifty_indices(force_refresh: bool = False) -> Dict[str, Set[str]]:
         syms: Set[str] = set()
         if force_refresh or not cache_file.exists():
             try:
-                req = urllib.request.Request(url, headers=YF_HEADERS)
-                with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-                    raw = resp.read().decode("utf-8-sig", errors="replace")
+                raw = read_nse_archive(url, ctx).decode("utf-8-sig", errors="replace")
                 if "Symbol" in raw or "SYMBOL" in raw:
                     cache_file.write_text(raw, encoding="utf-8")
             except Exception:
@@ -114,9 +112,7 @@ def load_52w_high_low(force_refresh: bool = False) -> Dict[str, Tuple[float, str
             if cur.weekday() < 5:
                 url = NSE_52W_URL.format(dmy=cur.strftime("%d%m%Y"))
                 try:
-                    req = urllib.request.Request(url, headers=YF_HEADERS)
-                    with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-                        raw = resp.read().decode("utf-8-sig", errors="replace")
+                    raw = read_nse_archive(url, ctx).decode("utf-8-sig", errors="replace")
                     if "SYMBOL" in raw.upper() and "HIGH" in raw.upper():
                         W52_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
                         W52_CACHE_FILE.write_text(raw, encoding="utf-8")
@@ -192,9 +188,7 @@ def load_latest_institutional_bulk_deals(
     if force_refresh:
         # 1. Official static archive bulk.csv (zero Akamai bot-wall)
         try:
-            req = urllib.request.Request(NSE_BULK_ARCHIVE_URL, headers=YF_HEADERS)
-            with urllib.request.urlopen(req, timeout=15, context=_build_ssl_context()) as resp:
-                raw = resp.read().decode("utf-8-sig", errors="replace")
+            raw = read_nse_archive(NSE_BULK_ARCHIVE_URL, _build_ssl_context()).decode("utf-8-sig", errors="replace")
             if "Symbol" in raw or "SYMBOL" in raw:
                 BULK_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
                 BULK_CACHE_FILE.write_text(raw, encoding="utf-8")
@@ -451,9 +445,7 @@ def load_nse_price_bands(force_refresh: bool = False) -> Dict[str, float]:
     ctx = _build_ssl_context()
     if force_refresh or not PRICE_BAND_CACHE_FILE.exists():
         try:
-            req = urllib.request.Request(NSE_PRICE_BAND_URL, headers=YF_HEADERS)
-            with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-                raw = resp.read().decode("utf-8-sig", errors="replace")
+            raw = read_nse_archive(NSE_PRICE_BAND_URL, ctx).decode("utf-8-sig", errors="replace")
             if "Symbol" in raw or "SYMBOL" in raw:
                 PRICE_BAND_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
                 PRICE_BAND_CACHE_FILE.write_text(raw, encoding="utf-8")
@@ -645,6 +637,8 @@ def _fetch_url_text(url: str, timeout: int = 18) -> Optional[str]:
     hdr["Accept"] = "text/html,application/xhtml+xml,application/json,text/csv,text/plain,*/*"
     req = urllib.request.Request(url, headers=hdr)
     try:
+        if url.startswith("https://nsearchives.nseindia.com/"):
+            return read_nse_archive(url, _build_ssl_context(), timeout).decode("utf-8-sig", errors="replace")
         with urllib.request.urlopen(req, timeout=timeout, context=_build_ssl_context()) as resp:
             return resp.read().decode("utf-8-sig", errors="replace")
     except Exception:

@@ -30,7 +30,7 @@ def ready(now, published, manual=False):
     # A holiday and a late release can both look like a missing Bhavcopy.
     # Never republish yesterday's close just to advance the update timestamp.
     if not _download_bhavcopy_day(now.date(), None, _build_ssl_context()):
-        print(f"::warning::No NSE Bhavcopy available for {day}. Keeping the last scan.")
+        print(f"::warning::No valid Bhavcopy rows for {day}. Keeping the last scan.")
         return False
 
     # Bulk deals can arrive after the close. Don't hold back the main scan

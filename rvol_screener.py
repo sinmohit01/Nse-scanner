@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import csv
 import io
-import urllib.request
 import zipfile
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -27,7 +26,7 @@ from typing import Dict, List, Tuple
 
 import config
 from ohlcv_fetcher import (
-    YF_HEADERS,
+    read_nse_archive,
     Bar,
     _build_ssl_context,
     _download_bhavcopy_day,
@@ -79,9 +78,7 @@ def fetch_mcap_universe(
             dmy = cur.strftime("%d%m%y")
             url = NSE_PR_ZIP_URL.format(dmy=dmy)
             try:
-                req = urllib.request.Request(url, headers=YF_HEADERS)
-                with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
-                    raw_zip = resp.read()
+                raw_zip = read_nse_archive(url, ctx, timeout=20)
                 with zipfile.ZipFile(io.BytesIO(raw_zip)) as zf:
                     mcap_files = [
                         n for n in zf.namelist()

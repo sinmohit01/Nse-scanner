@@ -62,3 +62,33 @@ class PublicationTests(unittest.TestCase):
             save_snapshot(folder / "ipo_listed.json", {"trade_date": DAY, "ipos": [{}]})
             daily.verify(folder, NOW)
             self.assertEqual(read_snapshot(path), dict(feed, scan_updated_ist=STAMP))
+
+
+class ArchiveTests(unittest.TestCase):
+    @patch("ohlcv_fetcher.urllib.request.urlopen")
+    def test_official_mirror_on_bad_zip_and_session_date_match(self, request):
+        import io
+        import zipfile
+        from ohlcv_fetcher import _download_bhavcopy_day
+
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, "w") as archive:
+            archive.writestr("nse.csv", "TradDt,TckrSymb,SctySrs,ClsPric\n"
+                             "2026-12-11,OLD,EQ,111\n2026-12-14,NEW,EQ,123\n")
+        data.seek(0)
+        request.side_effect = [io.BytesIO(b"<html>unavailable</html>"), data]
+        rows = _download_bhavcopy_day(NOW.date(), None, None)
+        self.assertEqual([(sym, bar.close) for sym, bar in rows], [("NEW", 123)])
+        first, second = [call.args[0] for call in request.call_args_list]
+        self.assertEqual(first.host, "nsearchives.nseindia.com")
+        self.assertEqual(second.host, "archives.nseindia.com")
+        self.assertEqual(first.selector, second.selector)
+
+    @patch("ohlcv_fetcher.urllib.request.urlopen")
+    def test_unavailable_files_do_not_look_like_successful_downloads(self, request):
+        import io
+        from ohlcv_fetcher import read_nse_archive
+        request.side_effect = [TimeoutError(), io.BytesIO(b"<html>error</html>")]
+        with self.assertRaises(OSError):
+            read_nse_archive(daily.NSE_BULK_ARCHIVE_URL, None)
+        self.assertEqual(request.call_count, 2)

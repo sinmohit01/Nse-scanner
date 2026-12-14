@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
+import http.client
 import http.cookiejar
 import io
 import json
@@ -188,6 +189,28 @@ def save_cached_bars(symbol: str, bars: List[Bar], cache_dir: Path = OHLCV_CACHE
 # Primary Source: Official NSE Daily UDiFF Equity Bhavcopy Archives
 # ---------------------------------------------------------------------------
 
+def read_nse_archive(url: str, ctx: ssl.SSLContext, timeout: int = 15) -> bytes:
+    """Try the same file on both NSE archives, rejecting HTML and invalid ZIPs."""
+    primary = "https://nsearchives.nseindia.com/"
+    if not url.startswith(primary):
+        raise ValueError("Not an NSE archive URL")
+    errors = []
+    for host in (primary, "https://archives.nseindia.com/"):
+        req = urllib.request.Request(host + url[len(primary):], headers=YF_HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as response:
+                raw = response.read()
+            if url.lower().endswith(".zip"):
+                if not zipfile.is_zipfile(io.BytesIO(raw)):
+                    raise ValueError("invalid ZIP")
+            elif not raw.strip() or raw.lstrip().startswith(b"<"):
+                raise ValueError("expected a CSV file")
+            return raw
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            errors.append(f"{req.host}: {exc}")
+    raise OSError(", ".join(errors))
+
+
 def _download_bhavcopy_day(
     dt: date,
     target_symbols: Optional[Set[str]],
@@ -195,15 +218,11 @@ def _download_bhavcopy_day(
 ) -> List[Tuple[str, Bar]]:
     """Download one day's NSE UDiFF Bhavcopy ZIP and extract matching symbols."""
     url = NSE_BHAVCOPY_URL.format(ymd=dt.strftime("%Y%m%d"))
-    req = urllib.request.Request(url, headers=YF_HEADERS)
     try:
-        with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
-            raw_zip = resp.read()
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return []  # Market holiday
-        return []
-    except Exception:
+        raw_zip = read_nse_archive(url, ctx, timeout=12)
+    except OSError as exc:
+        if dt == date.today():
+            print(f"::warning::Bhavcopy {dt} unavailable on NSE archives ({exc})")
         return []
 
     out: List[Tuple[str, Bar]] = []
@@ -216,6 +235,8 @@ def _download_bhavcopy_day(
                 text_stream = io.TextIOWrapper(f, encoding="utf-8-sig", errors="replace")
                 reader = csv.DictReader(text_stream)
                 for rec in reader:
+                    if rec.get("TradDt") and rec["TradDt"].strip() != dt.isoformat():
+                        continue
                     sym = (rec.get("TckrSymb") or rec.get("SYMBOL") or "").strip().upper()
                     if not sym:
                         continue
