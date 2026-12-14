@@ -14,7 +14,7 @@ const shortDate = d => d ? new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',
   {timeZone:'UTC',year:'numeric',month:'short',day:'2-digit'}) : 'Unavailable';
 const pct = v => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
 const tone = v => v > 0 ? 'green' : v < 0 ? 'red' : 'muted';
-const priceFields = ['price','trigger_price','open','high','low','entry_above','sl_below','w52_high','trigger_high','issue_price','listing_high','post_ipo_high','watp'];
+const priceFields = ['price','trigger_price','breakout_high','opening_high','opening_low','open','high','low','entry_above','sl_below','w52_high','trigger_high','issue_price','listing_high','post_ipo_high','watp'];
 const colors = ['violet','gold','sky','green','rose'];
 const PAGE_SIZE = 25;
 const emptyFeed = { quotes:{}, live_triggers:[], uc_live_triggers:[] };
@@ -81,7 +81,14 @@ function resetView() {
 }
 function getColumns() {
   const savedCols = read('amx_columns_' + key,null);
-  if (Array.isArray(savedCols) && savedCols.includes('symbol')) return columnOptions(key).filter(c => savedCols.includes(c));
+  if (Array.isArray(savedCols) && savedCols.includes('symbol')) {
+    if (key==='live' && !read('amx_breakout_columns',false)) {
+      if (savedCols.includes('triggered_at')) savedCols.push('breakout_at');
+      save('amx_columns_live',savedCols);
+      save('amx_breakout_columns',true);
+    }
+    return columnOptions(key).filter(c => savedCols.includes(c));
+  }
   const cols = baseColumns[key].split(' ');
   if (['red','uc'].includes(key) && read('nse_show_levels',0)) cols.push('entry_above','sl_below','sl_pct');
   return cols;
@@ -126,7 +133,7 @@ function summary() {
     w52: 'Green RVOL stocks closing within 3% of their 52-week high.',
     uc: 'Stocks that reached a 20% upper circuit. The next session’s opening range uses the first 5 minutes from 9:15 AM IST.',
     trig: 'Stocks that cleared a previous red pause high during the scan session.',
-    live: 'Triggers for '+shortDate(date)+' stay here all day. “At trigger” is the first recorded price for each setup. “Price” updates with live quotes.',
+    live: 'Breakout is the first crossing minute from Upstox. Detected is the first saved live quote. Times are IST. A dash means the time or price is unavailable.',
     saved: 'Star a stock in any scan to save it in this browser.',
     ipo: 'Listed IPOs from the past year. Returns use the issue price when available, otherwise the first available closing price.',
     bulk: 'Transactions by deal date. Price and RVOL use the '+shortDate(scan.trade_date)+' scan. Smart Money shows filtered net purchases of at least ₹5 Cr.',
@@ -241,6 +248,8 @@ function valueCell(r,k,i) {
     const points = r.points.slice(-20).map(p=>p[1]);
     return spark(points,tone(points.at(-1)-points[0]),'spark'+i);
   }
+  if (k==='breakout_at' && r.range_mismatch) return '<span class="gold" title="The recorded entry differs from the first five-minute range">Range mismatch</span>';
+  if (k==='breakout_at' && r.gap_excluded) return '<span class="gold">Gap above 5%</span>';
   if (v == null || v === '' || (k==='mcap_cr' && !v)) return '<span class="muted">—</span>';
   if (k==='price') {
     const last = lastPrices.get(r.symbol);
@@ -259,7 +268,8 @@ function valueCell(r,k,i) {
   if (['pause_age','streak','repeat_days'].includes(k)) return `<span title="${esc(r.repeat_dates?.join(', ') || r.red_date)}">${v}D</span>`;
   if (['distance','ipoDistance'].includes(k)) return `<span class="${v>=-3?'green':''}">${v.toFixed(2)}%</span>`;
   if (k==='status') {
-    const color = v.includes('SL') ? 'red' : v==='Quote unavailable' ? 'muted' : v.includes('Below entry') ? 'gold' :
+    const color = v.includes('SL') ? 'red' : v==='Quote unavailable' ? 'muted' :
+      ['Range mismatch','Gap above 5%'].includes(v) || v.includes('Below entry') ? 'gold' :
       r.triggered ? 'green' : r.gap>0 && r.gap<=1.5 ? 'gold' : 'muted';
     return `<span class="${color}">${esc(v)}</span>`;
   }
@@ -356,7 +366,7 @@ function showFeed() {
     <dt>Source</dt><dd>${esc(source)}</dd>
     <dt>Last quote update</dt><dd>${esc(feed.updated_ist || 'Unavailable')}</dd>
     <dt>Quoted symbols</dt><dd>${feed.quoted_count || 0} / ${feed.total_watched || 0}</dd>
-    </dl><p>${isFresh(feed)?'A green dot identifies a quote from the active feed. Live Triggers keeps the first recorded price even when a quote expires.':'Quotes are inactive or expired. Scans show closing prices. Today’s triggers remain in the list without a live price.'}</p>
+    </dl><p>${isFresh(feed)?'A green dot identifies a quote from the active feed. Live Triggers keeps the first recorded quote and the verified breakout minute.':'Quotes are inactive or expired. Scans show closing prices. Today’s triggers remain in the list without a live price.'}</p>
     <p>Market data comes from the cached NSE daily files. The screener covers stocks above ₹${format.format(scan.min_mcap_cr || 1000)} Cr with available prices. The cards chart daily counts for this group over the last 30 trading sessions.</p>
     <p>RVOL compares volume with up to 100 previous sessions. Shorter histories use available averages. Charts show unadjusted cached closes. Data can be delayed.</p>`);
 }
@@ -523,6 +533,7 @@ const actions = {
     if (cols.length<2) { toast('Choose at least one more column.'); return; }
     selectedColumns = cols;
     save('amx_columns_'+key,cols);
+    if (key==='live') save('amx_breakout_columns',true);
     if (!cols.includes(sortKey)) { sortKey='symbol'; sortDir=1; }
     $('modal').close();
     table();
@@ -637,8 +648,8 @@ function receive(data) {
   const day = istDay();
   const prior = sessionTriggers(day, historyToday, read(triggerKey, null));
   const next = sessionTriggers(day, prior, data);
-  const added = next.live_triggers.length > prior.live_triggers.length ||
-    next.uc_live_triggers.length > prior.uc_live_triggers.length;
+  const added = ['live_triggers','uc_live_triggers'].some(bucket =>
+    next[bucket].some(hit=>hit.triggered_at && !prior[bucket].some(r=>r.symbol===hit.symbol)));
   const changed = JSON.stringify(next) !== JSON.stringify(historyToday);
   if (changed) {
     historyToday = next;

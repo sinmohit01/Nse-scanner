@@ -24,7 +24,9 @@ jobs:
           python-version: "3.12"
 
       - name: Check first trigger retention
-        run: python3 -m unittest discover -s tests -p 'test_trigger_history.py'
+        run: |
+          python3 -m unittest discover -s tests -p 'test_trigger_history.py'
+          python3 -m unittest discover -s tests -p 'test_breakout_candles.py'
 
       - name: Fetch live quotes and check Red-Pause breakout triggers
         env:

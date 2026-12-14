@@ -18,7 +18,10 @@
       "chg_pct": 13.62,
       "triggered_at": "10:58 AM IST",
       "trigger_price": 325.0,
-      "notified": true
+      "notified": true,
+      "breakout_at": "09:15 AM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 307.13
     },
     {
       "symbol": "GOKEX",
@@ -32,7 +35,10 @@
       "chg_pct": 5.13,
       "triggered_at": "10:58 AM IST",
       "trigger_price": 933.2,
-      "notified": true
+      "notified": true,
+      "breakout_at": "09:15 AM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 954.0
     },
     {
       "symbol": "KPRMILL",
@@ -46,7 +52,10 @@
       "chg_pct": 1.44,
       "triggered_at": "10:58 AM IST",
       "trigger_price": 1259.1,
-      "notified": true
+      "notified": true,
+      "breakout_at": "09:15 AM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 1269.0
     },
     {
       "symbol": "BOSCHLTD",
@@ -60,35 +69,113 @@
       "chg_pct": 1.8,
       "triggered_at": "10:58 AM IST",
       "trigger_price": 57925.0,
-      "notified": true
+      "notified": true,
+      "breakout_at": "09:15 AM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 58900.0
     },
     {
-      "symbol": "NELCAST",
-      "mcap_cr": 1626.6,
+      "symbol": "BBOX",
+      "mcap_cr": 19111.5,
+      "indices": [
+        "NIFTY500"
+      ],
+      "close": 1076.1,
+      "rvol": 1.89,
+      "peak_rvol": 15.05,
+      "streak": 5,
+      "entry_above": 1118.62,
+      "sl_below": 1068.78,
+      "sl_pct": 4.46,
+      "turnover_cr": 205.2,
       "pause_age": 1,
       "red_date": "11 Dec",
-      "ltp": 204.34,
-      "entry_above": 199.19,
-      "sl_below": 184.61,
-      "sl_pct": 7.32,
-      "chg_pct": 9.3,
-      "triggered_at": "01:05 PM IST",
-      "trigger_price": 204.34,
-      "notified": true
+      "is_mid_small": true,
+      "w52_high": 1165.0,
+      "pct_from_52w": -7.63,
+      "w52_date": "",
+      "breakout_at": "09:15 AM IST",
+      "breakout_high": 1157.85,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     },
     {
-      "symbol": "ROTO",
-      "mcap_cr": 1405.0,
+      "symbol": "MAHABANK",
+      "mcap_cr": 82422.7,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
+      "close": 107.16,
+      "rvol": 1.11,
+      "peak_rvol": 3.85,
+      "streak": 7,
+      "entry_above": 107.25,
+      "sl_below": 103.97,
+      "sl_pct": 3.06,
+      "turnover_cr": 198.8,
+      "pause_age": 2,
+      "red_date": "10 Dec",
+      "is_mid_small": false,
+      "w52_high": 107.16,
+      "pct_from_52w": 0.0,
+      "w52_date": "",
+      "breakout_at": "09:15 AM IST",
+      "breakout_high": 107.56,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    },
+    {
+      "symbol": "CENTRALBK",
+      "mcap_cr": 32223.0,
+      "indices": [
+        "NIFTY500"
+      ],
+      "close": 35.6,
+      "rvol": 2.31,
+      "peak_rvol": 9.25,
+      "streak": 4,
+      "entry_above": 36.04,
+      "sl_below": 34.67,
+      "sl_pct": 3.8,
+      "turnover_cr": 71.3,
       "pause_age": 1,
       "red_date": "11 Dec",
-      "ltp": 80.12,
-      "entry_above": 78.08,
-      "sl_below": 73.98,
-      "sl_pct": 5.25,
-      "chg_pct": 7.46,
-      "triggered_at": "01:05 PM IST",
-      "trigger_price": 80.12,
-      "notified": true
+      "is_mid_small": false,
+      "w52_high": 36.44,
+      "pct_from_52w": -2.31,
+      "w52_date": "",
+      "breakout_at": "09:19 AM IST",
+      "breakout_high": 36.04,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    },
+    {
+      "symbol": "CAPACITE",
+      "mcap_cr": 1416.5,
+      "indices": [],
+      "close": 167.43,
+      "rvol": 2.12,
+      "peak_rvol": 5.02,
+      "streak": 3,
+      "entry_above": 171.47,
+      "sl_below": 163.11,
+      "sl_pct": 4.88,
+      "turnover_cr": 13.1,
+      "pause_age": 1,
+      "red_date": "11 Dec",
+      "is_mid_small": true,
+      "w52_high": 287.0,
+      "pct_from_52w": -41.66,
+      "w52_date": "",
+      "breakout_at": "09:20 AM IST",
+      "breakout_high": 172.3,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     },
     {
       "symbol": "SPAL",
@@ -102,7 +189,10 @@
       "chg_pct": 5.54,
       "triggered_at": "03:03:37 PM IST",
       "trigger_price": 209.6,
-      "notified": true
+      "notified": true,
+      "breakout_at": "09:32 AM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 213.85
     },
     {
       "symbol": "CDSL",
@@ -116,10 +206,76 @@
       "chg_pct": 3.01,
       "triggered_at": "03:11:47 PM IST",
       "trigger_price": 1433.1,
-      "notified": true
+      "notified": true,
+      "breakout_at": "09:55 AM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 1430.9
+    },
+    {
+      "symbol": "TECHM",
+      "mcap_cr": 187308.4,
+      "indices": [
+        "NIFTY50",
+        "NIFTY100",
+        "NIFTY200",
+        "NIFTY500"
+      ],
+      "close": 955.5,
+      "rvol": 1.59,
+      "peak_rvol": 3.99,
+      "streak": 10,
+      "entry_above": 962.66,
+      "sl_below": 939.47,
+      "sl_pct": 2.41,
+      "turnover_cr": 477.5,
+      "pause_age": 2,
+      "red_date": "10 Dec",
+      "is_mid_small": false,
+      "w52_high": 1869.4,
+      "pct_from_52w": -48.89,
+      "w52_date": "",
+      "breakout_at": "10:13 AM IST",
+      "breakout_high": 963.85,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    },
+    {
+      "symbol": "ROTO",
+      "mcap_cr": 1405.0,
+      "pause_age": 1,
+      "red_date": "11 Dec",
+      "ltp": 80.12,
+      "entry_above": 78.08,
+      "sl_below": 73.98,
+      "sl_pct": 5.25,
+      "chg_pct": 7.46,
+      "triggered_at": "01:05 PM IST",
+      "trigger_price": 80.12,
+      "notified": true,
+      "breakout_at": "12:23 PM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 78.49
+    },
+    {
+      "symbol": "NELCAST",
+      "mcap_cr": 1626.6,
+      "pause_age": 1,
+      "red_date": "11 Dec",
+      "ltp": 204.34,
+      "entry_above": 199.19,
+      "sl_below": 184.61,
+      "sl_pct": 7.32,
+      "chg_pct": 9.3,
+      "triggered_at": "01:05 PM IST",
+      "trigger_price": 204.34,
+      "notified": true,
+      "breakout_at": "12:38 PM IST",
+      "breakout_source": "Upstox 1m",
+      "breakout_high": 199.47
     }
   ],
-  "live_triggers_count": 8,
+  "live_triggers_count": 13,
   "uc_live_triggers": [
     {
       "symbol": "BANCOINDIA",
@@ -133,7 +289,10 @@
       "chg_pct": -2.64,
       "triggered_at": "11:56:35 AM IST",
       "trigger_price": 777.0,
-      "notified": true
+      "notified": true,
+      "range_mismatch": true,
+      "opening_high": 795.0,
+      "opening_low": 781.1
     }
   ],
   "uc_live_triggers_count": 1,

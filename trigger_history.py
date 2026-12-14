@@ -6,6 +6,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from breakout_candles import OPEN, CLOSE, scan_minutes
+
 BUCKETS = ("live_triggers", "uc_live_triggers")
 
 
@@ -35,17 +37,47 @@ def _day(feed):
     return None
 
 
-def _time(hit):
+def _time(hit, key="triggered_at"):
     for fmt in ("%I:%M:%S %p IST", "%I:%M %p IST"):
         try:
-            return datetime.strptime(hit.get("triggered_at", ""), fmt).time()
+            return datetime.strptime(hit.get(key, ""), fmt).time()
         except (TypeError, ValueError):
             pass
     return None
 
 
+def _verified(hit):
+    when = _time(hit, "breakout_at")
+    high = hit.get("breakout_high")
+    if (when and OPEN <= when.hour * 60 + when.minute < CLOSE
+            and hit.get("breakout_source") == "Upstox 1m"
+            and type(high) in (int, float) and math.isfinite(high) and high > 0):
+        return when
+    return None
+
+
+def _combine(first, other):
+    """The earliest saved quote and the first verified candle are independent."""
+    left, right = _time(first), _time(other)
+    detected = other if right and (not left or right < left) else first
+    record = dict(detected)
+    if not left and not right:
+        record.update(triggered_at=None, trigger_price=None)
+    verified = [hit for hit in (first, other) if _verified(hit)]
+    if verified:
+        candle = min(verified, key=_verified)
+        for field in ("breakout_at", "breakout_source", "breakout_high"):
+            record[field] = candle[field]
+    if first.get("notified") or other.get("notified"):
+        record["notified"] = True
+    for key in ("range_mismatch", "gap_excluded", "opening_high", "opening_low"):
+        if first.get(key) or other.get(key):
+            record[key] = first.get(key) or other[key]
+    return record
+
+
 def merge_triggers(day: str, *feeds: dict) -> dict:
-    """Combine observations from the monitor, Render and past checkpoints, never their quotes."""
+    """Merge by day, setup and symbol without changing detection prices to bar highs."""
     history = {"trigger_date": day}
     same_day = [feed for feed in feeds if _day(feed) == day]
     for bucket in BUCKETS:
@@ -59,20 +91,31 @@ def merge_triggers(day: str, *feeds: dict) -> dict:
                     continue
                 symbol = hit.get("symbol")
                 when = _time(hit)
-                price = hit.get("trigger_price", hit.get("ltp"))
-                if not isinstance(symbol, str) or not symbol or when is None:
+                if not isinstance(symbol, str) or not symbol:
                     continue
-                if type(price) not in (int, float) or not math.isfinite(price) or price <= 0:
+                if when:
+                    price = hit.get("trigger_price", hit.get("ltp"))
+                    if type(price) not in (int, float) or not math.isfinite(price) or price <= 0:
+                        continue
+                    hit = {**hit, "trigger_price": price}
+                elif not _verified(hit):
                     continue
                 if bucket == "uc_live_triggers" and not all(hit.get(k) for k in ("orb_5m_high", "orb_5m_low")):
                     continue
-                prior = first.get(symbol)
-                if prior is None or when < _time(prior):
-                    first[symbol] = {**hit, "trigger_price": price}
-                if hit.get("notified") or (prior and prior.get("notified")):
-                    first[symbol]["notified"] = True
-        history[bucket] = sorted(first.values(), key=_time)
+                first[symbol] = _combine(first.get(symbol, hit), hit)
+        history[bucket] = sorted(first.values(), key=lambda r: _verified(r) or _time(r))
         history[bucket + "_count"] = len(first)
+    # Preserve the original observation, but flag old late-lock levels that
+    # disagree with the real opening range. They are not verified breakouts.
+    for feed in same_day:
+        for hit in history["uc_live_triggers"]:
+            levels = feed.get("ranges", {}).get(hit["symbol"])
+            if levels and list(levels) != [hit["orb_5m_high"], hit["orb_5m_low"]]:
+                hit.update(range_mismatch=True, opening_high=levels[0], opening_low=levels[1])
+        for hit in history["live_triggers"]:
+            opening = feed.get("opens", {}).get(hit["symbol"])
+            if opening and hit.get("entry_above") and opening > hit["entry_above"] * 1.05:
+                hit["gap_excluded"] = True
     return history
 
 
@@ -92,6 +135,7 @@ if __name__ == "__main__":
     # The evening deployment can also restart Render after the last quote job.
     target = Path(__file__).resolve().parent / "docs/data/live_quotes.json"
     existing = read_snapshot(target)
-    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
-    history = merge_triggers(today, existing, render_history())
+    now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    candles = scan_minutes(read_snapshot(target.with_name("latest.json")), now)
+    history = merge_triggers(now.date().isoformat(), existing, render_history(), candles)
     save_snapshot(target, {**existing, **history})

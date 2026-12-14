@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Dict, List, Set
 
 import config
+from breakout_candles import OPEN, CLOSE, scan_minutes
 from live_monitor import (
     LATEST_JSON,
     LIVE_QUOTES_JSON,
@@ -40,6 +41,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 _STATE_LOCK = threading.Lock()
 _LIVE_PAYLOAD: Dict[str, object] = {}
+_CANDLE_DATA = {}
 _FORCE_REFRESH = threading.Event()
 
 
@@ -76,7 +78,7 @@ def _evaluate_and_store(
     global _LIVE_PAYLOAD
     now_ist = datetime.now(IST)
     previous = _LIVE_PAYLOAD
-    history = evaluate_triggers(latest, quotes_map, now_ist, angel, previous)
+    history = evaluate_triggers(latest, quotes_map, now_ist, angel, previous, candles=_CANDLE_DATA)
     payload = {
         "updated_ist": now_ist.strftime("%d %b %Y, %I:%M:%S %p IST"),
         "is_market_live": _is_market_hours(now_ist) and bool(quotes_map),
@@ -89,10 +91,45 @@ def _evaluate_and_store(
     }
 
     with _STATE_LOCK:
-        _LIVE_PAYLOAD = payload
-    # A restart on the same filesystem should recover even if a hit lasted one poll.
-    if any(history[k] != previous.get(k) for k in ("trigger_date", *BUCKETS)):
-        save_snapshot(LIVE_QUOTES_JSON, payload)
+        _publish(payload, history)
+
+
+def _publish(payload, history):
+    """Called under the state lock so a parallel candle sweep cannot erase a detection."""
+    global _LIVE_PAYLOAD
+    merged = merge_triggers(history["trigger_date"], _LIVE_PAYLOAD, history)
+    changed = any(merged[k] != _LIVE_PAYLOAD.get(k) for k in ("trigger_date", *BUCKETS))
+    _LIVE_PAYLOAD = {**payload, **merged}
+    if changed:
+        save_snapshot(LIVE_QUOTES_JSON, _LIVE_PAYLOAD)
+
+
+def _refresh_candles(latest, now):
+    global _CANDLE_DATA
+    sweep = scan_minutes(latest, now)
+    with _STATE_LOCK:
+        # Keep opening levels on temporary upstream failures. Never refresh quote timestamps here.
+        if _CANDLE_DATA.get("trigger_date") == sweep["trigger_date"]:
+            for field in ("opens", "ranges"):
+                sweep[field] = {**_CANDLE_DATA[field], **sweep[field]}
+        _CANDLE_DATA = sweep
+        _publish(_LIVE_PAYLOAD, sweep)
+
+
+def _candle_poller():
+    """Replay the full session after startup, independently of live quote polling."""
+    first = True
+    while True:
+        now = datetime.now(IST)
+        minute = now.hour * 60 + now.minute
+        try:
+            if now.weekday() < 5 and (OPEN < minute <= CLOSE + 5 or (first and minute > CLOSE + 5)):
+                latest = json.loads(LATEST_JSON.read_text(encoding="utf-8"))
+                _refresh_candles(latest, now)
+            first = False
+        except Exception as exc:
+            print(f"Minute replay failed. Retaining previous events: {exc}")
+        time.sleep(90 if OPEN < minute <= CLOSE + 5 else 30)
 
 
 QUOTE_TTL = 180
@@ -244,6 +281,7 @@ def main() -> None:
 
     t = threading.Thread(target=_background_poller, daemon=True)
     t.start()
+    threading.Thread(target=_candle_poller, daemon=True).start()
 
     server = ThreadingHTTPServer(("0.0.0.0", port), LiveScreenerHandler)
     print(f"NSE Live Screener running at http://localhost:{port} (Real-time 10s ticks active!)")

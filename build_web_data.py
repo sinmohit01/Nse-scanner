@@ -26,6 +26,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 import config
 import ipo_subscriptions
+from breakout_candles import watchlist_isins
 from market_snapshot import build_market_snapshot
 from filters import filter_smart_money_deals
 from nse_bulk_fetcher import (
@@ -925,6 +926,11 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
     }
 
     json_path = DOCS_DATA_DIR / "latest.json"
+    previous = json.loads(json_path.read_text(encoding="utf-8")) if json_path.exists() else {}
+    payload["trigger_isins"] = watchlist_isins(
+        [r["symbol"] for r in red_pause_records + upper_circuit],
+        [NSE_EQ_LIST_CACHE, NSE_SME_LIST_CACHE], previous.get("trigger_isins", {}), refresh=sync_latest,
+    )
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 

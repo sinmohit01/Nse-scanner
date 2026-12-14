@@ -88,3 +88,39 @@ test('trigger price, time and levels stay fixed while the live price can fall or
   assert.equal(stale.trigger_price,102);
   assert.equal(stale.triggered,true);
 });
+
+test('cached first detection and the verified breakout minute survive either refresh order', () => {
+  const day='2026-12-14';
+  const observed={trigger_date:day,live_triggers:[
+    {symbol:'ROTO',triggered_at:'01:05 PM IST',trigger_price:80.12},
+    {symbol:'IVALUE',triggered_at:'10:58 AM IST',trigger_price:325}
+  ]};
+  const candle={trigger_date:day,live_triggers:[
+    {symbol:'ROTO',breakout_at:'12:23 PM IST',breakout_high:78.49,breakout_source:'Upstox 1m'},
+    {symbol:'IVALUE',breakout_at:'09:15 AM IST',breakout_high:307.13,breakout_source:'Upstox 1m'},
+    {symbol:'BBOX',breakout_at:'09:15 AM IST'}
+  ]};
+  for (const feeds of [[observed,candle],[candle,observed],[observed,candle,observed]]) {
+    const rows=sortRows(sessionTriggers(day,...feeds).live_triggers,'breakout_at',1);
+    assert.equal(rows.length,3);
+    assert.equal(rows[0].breakout_at,'09:15 AM IST');
+    assert.equal(rows[2].triggered_at,'01:05 PM IST');
+    assert.equal(rows[2].breakout_at,'12:23 PM IST');
+    assert.equal(rows[2].trigger_price,80.12);
+    assert.equal(rows.find(r=>r.symbol==='BBOX').trigger_price,undefined);
+    const csv=csvContent(rows,['symbol','breakout_at','triggered_at','trigger_price'],day);
+    assert.match(csv,/Breakout .1m./);
+    assert.match(csv,/12:23 PM IST.*01:05 PM IST.*80.12/);
+  }
+});
+
+test('recorded opening range mismatch remains marked when a cached quote reappears',()=>{
+  const day='2026-12-14';
+  const event={symbol:'A',triggered_at:'11:56 AM IST',trigger_price:777,orb_5m_high:776,orb_5m_low:776};
+  const cached={trigger_date:day,uc_live_triggers:[event]};
+  const sweep={trigger_date:day,uc_live_triggers:[{...event,range_mismatch:true}]};
+  const current=sessionTriggers(day,cached,sweep,cached);
+  const {lists,stockMap}=buildSources({},{},{},current,new Set());
+  const result=rowData(lists.live[0],'live',{dates:[],stockMap,date:day,feed:{quotes:{A:{ltp:780}}}});
+  assert.equal(result.status,'Range mismatch');
+});

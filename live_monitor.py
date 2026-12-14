@@ -36,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
 import config
+from breakout_candles import CLOSE, OPEN, scan_minutes
 from trigger_history import merge_triggers, read_snapshot, render_history, save_snapshot
 from ohlcv_fetcher import YF_HEADERS, _build_ssl_context
 
@@ -359,6 +360,7 @@ def update_and_evaluate_uc_orb(
     sent_alerts: Set[str],
     init_from_eod: bool = False,
     recorded: Optional[dict] = None,
+    ranges: Optional[dict] = None,
 ) -> List[Dict[str, object]]:
     """
     Track 09:15-09:20 AM IST 5-min candle High/Low for Upper Circuit watchlist stocks.
@@ -383,10 +385,18 @@ def update_and_evaluate_uc_orb(
         ltp = float(q["ltp"])
         st = orb_state.get(sym) or {}
         hit = (recorded or {}).get(sym)
-        if hit:
+        levels = (ranges or {}).get(sym)
+        if levels:
+            st = {"high": levels[0], "low": levels[1], "locked": True, "source": "UPSTOX_1M"}
+            if orb_state.get(sym) != st:
+                orb_state[sym] = st
+                state_changed = True
+        elif hit and not hit.get("range_mismatch"):
             # A redeploy can lose the local opening candle. Never re-lock a fired setup.
             st = {"high": hit["orb_5m_high"], "low": hit["orb_5m_low"], "locked": True}
 
+        if st.get("source") == "LATE_LOCK":
+            st = {}
         if not init_from_eod and in_orb_window:
             cur_hi = max(float(st.get("high") or 0.0), ltp, float(q.get("high") or ltp) if q.get("volume", 0) > 0 else ltp)
             cur_lo = min(float(st.get("low") or ltp), ltp, float(q.get("low") or ltp) if q.get("volume", 0) > 0 else ltp)
@@ -404,10 +414,12 @@ def update_and_evaluate_uc_orb(
                     c5 = angel.fetch_first_5m_candle(sym, today_str) if angel.is_configured else None
                     if c5:
                         st = {"high": c5[0], "low": c5[1], "locked": True, "source": "ANGEL_5M"}
+                        orb_state[sym] = st
+                        state_changed = True
                     else:
-                        st = {"high": round(ltp, 2), "low": round(min(ltp, float(q.get("low") or ltp)), 2), "locked": True, "source": "LATE_LOCK"}
-                    orb_state[sym] = st
-                    state_changed = True
+                        # A current quote after a restart is not the 09:15 opening range.
+                        q["uc_live_status"] = "WAITING_RANGE"
+                        continue
 
         orb_hi = float(st.get("high") or 0.0)
         orb_lo = float(st.get("low") or 0.0)
@@ -462,11 +474,15 @@ def _is_market_hours(now_ist: datetime) -> bool:
     return (9 * 60 + 14) <= hm <= (15 * 60 + 35)
 
 
-def evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod=False):
+def evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod=False, candles=None):
     """Keep recorded events independent from the current quote and notification state."""
     today_str = now_ist.date().isoformat()
-    history = merge_triggers(today_str, previous)
-    if init_from_eod or not _is_market_hours(now_ist) or not quotes:
+    if not candles or candles.get("trigger_date") != today_str or init_from_eod:
+        candles = {}
+    history = merge_triggers(today_str, previous, candles)
+    if (init_from_eod or not _is_market_hours(now_ist) or not quotes
+            or not OPEN <= now_ist.hour * 60 + now_ist.minute < CLOSE
+            or latest.get("trade_date", "") >= today_str):
         return history
     red_pause = latest.get("red_pause") or []
     upper_circuit = latest.get("upper_circuit") or []
@@ -475,7 +491,7 @@ def evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod=Fa
     # A saved signal and successful Telegram delivery are separate facts.
     for field, prefix in (("live_triggers", ""), ("uc_live_triggers", "UC5M:")):
         for hit in history[field]:
-            if hit.get("notified", True):  # Do not replay historical alerts on migration.
+            if hit.get("triggered_at") and hit.get("notified", True):  # No replay on migration.
                 sent_alerts.add(prefix + hit["symbol"])
     live_triggers: List[Dict[str, object]] = []
 
@@ -487,7 +503,7 @@ def evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod=Fa
         ltp = q["ltp"]
         entry = r["entry_above"]
         sl = r["sl_below"]
-        open_px = q.get("open", ltp)
+        open_px = candles.get("opens", {}).get(sym, q.get("open", ltp))
         gap_above_entry = ((open_px - entry) / entry * 100.0) if entry > 0 else 0.0
 
         is_triggered = (ltp >= entry) and (gap_above_entry <= 5.0)
@@ -520,7 +536,7 @@ def evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod=Fa
                     sent_alerts.add(sym)
 
     uc_live_triggers = update_and_evaluate_uc_orb(
-        upper_circuit, quotes, now_ist, angel, sent_alerts, recorded=recorded_uc
+        upper_circuit, quotes, now_ist, angel, sent_alerts, recorded=recorded_uc, ranges=candles.get("ranges")
     )
     _save_sent_alerts(today_str, sent_alerts)
 
@@ -573,9 +589,6 @@ def run_once(
                 seen.add(s)
                 all_syms.append(s)
 
-    now_ist = datetime.now(IST)
-    today_str = now_ist.strftime("%Y-%m-%d")
-
     if init_from_eod:
         source_name = "EOD_CLOSE"
         quotes = {}
@@ -613,10 +626,13 @@ def run_once(
             if quotes:
                 source_name = "GOOGLE_FINANCE_LIVE"
 
+    now_ist = datetime.now(IST)
+    today_str = now_ist.date().isoformat()
     previous = read_snapshot(LIVE_QUOTES_JSON)
     if sync_render:
         previous = merge_triggers(today_str, previous, render_history())
-    history = evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod)
+    candles = {} if init_from_eod else scan_minutes(latest, now_ist)
+    history = evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod, candles)
 
     payload = {
         "updated_ist": now_ist.strftime("%d %b %Y, %I:%M:%S %p IST"),

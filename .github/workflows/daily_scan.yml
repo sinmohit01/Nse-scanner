@@ -31,14 +31,14 @@ jobs:
           restore-keys: |
             nse-mcap1000-v1-
 
+      - name: Recheck breakouts before replacing today's watchlist
+        run: python3 trigger_history.py
+
       - name: Sync latest NSE Bhavcopy and build live website data
         run: python3 build_web_data.py
 
       - name: Check IPO subscription history and published JSON and CSV
         run: python3 -m unittest discover -s tests -p 'test_ipo_qib.py'
-
-      - name: Save today's trigger records before the evening deployment
-        run: python3 trigger_history.py
 
       - name: Commit updated website data to GitHub Pages
         run: |
