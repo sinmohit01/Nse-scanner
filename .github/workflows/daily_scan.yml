@@ -2,9 +2,20 @@ name: Daily NSE 100D RVOL Screener
 
 on:
   schedule:
-    # 13:30 UTC = 7:00 PM IST (Monday to Friday, after NSE Bhavcopy & MCAP release)
-    - cron: "30 13 * * 1-5"
-  workflow_dispatch: # Allows 1-click manual run anytime from GitHub Actions tab
+    # IST: 17:42, 18:12, 18:42, 19:12, 20:12. Late recovery at 21:12.
+    # Leave headroom for GitHub schedule delays and both deployments by 21:00.
+    - cron: "12 12,13 * * 1-5"
+    - cron: "42 12-15 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily_scan.yml"
+      - "publish_daily.py"
+
+concurrency:
+  group: daily-scan
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -12,16 +23,27 @@ permissions:
 jobs:
   run-screener:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Kolkata
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # A queued retry must see data committed by the previous run.
+          ref: main
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Restore cached NSE Bhavcopy OHLCV (speeds up daily run to <10s)
+      - name: Check for an unpublished NSE session
+        id: daily
+        run: python3 publish_daily.py check
+
+      - name: Restore cached NSE Bhavcopy OHLCV
+        if: steps.daily.outputs.run == 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -32,15 +54,21 @@ jobs:
             nse-mcap1000-v1-
 
       - name: Recheck breakouts before replacing today's watchlist
+        if: steps.daily.outputs.run == 'true'
         run: python3 trigger_history.py
 
       - name: Sync latest NSE Bhavcopy and build live website data
+        if: steps.daily.outputs.run == 'true'
         run: python3 build_web_data.py
 
-      - name: Check IPO subscription history and published JSON and CSV
-        run: python3 -m unittest discover -s tests -p 'test_ipo_qib.py'
+      - name: Check the session date, market data, triggers and IPO history
+        if: steps.daily.outputs.run == 'true'
+        run: |
+          python3 publish_daily.py verify
+          python3 -m unittest discover -s tests
 
-      - name: Commit updated website data to GitHub Pages
+      - name: Publish validated data to GitHub Pages and Render
+        if: steps.daily.outputs.run == 'true'
         run: |
           git config user.name "NSE RVOL Bot"
           git config user.email "actions@github.com"

@@ -635,6 +635,7 @@ def run_once(
     history = evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod, candles)
 
     payload = {
+        "scan_updated_ist": latest.get("updated_ist"),
         "updated_ist": now_ist.strftime("%d %b %Y, %I:%M:%S %p IST"),
         "is_market_live": (not init_from_eod) and _is_market_hours(now_ist) and bool(quotes),
         "source": source_name,

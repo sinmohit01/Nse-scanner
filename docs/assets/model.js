@@ -106,6 +106,14 @@ export function parseIST(stamp) {
   return Date.UTC(+year, month, +day, h % 12 + (period === 'PM' ? 12 : 0), +m - 330, +(s || 0));
 }
 
+// The quote clock can tick all day without a change to the closing scan.
+export function needsScanRefresh(feed, scan, market, ipo) {
+  const announced = parseIST(feed?.scan_updated_ist);
+  const loaded = parseIST(scan?.updated_ist) || 0;
+  return announced > loaded || (announced === loaded &&
+    (market?.trade_date !== scan?.trade_date || ipo?.trade_date !== scan?.trade_date));
+}
+
 export function isFresh(feed, now = Date.now()) {
   const age = now - parseIST(feed?.updated_ist);
   const maxAge = feed?.max_age_seconds || 600;

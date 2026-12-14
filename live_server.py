@@ -80,6 +80,7 @@ def _evaluate_and_store(
     previous = _LIVE_PAYLOAD
     history = evaluate_triggers(latest, quotes_map, now_ist, angel, previous, candles=_CANDLE_DATA)
     payload = {
+        "scan_updated_ist": latest.get("updated_ist"),
         "updated_ist": now_ist.strftime("%d %b %Y, %I:%M:%S %p IST"),
         "is_market_live": _is_market_hours(now_ist) and bool(quotes_map),
         "source": source_name,

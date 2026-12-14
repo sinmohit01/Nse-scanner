@@ -42,3 +42,12 @@ Option B — Official NSE CSV (Most Reliable):
 python3 backtester.py --csv data/bulk_deals/ --capital 500000
 python3 scanner.py --csv data/bulk_deals/
 ```
+
+## AMX daily website update
+
+The target is to publish the closing scan by 9 PM IST on trading days. The daily workflow requests weekday runs at 5:42, 6:12, 6:42, 7:12 and 8:12 PM IST, with a recovery check at 9:12 PM. GitHub can delay scheduled starts. Each run checks the latest commit on main and skips a completed session.
+
+- A missing NSE Bhavcopy leaves the last trading date on the site. The next scheduled check tries again.
+- Until 7:30 PM, the scan also waits for the bulk file. After that, the closing scan can publish first. A later run can add the missing deals with their actual date.
+- The publication check requires matching dates for the market, strategy and IPO files and a snapshot of the day's breakout history. Open tabs detect a new scan through the existing quote feed.
+- For recovery, use **Actions → Daily NSE 100D RVOL Screener → Run workflow** on main during the weekday evening window. This also permits rebuilding an already published session.

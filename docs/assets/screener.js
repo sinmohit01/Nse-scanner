@@ -1,6 +1,6 @@
 import {
   mainTabs, sections, metrics, defaults, fields, fieldHelp, baseColumns, columnOptions, chips,
-  filtersFor, isFresh, recentQuotes, istDay, sessionTriggers, buildSources, rowData, filterRows, sortRows, csvContent,
+  filtersFor, isFresh, needsScanRefresh, parseIST, recentQuotes, istDay, sessionTriggers, buildSources, rowData, filterRows, sortRows, csvContent,
 } from './model.js';
 import { icon } from './icons.js';
 
@@ -27,7 +27,7 @@ const navIcons = { screener: 'grid', bulk:'layers', ipo:'rocket', saved:'star' }
 const saved = new Set(read('amx_watchlist', []));
 const triggerKey = 'amx_daily_triggers';
 let historyToday = sessionTriggers(istDay(), read(triggerKey, null));
-let sound = false;
+let sound = false, nextScanCheck = 0;
 let textSize = +read('nse_portal_font', 1);
 let compact = read('amx_compact', false);
 
@@ -361,6 +361,8 @@ function showFeed() {
   show('Market data',`<dl class="facts">
     <dt>Market close data</dt><dd>${shortDate(market.trade_date)}</dd>
     <dt>Strategy scans</dt><dd>${shortDate(scan.trade_date)}</dd>
+    <dt>Scan updated</dt><dd>${esc(scan.updated_ist || 'Unavailable')}</dd>
+    <dt>Daily target</dt><dd>By 9 PM IST on trading days</dd>
     <dt>IPO tracker</dt><dd>${shortDate(ipo.trade_date)}</dd>
     <dt>Quote feed</dt><dd>${useApi?'Server API':'Static snapshot'}</dd>
     <dt>Source</dt><dd>${esc(source)}</dd>
@@ -631,11 +633,11 @@ async function getFeed() {
       if (live.quotes) { useApi=true; return live; }
     } catch { /* A static host only has the JSON file. */ }
   }
-  return getJSON('data/live_quotes.json');
+  return getJSON('data/live_quotes.json?minute='+Math.floor(Date.now()/60000));
 }
-async function loadFile(label,file,field,prior) {
+async function loadFile(label,file,field,prior,query) {
   try {
-    const data = await getJSON('data/'+file+'.json');
+    const data = await getJSON('data/'+file+'.json'+query);
     if (!data.trade_date || !Array.isArray(data[field])) throw new Error(file);
     errors.delete(label);
     return data;
@@ -659,7 +661,7 @@ function receive(data) {
   return changed || before.updated_ist!==feed.updated_ist || before.quoted_count!==feed.quoted_count ||
     Boolean(document.querySelector('.feed.fresh'))!==active;
 }
-async function refresh(manual=false) {
+async function refresh(manual=false, announced=null) {
   if (busy) return;
   busy=true;
   if (ready) header();
@@ -669,11 +671,21 @@ async function refresh(manual=false) {
       await new Promise(resolve=>setTimeout(resolve,1200));
     } catch { /* Read the last available payload below. */ }
   }
+  const query = announced ? '?scan='+parseIST(announced) : '';
   const results = await Promise.all([
-    loadFile('Market data','market','stocks',market),
-    loadFile('Strategy scans','latest','red_pause',scan),
-    loadFile('IPO data','ipo_listed','ipos',ipo),
+    loadFile('Market data','market','stocks',market,query),
+    loadFile('Strategy scans','latest','red_pause',scan,query),
+    loadFile('IPO data','ipo_listed','ipos',ipo,query),
   ]);
+  // A rolling deploy may serve files from different sessions. Keep the
+  // current tables together until the announced revision is available.
+  if (announced && (results[1].updated_ist !== announced ||
+      results.some(item=>item.trade_date !== results[1].trade_date) ||
+      ['Market data','Strategy scans','IPO data'].some(label=>errors.has(label)))) {
+    busy=false;
+    header();
+    return;
+  }
   [market,scan,ipo]=results;
   const quotes = await getFeed().catch(()=>null);
   if (quotes) { errors.delete('Quotes'); receive(quotes); }
@@ -683,7 +695,7 @@ async function refresh(manual=false) {
   if (tab==='all' && !market.stocks && scan.red_pause) {
     history.replaceState(null,'','#red');
     route();
-  } else render();
+  } else render(Boolean(announced));
   if (manual) toast(errors.size?'Some data could not be refreshed':'Latest available data loaded');
 }
 async function poll() {
@@ -695,6 +707,11 @@ async function poll() {
     const wasFresh = !!document.querySelector('.feed.fresh');
     const changed = receive(data);
     const recovered = errors.delete('Quotes');
+    if (Date.now() >= nextScanCheck && needsScanRefresh(data,scan,market,ipo)) {
+      nextScanCheck = Date.now() + 30000;
+      await refresh(false, data.scan_updated_ist);
+      return;
+    }
     if (changed || recovered) render(!wasFresh || isFresh(data));
   } catch {
     if (!busy && !isFresh(feed) && (!errors.has('Quotes') || historyToday.trigger_date !== istDay())) {

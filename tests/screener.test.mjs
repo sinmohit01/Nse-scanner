@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildSources, csvContent, filterRows, isFresh, parseIST, recentQuotes, sessionTriggers, istDay, rowData, sortRows}
+import {buildSources, csvContent, filterRows, isFresh, needsScanRefresh, parseIST, recentQuotes, sessionTriggers, istDay, rowData, sortRows}
   from '../docs/assets/model.js';
 
 test('IST clock includes the date and distinguishes noon from midnight', () => {
@@ -123,4 +123,16 @@ test('recorded opening range mismatch remains marked when a cached quote reappea
   const {lists,stockMap}=buildSources({},{},{},current,new Set());
   const result=rowData(lists.live[0],'live',{dates:[],stockMap,date:day,feed:{quotes:{A:{ltp:780}}}});
   assert.equal(result.status,'Range mismatch');
+});
+
+test('a new closing scan refreshes open tabs even when quotes have stopped',()=>{
+  const old={trade_date:'2026-12-11',updated_ist:'11 Dec 2026, 08:43 PM IST'};
+  const fresh={trade_date:'2026-12-14',updated_ist:'14 Dec 2026, 08:45 PM IST'};
+  const feed={is_market_live:false,scan_updated_ist:fresh.updated_ist};
+  assert.ok(needsScanRefresh(feed,old,old,old));
+  assert.ok(needsScanRefresh(feed,fresh,old,fresh));
+  assert.ok(!needsScanRefresh(feed,fresh,fresh,fresh));
+  assert.ok(!needsScanRefresh({updated_ist:fresh.updated_ist},old,old,old));
+  assert.ok(!needsScanRefresh({scan_updated_ist:old.updated_ist},fresh,fresh,fresh));
+  assert.ok(needsScanRefresh({scan_updated_ist:'14 Dec 2026, 09:04 PM IST'},fresh,fresh,fresh));
 });
