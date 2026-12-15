@@ -152,3 +152,20 @@ test('1% tab keeps all crossings and picks prior-session first three by break ti
   const stock=rowData(hits[1],'volume',{stockMap:new Map(),dates:[],date:day,feed:{quotes:{S1:{ltp:90}}}});
   assert.equal(stock.price,99);
 });
+
+test('NSE Bulk Deal retains dates and distinguishes NEW from incomplete history', () => {
+  const day='2026-12-15', as_of='2026-12-14';
+  const hits=[
+    {symbol:'A',last_bulk:as_of,bulk_days:1,bulk_complete:true},
+    {symbol:'B',last_bulk:null,bulk_days:0,bulk_complete:true},
+    {symbol:'C',last_bulk:null,bulk_days:0,bulk_complete:false}
+  ].map(r=>({...r,volume_at:'09:18'}));
+  const feed={volume_scan:volumeSession(day,{day,as_of,hits})};
+  const rows=buildSources({},{},{},feed,new Set()).lists.volume;
+  assert.deepEqual(rows.map(r=>r.last_bulk),[as_of,'NEW','Unavailable']);
+  assert.deepEqual(filterRows(rows,{deals:'new'}).map(r=>r.symbol),['B']);
+  assert.deepEqual(filterRows(rows,{deals:'prior'}).map(r=>r.symbol),['A']);
+  const csv=csvContent(rows,['symbol','last_bulk'],day);
+  assert.match(csv,/NSE Bulk Deal/);
+  assert.match(csv,/"B","NEW"/);
+});

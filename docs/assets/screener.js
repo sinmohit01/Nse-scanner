@@ -1,7 +1,7 @@
 import {
   mainTabs, sections, metrics, defaults, fields, fieldHelp, baseColumns, columnOptions, chips,
   filtersFor, isFresh, needsScanRefresh, parseIST, recentQuotes, istDay, sessionTriggers, volumeSession, buildSources, rowData, filterRows, sortRows, csvContent,
-} from './model.js?v=volume1';
+} from './model.js?v=volume2';
 import { icon } from './icons.js';
 
 const $ = id => document.getElementById(id);
@@ -131,13 +131,14 @@ function summary() {
   }
   if (tab === 'volume') {
     const v = volumeToday, hits = v.hits;
-    const checked = v.checked_at ? 'Scan '+esc(v.checked_at)+' IST · '+format.format(v.checked)+'/'+format.format(v.total)+' checked' : 'Waiting for today’s scan';
+    const checked = v.checked_at ? 'Scan '+esc(v.checked_at)+' IST · '+format.format(v.checked)+'/'+format.format(v.total)+' screened' : 'Waiting for today’s scan';
     const count = side => hits.filter(r => r.range_side === side).length;
     $('summary').innerHTML = `<div class="volume-info">
       <div class="volume-line"><strong>1% of issued shares</strong>
+        <span class="sky">${hits.filter(r=>r.bulk_complete && r.bulk_days===0).length} NEW</span>
         <span class="green">${count('High')} high breaks</span><span class="red">${count('Low')} low breaks</span>
         <span class="vol-time">${checked}</span></div>
-      <p>NSE stocks above ₹1,000 Cr with a bulk deal in the prior 7 sessions. Times mark the first completed minute (IST). A dash means no confirmed break yet.</p>
+      <p>NSE stocks above ₹1,000 Cr. NEW means no bulk deal in the prior 7 sessions. Times mark completed candles (IST). Signals may appear later during batch checks.</p>
       </div>`;
     return;
   }
@@ -163,7 +164,7 @@ function header() {
   const light = document.documentElement.dataset.theme === 'light';
   const fresh = isFresh(feed);
   const volumeAge = Date.now() - Date.parse(volumeToday.day+'T'+volumeToday.checked_at+'+05:30');
-  const volumeFresh = volumeToday.checked > 0 && volumeAge >= 0 && volumeAge < 180000 &&
+  const volumeFresh = (volumeToday.minute_checks ?? volumeToday.checked) > 0 && volumeAge >= 0 && volumeAge < 180000 &&
     volumeToday.checked_at < '15:31:00';
   const feedText = tab==='volume' ? (volumeFresh?'1m candles':'Volume snapshot') : fresh?'Live quotes':'EOD snapshot';
   $('utilities').innerHTML = `<button class="feed ${(tab==='volume' ? volumeFresh : fresh) ? 'fresh':''}" data-do="feed" title="Quote source and update times"><i></i>${feedText}</button>
@@ -209,6 +210,7 @@ const options = {
   rv: ['RVOL',['low','RVOL < 1×'],...[1,2,3,5,10].map(n => [n,'RVOL ≥ '+n+'×'])],
   age: ['Pause age',...[1,2,3].map(n => [n,n+'D pause'])],
   days: ['Last 1Y',[180,'Last 6M'],[90,'Last 90D'],[30,'Last 30D']],
+  deals: ['NSE Bulk Deal',['new','NEW only'],['prior','With bulk deal']],
   volView: ['All 1% hits',['confirmed','Confirmed breaks'],['High','High breaks'],['Low','Low breaks'],['pending','Awaiting break'],['short','First 3 breaks by 10:30']],
   source: ['All triggers',['Red Pause','Red Pause'],['Upper Circuit','Upper Circuit']],
   direction: ['Any change',['up','Gainers'],['down','Losers']],
@@ -222,7 +224,7 @@ function select(name, extra='') {
     `<option value="${v}" ${value===String(v)?'selected':''}>${text}</option>`).join('')}</select></label>`;
 }
 function quickFilters() {
-  if (key==='volume') return ['volView','cap','index'];
+  if (key==='volume') return ['volView','deals','cap','index'];
   const list = key==='ipo' ? ['days'] : ['index'];
   if (key==='red' || key==='trig') list.push('age');
   if (key==='live') list.push('source','age');
@@ -276,7 +278,11 @@ function valueCell(r,k,i) {
   if (k==='volume_pct') return decimal.format(v)+'%';
   if (k==='issue_size') return format.format(v);
   if (k==='range_side') return `<b class="${v==='High'?'green':'red'}">${esc(v)}</b>`;
-  if (k==='last_bulk') return shortDate(v).slice(0,6);
+  if (k==='last_bulk') {
+    if (v==='NEW') return '<span class="new-bulk" title="No NSE bulk deal in the previous 7 trading sessions">NEW</span>';
+    if (v==='Unavailable') return '<span class="muted" title="Incomplete bulk deal history">Unavailable</span>';
+    return `<span title="${esc(shortDate(v))}">${esc(shortDate(v).slice(0,6))}</span>`;
+  }
   if (k==='price') {
     const last = lastPrices.get(r.symbol);
     const tick = r.quoted && last && last!==v ? (v > last?'tick-up':'tick-down') : '';
@@ -393,11 +399,13 @@ function showFeed() {
     <dt>Daily target</dt><dd>By 9 PM IST on trading days</dd>
     <dt>IPO tracker</dt><dd>${shortDate(ipo.trade_date)}</dd>
     <dt>1% volume scan</dt><dd>${esc(volumeToday.checked_at || 'Waiting')} · IST</dd>
+    <dt>Volume coverage</dt><dd>${format.format(volumeToday.checked || 0)} screened · ${format.format(volumeToday.minute_checks || 0)} candle checks</dd>
     <dt>Quote feed</dt><dd>${useApi?'Server API':'Static snapshot'}</dd>
     <dt>Source</dt><dd>${esc(source)}</dd>
     <dt>Last quote update</dt><dd>${esc(feed.updated_ist || 'Unavailable')}</dd>
     <dt>Quoted symbols</dt><dd>${feed.quoted_count || 0} / ${feed.total_watched || 0}</dd>
     </dl><p>${isFresh(feed)?'A green dot identifies a quote from the active feed. Live Triggers keeps the first recorded quote and the verified breakout minute.':'Quotes are inactive or expired. Scans show closing prices. Today’s triggers remain in the list without a live price.'}</p>
+    <p>1% Volume uses TradingView batch volumes to prioritise stocks. The batch can be delayed by 15 minutes. Only completed Upstox candles confirm a crossing. The timestamp marks the first crossing minute’s close, even if the alert appears later.</p>
     <p>Market data comes from the cached NSE daily files. The screener covers stocks above ₹${format.format(scan.min_mcap_cr || 1000)} Cr with available prices. The cards chart daily counts for this group over the last 30 trading sessions.</p>
     <p>RVOL compares volume with up to 100 previous sessions. Shorter histories use available averages. Charts show unadjusted cached closes. Data can be delayed.</p>`);
 }

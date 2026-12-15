@@ -374,3 +374,8 @@ dialog::backdrop{background:#03050cb3;backdrop-filter:blur(4px)}
   .volume-line strong,.vol-time{width:100%}
   .c-volume_at{padding-inline:8px}
 }
+.new-bulk{display:inline-block;font-size:.7rem;letter-spacing:.045em;font-weight:700;color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,transparent);border-radius:5px;padding:3px 8px}
+@media(max-width:700px){
+  .c-last_bulk{padding-inline:8px}
+  .c-last_bulk button{font-size:.7rem}
+}

@@ -17,7 +17,7 @@ export const defaults = {
 export const fields = {
   volume_at: '1% time (IST)', volume_price: 'Price at 1%', volume_pct: 'Shares traded %',
   range_at: 'Break time', range_side: 'Break', range_price: 'Break close',
-  bulk_days: 'Bulk days', last_bulk: 'Last deal', issue_size: 'Issued shares',
+  bulk_days: 'Bulk days', last_bulk: 'NSE Bulk Deal', issue_size: 'Issued shares',
   symbol: 'Stock', price: 'Price', change: 'Change %', trend: 'Trend (20D)', volume: 'Volume',
   rvol: 'RVOL', mcap_cr: 'Market Cap (Cr)', turnover_cr: 'Turnover (Cr)', streak: 'Streak',
   open: 'Open', high: 'High', low: 'Low', pause_age: 'Pause', entry_above: 'Entry', sl_below: 'Stop loss',
@@ -35,6 +35,7 @@ export const fieldHelp = {
   volume_price: 'Close of the first 1% minute',
   volume_pct: 'Cumulative volume as a percentage of issued shares at the first crossing',
   range_at: 'First minute close beyond the running day high or low, at or after 1% (IST)',
+  last_bulk: 'Latest NSE bulk deal in the prior 7 trading sessions. NEW means no deal was reported in those sessions.',
   bulk_days: 'Distinct NSE bulk deal dates in the preceding seven sessions',
   price: 'End-of-day close, or latest price for a quoted stock when the feed is active',
   change: 'Price change from the previous close',
@@ -55,7 +56,7 @@ export const fieldHelp = {
   turnover_cr: 'Closing price × volume, in ₹ crore',
 };
 export const baseColumns = {
-  volume: 'symbol volume_at volume_price volume_pct range_side range_at last_bulk mcap_cr',
+  volume: 'symbol volume_at last_bulk volume_price volume_pct range_side range_at mcap_cr',
   all: 'symbol price change trend volume rvol mcap_cr',
   saved: 'symbol price change trend volume rvol mcap_cr',
   red: 'symbol price change trend pause_age rvol streak status distance',
@@ -195,7 +196,12 @@ export function volumeSession(day, ...snapshots) {
     for (const event of snap.hits) {
       if (!event?.symbol || !/^\d{2}:\d{2}$/.test(event.volume_at)) continue;
       const old = hits.get(event.symbol);
-      const first = !old || event.volume_at < old.volume_at ? event : old;
+      const first = {...(!old || event.volume_at < old.volume_at ? event : old)};
+      if (event.bulk_complete || (event.last_bulk && !first.bulk_complete)) {
+        first.bulk_complete = event.bulk_complete;
+        first.last_bulk = event.last_bulk;
+        first.bulk_days = event.bulk_days;
+      }
       const br = !old?.range_at || (event.range_at && event.range_at < old.range_at) ? event : old;
       hits.set(event.symbol, br.range_at ? {...first, range_at:br.range_at, range_side:br.range_side,
         range_price:br.range_price} : first);
@@ -206,10 +212,13 @@ export function volumeSession(day, ...snapshots) {
 
 function volumeRows(snapshot) {
   if (!snapshot) return [];
-  const early = snapshot.hits.filter(r=>r.last_bulk===snapshot.as_of && r.range_at && r.range_at<='10:30')
+  const early = snapshot.hits.filter(r=>r.last_bulk && r.last_bulk===snapshot.as_of && r.range_at && r.range_at<='10:30')
     .sort((a,b)=>a.range_at.localeCompare(b.range_at) || b.bulk_days-a.bulk_days || a.symbol.localeCompare(b.symbol))
     .slice(0,3);
-  return snapshot.hits.map(r=>({...r, recentBulk:r.last_bulk===snapshot.as_of, shortlist:early.includes(r)}));
+  return snapshot.hits.map(r=>({
+    ...r, recentBulk:!!r.last_bulk && r.last_bulk===snapshot.as_of, shortlist:early.includes(r),
+    last_bulk:r.last_bulk || (r.bulk_complete && r.bulk_days===0 ? 'NEW' : 'Unavailable'),
+  }));
 }
 
 export function buildSources(market, scan, ipo, feed, saved) {
@@ -298,6 +307,8 @@ export function filterRows(rows, f) {
     if (f.rv && !(r.rvol != null && (f.rv === 'low' ? r.rvol < 1 : r.rvol >= +f.rv))) return false;
     if (f.age && r.pause_age !== +f.age) return false;
     if (f.signal && !r.signals?.includes(f.signal)) return false;
+    if (f.deals==='new' && r.last_bulk!=='NEW') return false;
+    if (f.deals==='prior' && !(r.bulk_days > 0)) return false;
     if (f.volView==='short' && !r.shortlist) return false;
     if (f.volView==='confirmed' && !r.range_at) return false;
     if (f.volView==='pending' && r.range_at) return false;

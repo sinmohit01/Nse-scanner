@@ -128,7 +128,7 @@ def _volume_poller():
         try:
             if OPEN < minute <= CLOSE + 5 or (first and minute > CLOSE + 5):
                 latest = json.loads(LATEST_JSON.read_text(encoding="utf-8"))
-                sweep = volume_sweep(latest, now)
+                sweep = volume_sweep(latest, now, previous=_LIVE_PAYLOAD.get("volume_scan"))
                 if sweep:
                     with _STATE_LOCK:
                         _LIVE_PAYLOAD["volume_scan"] = merge_volume(

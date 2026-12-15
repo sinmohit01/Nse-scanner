@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import live_server
 from breakout_candles import IST, session_minutes
-from volume_scan import first_volume, make_watch, merge_volume, volume_sweep
+from volume_scan import candle_queue, first_volume, make_watch, merge_volume, volume_sweep
 
 START = datetime(2026, 12, 15, 9, 15, tzinfo=IST)
 DAY = '2026-12-15'
@@ -19,7 +19,7 @@ def bar(i, vol, close=100, hi=101, lo=99):
 class VolumeTests(unittest.TestCase):
     def test_watch_uses_seven_market_days_and_exact_issue_size(self):
         dates = ['2026-12-' + str(d).zfill(2) for d in [3, 4, 7, 8, 9, 10, 11, 14]]
-        history = {d: [] for d in dates}
+        history = {d: ['OTHER'] for d in dates}
         history[dates[0]] = ['OLD']
         history[dates[1]] = ['TEST', 'TEST']
         history[dates[-1]] = ['TEST', 'SMALL']
@@ -28,11 +28,37 @@ class VolumeTests(unittest.TestCase):
         caps = [{'Trade Date':'14 DEC 2026','Market Cap(Rs.)':str(10**10 + int(s!='SMALL')),
                  'Series':'EQ','Symbol':s,'Issue Size':'10,001'} for s in symbols]
         prices = [dict(TradDt=dates[-1], TckrSymb=s, ISIN=STOCK['isin'], SctySrs='EQ') for s in symbols]
-        stock, = make_watch(dates, history, caps, prices)['stocks']
-        self.assertEqual((stock['symbol'],stock['issue_size'],stock['bulk_days']), ('TEST',10001,2))
+        rows = {r['symbol']: r for r in make_watch(dates, history, caps, prices)['stocks']}
+        self.assertEqual(set(rows), {'OLD', 'TEST', 'TODAY'})
+        self.assertEqual((rows['TEST']['issue_size'], rows['TEST']['bulk_days']), (10001, 2))
+        self.assertEqual(rows['TEST']['last_bulk'], dates[-1])
+        self.assertIsNone(rows['OLD']['last_bulk'])
+        self.assertTrue(rows['OLD']['bulk_complete'])
+        self.assertIsNone(rows['TODAY']['last_bulk'])
         del history[dates[2]]
-        with self.assertRaises(ValueError):
-            make_watch(dates, history, caps, prices)
+        incomplete = make_watch(dates, history, caps, prices)['stocks']
+        self.assertEqual(len(incomplete), 3)
+        self.assertFalse(any(r['bulk_complete'] for r in incomplete))
+
+    def test_new_stocks_and_batch_fallback(self):
+        stocks = [dict(STOCK, symbol=s, isin=s, last_bulk=None, bulk_days=0, bulk_complete=True)
+                  for s in 'ABCDEFGHIJ']
+        snap = dict(SCAN, volume_watch=dict(SCAN['volume_watch'], stocks=stocks))
+        now = START + timedelta(minutes=1)
+        volumes = {s['symbol']: 0 for s in stocks}
+        volumes.update(I=1000, J=1200)
+        sweep = volume_sweep(snap, now, lambda isin: [bar(0, 101 if isin == 'J' else 50)],
+                             batch=lambda *_: volumes, limit=4)
+        hit, = sweep['hits']
+        self.assertEqual((hit['symbol'],hit['volume_at'],hit['last_bulk']), ('J','09:16',None))
+        # A quote alone cannot generate an event. The candle has to confirm it.
+        previous = {}
+        seen = set()
+        for _ in range(3):
+            queue = candle_queue(stocks, {}, previous, 4)
+            seen.update(s['symbol'] for s in queue)
+            previous['cursor'] = queue[-1]['symbol']
+        self.assertEqual(seen, set(volumes))
 
     def test_round_up_replay_and_later_break_after_wick(self):
         rows = [bar(0,100), bar(1,1,hi=103), bar(2,10,102,103), bar(3,5,104,104)]
