@@ -1,4 +1,4 @@
-"""AMX 1% volume scan. Session times refer to the END of completed IST bars."""
+"""AMX 1% and 10% volume scan. Session times refer to the END of completed IST bars."""
 
 import csv
 from functools import lru_cache
@@ -94,9 +94,14 @@ def first_volume(stock, bars):
                 event = {k: v for k, v in stock.items() if k != 'isin'}
                 event.update(volume_at=clock, volume_price=close, volume=total,
                              volume_pct=round(100 * total / stock['issue_size'], 4))
-            if high is not None and (close > high or close < low):
+            # The 10% test is cumulative and independent of the price range.
+            if 'ten_at' not in event and total * 10 >= stock['issue_size']:
+                event.update(ten_at=clock, ten_price=close, ten_volume=total,
+                             ten_pct=round(100 * total / stock['issue_size'], 4))
+            if 'range_at' not in event and high is not None and (close > high or close < low):
                 event.update(range_at=clock, range_side='High' if close > high else 'Low',
                              range_price=close)
+            if 'ten_at' in event and 'range_at' in event:
                 break
         high = max(high or hi, hi)
         low = min(low or lo, lo)
@@ -122,6 +127,9 @@ def merge_volume(day, *snapshots):
                     if key in event:
                         result[key] = event[key]
             for hit in (old, event):
+                if hit.get('ten_at', '99:99') < result.get('ten_at', '99:99'):
+                    for key in ('ten_at', 'ten_price', 'ten_volume', 'ten_pct'):
+                        result[key] = hit[key]
                 if hit.get('range_at', '99:99') < result.get('range_at', '99:99'):
                     for key in ('range_at', 'range_price', 'range_side'):
                         result[key] = hit[key]
@@ -161,7 +169,8 @@ def batch_volumes(stocks, day):
 def candle_queue(stocks, volumes, previous, limit):
     """Prioritise near-crossings. Always reserve capacity for the wider market."""
     locked = {e['symbol']: e for e in previous.get('hits', [])}
-    eligible = [s for s in stocks if s.get('isin') and not locked.get(s['symbol'], {}).get('range_at')]
+    complete = {sym for sym, hit in locked.items() if hit.get('range_at') and hit.get('ten_at')}
+    eligible = [s for s in stocks if s.get('isin') and s['symbol'] not in complete]
     if len(eligible) <= limit:
         return eligible
     cursor = previous.get('cursor', '')
@@ -172,7 +181,9 @@ def candle_queue(stocks, volumes, previous, limit):
         return eligible[:limit]
     def ratio(stock):
         return 100 * volumes.get(stock['symbol'], 0) / stock['issue_size']
-    urgent = [s for s in eligible if ratio(s) >= 1 and s['symbol'] not in locked]
+    urgent = [s for s in eligible if
+              (ratio(s) >= 10 and not locked.get(s['symbol'], {}).get('ten_at'))
+              or (ratio(s) >= 1 and s['symbol'] not in locked)]
     hot = [s for s in eligible if s['symbol'] not in volumes or s['symbol'] in locked or ratio(s) >= .8]
     hot.sort(key=lambda s: (s['symbol'] <= hot_cursor, s['symbol']))
     # Deduplicate without weighting repeated deals or changing symbol order.

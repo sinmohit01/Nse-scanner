@@ -169,3 +169,23 @@ test('NSE Bulk Deal retains dates and distinguishes NEW from incomplete history'
   assert.match(csv,/NSE Bulk Deal/);
   assert.match(csv,/"B","NEW"/);
 });
+
+test('combined tab requires both thresholds and preserves independent times across reloads', () => {
+  const day='2026-12-15';
+  const one={symbol:'A',volume_at:'09:20',volume_price:91,bulk_complete:true,bulk_days:0};
+  const ten={...one,ten_at:'10:10',ten_price:101,ten_volume:10001,ten_pct:10.01};
+  const only={...one,symbol:'B',range_at:'09:22'};
+  const same={...ten,symbol:'C',ten_at:'09:20',last_bulk:'2026-12-11',bulk_days:1};
+  const snapshot=volumeSession(day,{day,hits:[one,only]},{day,hits:[ten,same]},
+    {day,hits:[{...ten,ten_at:'10:12',ten_price:102}]},{day,hits:[one]});
+  const lists=buildSources({},{},{},{volume_scan:snapshot},new Set()).lists;
+  assert.equal(lists.volume.length,3);
+  assert.deepEqual(lists.both.map(r=>r.symbol),['A','C']);
+  assert.equal(lists.both[0].last_bulk,'NEW');
+  assert.equal(lists.both[0].ten_at,'10:10');
+  const context={stockMap:new Map(),dates:[],date:day,feed:{quotes:{A:{ltp:120}}}};
+  assert.equal(rowData(lists.both[0],'both',context).price,101);
+  assert.equal(rowData(lists.both[0],'volume',context).price,91);
+  assert.match(csvContent(lists.both,['symbol','volume_at','ten_at'],day),/"A","09:20","10:10"/);
+  assert.equal(volumeSession('2026-12-16',snapshot).hits.length,0);
+});

@@ -379,3 +379,10 @@ dialog::backdrop{background:#03050cb3;backdrop-filter:blur(4px)}
   .c-last_bulk{padding-inline:8px}
   .c-last_bulk button{font-size:.7rem}
 }
+.volume-link,.ten-clock{color:var(--gold);background:color-mix(in srgb,var(--gold) 11%,transparent);padding:4px 9px;border-radius:6px}
+.volume-names{display:block;margin-top:9px;color:var(--accent);font-weight:570;overflow-wrap:anywhere}
+.volume-link:hover,.volume-names:hover{text-decoration:underline}
+@media(max-width:520px){
+  .c-ten_at,.c-volume_at{padding-inline:5px}
+  .c-ten_at button,.c-volume_at button{font-size:.68rem}
+}

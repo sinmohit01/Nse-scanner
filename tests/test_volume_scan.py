@@ -90,3 +90,36 @@ class VolumeTests(unittest.TestCase):
         with patch.object(live_server,'_LIVE_PAYLOAD',{'volume_scan':snap}), patch.object(live_server,'save_snapshot'):
             live_server._publish({'quotes':{}},{'trigger_date':DAY})
             self.assertEqual(live_server._LIVE_PAYLOAD['volume_scan'],snap)
+
+    def test_ten_percent_after_break_and_without_break(self):
+        rows = [bar(0, 101), bar(1, 100, 102, 103), bar(2, 799, 104, 105), bar(3, 1), bar(4, 250)]
+        def replay(data):
+            return first_volume(STOCK, session_minutes(data, START+timedelta(minutes=5)))
+        first = replay(rows[:3])
+        self.assertNotIn('ten_at', first)  # 1000 shares is short of 10% of 10001.
+        self.assertEqual(candle_queue([STOCK], {}, {'hits':[first]}, 1), [STOCK])
+        hit = replay(rows)
+        self.assertEqual((hit['volume_at'], hit['range_at'], hit['ten_at']), ('09:16','09:17','09:19'))
+        self.assertEqual((hit['ten_price'], hit['ten_volume']), (100,1001))
+        self.assertEqual(candle_queue([STOCK], {}, {'hits':[hit]}, 1), [])
+        single = replay([bar(0, 1001)])
+        self.assertEqual(single['ten_at'], single['volume_at'])
+        self.assertNotIn('range_at', single)
+        self.assertEqual(candle_queue([STOCK], {}, {'hits':[single]}, 1), [STOCK])
+        exact = first_volume(dict(STOCK,issue_size=10000),session_minutes(rows,START+timedelta(minutes=3)))
+        self.assertEqual(exact['ten_at'], '09:18')
+
+    def test_ten_time_survives_merge_and_resets_on_next_session(self):
+        hit = dict(symbol='TEST', volume_at='09:16', volume_price=100)
+        both = dict(hit, ten_at='09:45', ten_price=104, ten_volume=1020, ten_pct=10.2)
+        later = dict(both, ten_at='09:55',ten_price=105)
+        for sequence in ((hit,both,later),(later,both,hit)):
+            snapshot=merge_volume(DAY, *(dict(day=DAY,hits=[row]) for row in sequence))
+            self.assertEqual(snapshot['hits'], [both])
+            self.assertEqual(merge_volume('2026-12-16',snapshot)['hits'], [])
+
+    def test_queue_prioritises_10_percent_after_price_break(self):
+        universe = [dict(STOCK,symbol=s) for s in 'ABCDEFGH']
+        prev = {'hits':[dict(symbol='H',range_at='09:24',volume_at='09:22')]}
+        queue = candle_queue(universe, {'H':1001}, prev, 4)
+        self.assertEqual(queue[0]['symbol'],'H')

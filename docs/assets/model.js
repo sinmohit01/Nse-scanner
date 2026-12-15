@@ -1,5 +1,5 @@
 export const mainTabs = {
-  all: 'All Stocks', volume: '1% Volume', red: 'Red Pause', pos: 'Green RVOL', w52: '52W High',
+  all: 'All Stocks', volume: '1% Volume', both: '1% + 10%', red: 'Red Pause', pos: 'Green RVOL', w52: '52W High',
   trig: 'Breakouts', uc: 'Upper Circuit', live: 'Live Triggers',
 };
 export const sections = { screener: 'Stock Screener', bulk: 'Bulk Deals', ipo: 'IPO Tracker', saved: 'Watchlist' };
@@ -10,11 +10,12 @@ export const metrics = {
   breakouts: ['20D Breakouts', 'zap', 'gold', 'Closed above the highest high of the previous 20 sessions'],
 };
 export const defaults = {
-  volume: 'volume_at', all: 'mcap_cr', saved: 'mcap_cr', red: 'streak', pos: 'rvol', w52: 'distance',
+  volume: 'volume_at', both: 'ten_at', all: 'mcap_cr', saved: 'mcap_cr', red: 'streak', pos: 'rvol', w52: 'distance',
   trig: 'change', uc: 'change', live: 'breakout_at', bulk: 'total_cr', smart: 'net_buy_cr', ipo: 'listing_date',
 };
 
 export const fields = {
+  ten_at: '10% time (IST)', ten_price: 'Price at 10%', ten_pct: 'Volume at 10% (%)', ten_volume: 'Shares at 10%',
   volume_at: '1% time (IST)', volume_price: 'Price at 1%', volume_pct: 'Shares traded %',
   range_at: 'Break time', range_side: 'Break', range_price: 'Break close',
   bulk_days: 'Bulk days', last_bulk: 'NSE Bulk Deal', issue_size: 'Issued shares',
@@ -31,6 +32,10 @@ export const fields = {
   post_ipo_high: 'IPO high', ipoDistance: 'From IPO high', total_sub: 'Subscription',
 };
 export const fieldHelp = {
+  ten_at: 'End of the first completed minute when cumulative volume reached 10% of issued shares',
+  ten_price: 'Close of the 10% crossing minute',
+  ten_pct: 'Cumulative traded volume as a percentage of issued shares at the 10% crossing',
+  ten_volume: 'Total shares traded since 09:15 at the end of the 10% crossing minute',
   volume_at: 'End of the first completed minute with at least 1% of issued shares traded, from 09:15 IST',
   volume_price: 'Close of the first 1% minute',
   volume_pct: 'Cumulative volume as a percentage of issued shares at the first crossing',
@@ -56,7 +61,8 @@ export const fieldHelp = {
   turnover_cr: 'Closing price × volume, in ₹ crore',
 };
 export const baseColumns = {
-  volume: 'symbol volume_at last_bulk volume_price volume_pct range_side range_at mcap_cr',
+  both: 'symbol volume_at ten_at last_bulk volume_price ten_price range_side range_at mcap_cr',
+  volume: 'symbol volume_at last_bulk ten_at volume_price volume_pct range_side range_at mcap_cr',
   all: 'symbol price change trend volume rvol mcap_cr',
   saved: 'symbol price change trend volume rvol mcap_cr',
   red: 'symbol price change trend pause_age rvol streak status distance',
@@ -70,7 +76,8 @@ export const baseColumns = {
   ipo: 'symbol listing_date price change qib_sub gain ipoDistance rvol',
 };
 const optional = {
-  volume: 'bulk_days range_price issue_size trend',
+  both: 'ten_pct ten_volume volume_pct bulk_days range_price issue_size trend',
+  volume: 'ten_price ten_pct ten_volume bulk_days range_price issue_size trend',
   all: 'streak turnover_cr open high low',
   saved: 'streak turnover_cr open high low',
   red: 'entry_above sl_below sl_pct peak_rvol mcap_cr turnover_cr w52_high',
@@ -103,7 +110,7 @@ export const chips = {
 };
 
 export const filtersFor = {
-  volume: ['recentBulk','multipleBulk'], all: ['streak'], saved: ['streak'], red: ['streak','near','tight','focus','peak','triggered'],
+  both: ['recentBulk','multipleBulk'], volume: ['recentBulk','multipleBulk'], all: ['streak'], saved: ['streak'], red: ['streak','near','tight','focus','peak','triggered'],
   live: ['streak','near','tight'], pos: ['streak','near'], w52: ['streak'], trig: ['streak','near'],
   uc: ['streak','near','triggered'], bulk: ['repeat','streak','near'], smart: ['repeat','institutional','near'],
   ipo: ['ipoHigh','above','qib','positive','streak'],
@@ -202,6 +209,11 @@ export function volumeSession(day, ...snapshots) {
         first.last_bulk = event.last_bulk;
         first.bulk_days = event.bulk_days;
       }
+      // Candle sweeps may fill the 10% and range times in either order.
+      const ten = [old,event].filter(r => r?.ten_at && r.ten_at >= first.volume_at)
+        .sort((a,b)=>a.ten_at.localeCompare(b.ten_at))[0];
+      if (ten) Object.assign(first, {ten_at:ten.ten_at, ten_price:ten.ten_price,
+        ten_volume:ten.ten_volume, ten_pct:ten.ten_pct});
       const br = !old?.range_at || (event.range_at && event.range_at < old.range_at) ? event : old;
       hits.set(event.symbol, br.range_at ? {...first, range_at:br.range_at, range_side:br.range_side,
         range_price:br.range_price} : first);
@@ -235,8 +247,10 @@ export function buildSources(market, scan, ipo, feed, saved) {
   ];
   const days = scan.bulk_deal_days?.length ? scan.bulk_deal_days :
     [{label: scan.bulk_deals_all?.[0]?.date || 'Latest', deals: scan.bulk_deals_all || []}];
+  const volume = volumeRows(feed.volume_scan);
   const lists = {
-    volume: volumeRows(feed.volume_scan), all: stocks, red: (scan.red_pause || []).map(r=>({...r,hit:redHits.get(r.symbol)})), pos: scan.positive_green || [], w52: scan.w52_breakouts || [],
+    volume, both: volume.filter(r=>r.volume_at && r.ten_at && r.ten_at >= r.volume_at),
+    all: stocks, red: (scan.red_pause || []).map(r=>({...r,hit:redHits.get(r.symbol)})), pos: scan.positive_green || [], w52: scan.w52_breakouts || [],
     trig: scan.triggered_today || [], uc: (scan.upper_circuit || []).map(r=>({...r,hit:ucHits.get(r.symbol)})), live: triggers,
     ipo: ipo.ipos || [], smart: scan.bulk_deals || [], ...Object.fromEntries(days.map((d,i) => ['day'+i,d.deals])),
   };
@@ -261,11 +275,11 @@ export function rowData(row, key, context) {
   const last = points.at(-1);
   const prev = points.at(-2);
   const q = feed.quotes?.[row.symbol] || {};
-  const quote = key !== 'volume' && q.ltp > 0 ? q : null;
+  const quote = key !== 'volume' && key !== 'both' && q.ltp > 0 ? q : null;
   const close = row.close ?? row.today_close;
   const live = key === 'live';
   const hit = live ? row : row.hit;
-  const price = key === 'volume' ? row.volume_price : quote?.ltp ?? (live ? null : row.ltp ?? close);
+  const price = key === 'both' ? row.ten_price : key === 'volume' ? row.volume_price : quote?.ltp ?? (live ? null : row.ltp ?? close);
   const daily = prev && last[0] === date && prev[1] > 0 && close > 0 ? (close/prev[1]-1)*100 : null;
   const change = quote?.chg_pct ?? (live ? null : row.chg_pct ?? daily);
   const base = row.issue_price > 0 ? row.issue_price : row.listing_close;
