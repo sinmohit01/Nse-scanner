@@ -262,6 +262,14 @@
     "qib_sub": 8.25,
     "total_sub": 4.92
   },
+  "MEHTAHITEC|2026-12-15": {
+    "qib_sub": 65.14,
+    "total_sub": 82.45
+  },
+  "MILEGEARS|2026-12-15": {
+    "qib_sub": 2.72,
+    "total_sub": 1.0
+  },
   "MILKYMIST|2026-08-18": {
     "issue_price": 140.0,
     "qib_sub": 155.83,
@@ -421,6 +429,10 @@
     "issue_price": 700.0,
     "qib_sub": 293.56,
     "total_sub": 135.9
+  },
+  "TRAVELPLUS|2026-12-11": {
+    "qib_sub": 1.42,
+    "total_sub": 0.93
   },
   "TURTLEMINT|2026-06-29": {
     "issue_price": 152.0,
