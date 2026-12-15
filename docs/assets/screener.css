@@ -361,3 +361,16 @@ dialog::backdrop{background:#03050cb3;backdrop-filter:blur(4px)}
   .card .spark{width:36%}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.volume-info{grid-column:1/-1;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.volume-line{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-weight:560}
+.volume-line strong{font-size:1rem}
+.volume-info p,.vol-time{font-size:.79rem;color:var(--sub);font-weight:450}
+.volume-info p{margin-top:7px;line-height:1.6}
+.vol-time{margin-left:auto}
+.volume-clock{color:var(--accent);background:var(--selected);padding:5px 9px;border-radius:6px;font-weight:620}
+@media(max-width:700px){
+  .volume-info{padding:12px 14px}
+  .volume-line strong,.vol-time{width:100%}
+  .c-volume_at{padding-inline:8px}
+}

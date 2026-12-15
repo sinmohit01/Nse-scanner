@@ -1,7 +1,7 @@
 import {
   mainTabs, sections, metrics, defaults, fields, fieldHelp, baseColumns, columnOptions, chips,
-  filtersFor, isFresh, needsScanRefresh, parseIST, recentQuotes, istDay, sessionTriggers, buildSources, rowData, filterRows, sortRows, csvContent,
-} from './model.js';
+  filtersFor, isFresh, needsScanRefresh, parseIST, recentQuotes, istDay, sessionTriggers, volumeSession, buildSources, rowData, filterRows, sortRows, csvContent,
+} from './model.js?v=volume1';
 import { icon } from './icons.js';
 
 const $ = id => document.getElementById(id);
@@ -27,6 +27,8 @@ const navIcons = { screener: 'grid', bulk:'layers', ipo:'rocket', saved:'star' }
 const saved = new Set(read('amx_watchlist', []));
 const triggerKey = 'amx_daily_triggers';
 let historyToday = sessionTriggers(istDay(), read(triggerKey, null));
+const volumeKey = 'amx_volume_session';
+let volumeToday = volumeSession(istDay(), read(volumeKey, null));
 let sound = false, nextScanCheck = 0;
 let textSize = +read('nse_portal_font', 1);
 let compact = read('amx_compact', false);
@@ -127,6 +129,18 @@ function summary() {
     }).join('');
     return;
   }
+  if (tab === 'volume') {
+    const v = volumeToday, hits = v.hits;
+    const checked = v.checked_at ? 'Scan '+esc(v.checked_at)+' IST · '+format.format(v.checked)+'/'+format.format(v.total)+' checked' : 'Waiting for today’s scan';
+    const count = side => hits.filter(r => r.range_side === side).length;
+    $('summary').innerHTML = `<div class="volume-info">
+      <div class="volume-line"><strong>1% of issued shares</strong>
+        <span class="green">${count('High')} high breaks</span><span class="red">${count('Low')} low breaks</span>
+        <span class="vol-time">${checked}</span></div>
+      <p>NSE stocks above ₹1,000 Cr with a bulk deal in the prior 7 sessions. Times mark the first completed minute (IST). A dash means no confirmed break yet.</p>
+      </div>`;
+    return;
+  }
   const notes = {
     red: 'One to three sessions after a red candle with elevated volume. Track the distance to entry or show entry and stop levels in Columns.',
     pos: 'Stocks that closed above their open and previous close on higher than average volume.',
@@ -148,7 +162,11 @@ function header() {
     `<a href="#${id === 'screener' ? 'all' : id}" ${group === id ? 'aria-current="page"' : ''}>${icon(navIcons[id],17)}${id === 'screener' ? 'Screener' : label}${id==='saved' && saved.size ? `<small>${saved.size}</small>` : ''}</a>`).join('');
   const light = document.documentElement.dataset.theme === 'light';
   const fresh = isFresh(feed);
-  $('utilities').innerHTML = `<button class="feed ${fresh ? 'fresh':''}" data-do="feed" title="Quote source and update times"><i></i>${fresh ? 'Live quotes' : 'EOD snapshot'}</button>
+  const volumeAge = Date.now() - Date.parse(volumeToday.day+'T'+volumeToday.checked_at+'+05:30');
+  const volumeFresh = volumeToday.checked > 0 && volumeAge >= 0 && volumeAge < 180000 &&
+    volumeToday.checked_at < '15:31:00';
+  const feedText = tab==='volume' ? (volumeFresh?'1m candles':'Volume snapshot') : fresh?'Live quotes':'EOD snapshot';
+  $('utilities').innerHTML = `<button class="feed ${(tab==='volume' ? volumeFresh : fresh) ? 'fresh':''}" data-do="feed" title="Quote source and update times"><i></i>${feedText}</button>
     <span class="sep"></span>
     ${btn('sound',sound?'Mute breakout alerts':'Enable breakout sound',sound?'sound':'mute','flat',true)}
     ${btn('theme','Switch to '+(light?'dark':'light')+' mode',light?'moon':'sun','flat',true)}
@@ -162,7 +180,7 @@ function header() {
   const hits = sources.lists.live;
   $('alerts').innerHTML = hits.length && tab !== 'live' ?
     `<a href="#live">${icon('zap')} ${hits.length} ${hits.length===1?'trigger':'triggers'} today · ${esc(hits.slice(0,5).map(t=>t.symbol).join(', '))} ${icon('right',16)}</a>` : '';
-  $('foot').innerHTML = `<span>NSE · ${fresh ? 'Live prices marked with a green dot' : 'End-of-day data'} · ${shortDate(date)}</span><button data-do="feed">${icon('info',15)} Data sources</button>`;
+  $('foot').innerHTML = `<span>NSE · ${tab==='volume' ? 'Upstox · Completed 1m candles' : fresh ? 'Live prices marked with a green dot' : 'End-of-day data'} · ${shortDate(date)}</span><button data-do="feed">${icon('info',15)} Data sources</button>`;
 }
 
 function tabs() {
@@ -191,6 +209,7 @@ const options = {
   rv: ['RVOL',['low','RVOL < 1×'],...[1,2,3,5,10].map(n => [n,'RVOL ≥ '+n+'×'])],
   age: ['Pause age',...[1,2,3].map(n => [n,n+'D pause'])],
   days: ['Last 1Y',[180,'Last 6M'],[90,'Last 90D'],[30,'Last 30D']],
+  volView: ['All 1% hits',['confirmed','Confirmed breaks'],['High','High breaks'],['Low','Low breaks'],['pending','Awaiting break'],['short','First 3 breaks by 10:30']],
   source: ['All triggers',['Red Pause','Red Pause'],['Upper Circuit','Upper Circuit']],
   direction: ['Any change',['up','Gainers'],['down','Losers']],
 };
@@ -203,6 +222,7 @@ function select(name, extra='') {
     `<option value="${v}" ${value===String(v)?'selected':''}>${text}</option>`).join('')}</select></label>`;
 }
 function quickFilters() {
+  if (key==='volume') return ['volView','cap','index'];
   const list = key==='ipo' ? ['days'] : ['index'];
   if (key==='red' || key==='trig') list.push('age');
   if (key==='live') list.push('source','age');
@@ -251,6 +271,12 @@ function valueCell(r,k,i) {
   if (k==='breakout_at' && r.range_mismatch) return '<span class="gold" title="The recorded entry differs from the first five-minute range">Range mismatch</span>';
   if (k==='breakout_at' && r.gap_excluded) return '<span class="gold">Gap above 5%</span>';
   if (v == null || v === '' || (k==='mcap_cr' && !v)) return '<span class="muted">—</span>';
+  if (k==='volume_at') return `<strong class="volume-clock">${esc(v)}</strong>`;
+  if (k==='volume_price' || k==='range_price') return money(v);
+  if (k==='volume_pct') return decimal.format(v)+'%';
+  if (k==='issue_size') return format.format(v);
+  if (k==='range_side') return `<b class="${v==='High'?'green':'red'}">${esc(v)}</b>`;
+  if (k==='last_bulk') return shortDate(v).slice(0,6);
   if (k==='price') {
     const last = lastPrices.get(r.symbol);
     const tick = r.quoted && last && last!==v ? (v > last?'tick-up':'tick-down') : '';
@@ -304,8 +330,9 @@ function table() {
   if (!count) {
     const empty = rows.length===0;
     const text = !empty ? 'No stocks match these filters' : key==='saved' ? 'Your watchlist is empty' :
+      key==='volume' ? (volumeToday.checked ? 'No 1% crossings recorded today' : 'Waiting for today’s completed candles') :
       key==='live' ? 'No triggers recorded today' : key==='smart' ? 'No qualifying Smart Money deals' : 'No stocks in this scan';
-    const action = !empty ? btn('reset','Reset filters') : key==='live' ? btn('refresh','Refresh quotes','refresh') :
+    const action = !empty ? btn('reset','Reset filters') : (key==='live' || key==='volume') ? btn('refresh','Refresh quotes','refresh') :
       key==='smart' ? '<button class="btn" data-day="day0">See all deals</button>' :
         '<a class="btn" href="#all">Browse all stocks</a>';
     $('empty').innerHTML = `${icon(key==='saved'?'star':key==='live'?'zap':'search',28)}<h3>${text}</h3>${action}`;
@@ -317,9 +344,9 @@ function table() {
 
 function render(fromPoll = false) {
   const fresh = isFresh(feed);
-  const currentFeed = {...historyToday, quotes:fresh ? feed.quotes : {}};
+  const currentFeed = {...historyToday, volume_scan:volumeToday, quotes:fresh ? feed.quotes : {}};
   sources = buildSources(market, scan, ipo, currentFeed, saved);
-  date = key==='live' ? historyToday.trigger_date : key==='ipo' ? ipo.trade_date : ['all','saved'].includes(key) ? market.trade_date || scan.trade_date :
+  date = key==='volume' ? volumeToday.day : key==='live' ? historyToday.trigger_date : key==='ipo' ? ipo.trade_date : ['all','saved'].includes(key) ? market.trade_date || scan.trade_date :
     key==='bulk' ? sources.days[Number(bulkDay.slice(3))]?.date || scan.trade_date : scan.trade_date;
   const context = {stockMap:sources.stockMap, dates:market.dates || [], date:key==='bulk'?scan.trade_date:date, feed:currentFeed};
   const list = sources.lists[tab==='bulk'?bulkDay:tab] || [];
@@ -343,11 +370,12 @@ const check = (name, label, checked, disabled=false) =>
   `<label class="checkbox"><input type="checkbox" name="${name}" ${checked?'checked':''} ${disabled?'disabled':''}>${esc(label)}</label>`;
 function showFilters() {
   const labels = {index:'Index',direction:'Price change',days:'Listing period',source:'Trigger type'};
-  const controls = [...quickFilters(),'direction'].map(name =>
+  const controls = (key==='volume' ? quickFilters() : [...quickFilters(),'direction']).map(name =>
     `<div class="field">${labels[name] || options[name][0]}${select(name)}</div>`).join('');
   const checks = filtersFor[key].map(name => check(name,chips[name][0],filters[name])).join('');
   const number = (name,label) => `<label class="field">${label} (₹)<input type="number" min="0" step="any" name="${name}" placeholder="Any" value="${esc(filters[name])}"></label>`;
   show('Filters',`<form id="filter-form"><div class="filter-grid">${controls}${number('min','Min price')}${number('max','Max price')}</div>
+    ${key==='volume'?'<p>First 3 uses previous-session bulk deals and the earliest confirmed breaks by 10:30 IST. Price filters use the 1% candle close.</p>':''}
     <h3>Quick filters</h3>${checks}
     ${tab==='all' ? `<h3>Market activity</h3><select name="signal" aria-label="Market activity"><option value="">All stocks</option>${Object.entries(metrics).map(([id,[title]])=>`<option value="${id}" ${id===filters.signal?'selected':''}>${title}</option>`).join('')}</select>` : ''}
     </form>`,'',btn('reset','Reset filters')+'<button form="filter-form" class="btn primary">Apply filters</button>');
@@ -364,6 +392,7 @@ function showFeed() {
     <dt>Scan updated</dt><dd>${esc(scan.updated_ist || 'Unavailable')}</dd>
     <dt>Daily target</dt><dd>By 9 PM IST on trading days</dd>
     <dt>IPO tracker</dt><dd>${shortDate(ipo.trade_date)}</dd>
+    <dt>1% volume scan</dt><dd>${esc(volumeToday.checked_at || 'Waiting')} · IST</dd>
     <dt>Quote feed</dt><dd>${useApi?'Server API':'Static snapshot'}</dd>
     <dt>Source</dt><dd>${esc(source)}</dd>
     <dt>Last quote update</dt><dd>${esc(feed.updated_ist || 'Unavailable')}</dd>
@@ -390,8 +419,8 @@ function openStock(r) {
   const more = key==='bulk' || key==='smart' ? '<div id="deals"></div>' : '';
   const tv = 'https://www.tradingview.com/chart/?symbol=NSE%3A'+encodeURIComponent(r.symbol);
   show(esc(r.symbol),`<div class="company">${esc(r.company_name)}<div>${esc(r.indices.join(' · '))}</div></div>
-    <div class="quote">${money(r.price)} ${valueCell(r,'change')}</div>
-    <span class="muted">${esc(r.quoted?feed.updated_ist:key==='live'?'Live quote unavailable':shortDate(r.snapshotDate || (key==='bulk'?scan.trade_date:date))+' · Close')}</span>${chart}
+    ${key==='volume' ? `<div class="quote">${money(r.volume_price)}</div><span class="muted">1% minute close · ${esc(r.volume_at)} IST · ${format.format(r.volume)} shares traded</span>${chart}` : `<div class="quote">${money(r.price)} ${valueCell(r,'change')}</div>
+    <span class="muted">${esc(r.quoted?feed.updated_ist:key==='live'?'Live quote unavailable':shortDate(r.snapshotDate || (key==='bulk'?scan.trade_date:date))+' · Close')}</span>${chart}`}
     <dl class="facts">${metrics.map(k=>`<dt>${fields[k]}</dt><dd>${valueCell(r,k)}</dd>`).join('')}</dl>${more}`,
     'drawer',`<span id="save-slot">${star(r.symbol)}</span><a class="btn primary" href="${tv}" target="_blank" rel="noopener">TradingView ${icon('external',16)}</a>`);
   if ($('chart')) drawChart();
@@ -633,7 +662,19 @@ async function getFeed() {
       if (live.quotes) { useApi=true; return live; }
     } catch { /* A static host only has the JSON file. */ }
   }
-  return getJSON('data/live_quotes.json?minute='+Math.floor(Date.now()/60000));
+  const snapshot = await getJSON('data/live_quotes.json?minute='+Math.floor(Date.now()/60000));
+  // Pages may publish minutes after a cross. Keep the static fallback if Render is asleep.
+  if (tab==='volume' && location.hostname==='sinmohit01.github.io') {
+    try {
+      const response = await fetch('https://nse-rvol-live-screener.onrender.com/api/live',
+        {cache:'no-store',signal:AbortSignal.timeout(3500)});
+      if (response.ok) {
+        const remote = await response.json();
+        snapshot.volume_scan = volumeSession(istDay(),snapshot.volume_scan,remote.volume_scan);
+      }
+    } catch { /* The last published session remains visible. */ }
+  }
+  return snapshot;
 }
 async function loadFile(label,file,field,prior,query) {
   try {
@@ -652,13 +693,19 @@ function receive(data) {
   const next = sessionTriggers(day, prior, data);
   const added = ['live_triggers','uc_live_triggers'].some(bucket =>
     next[bucket].some(hit=>hit.triggered_at && !prior[bucket].some(r=>r.symbol===hit.symbol)));
+  const nextVolume = volumeSession(day, volumeToday, data.volume_scan);
+  const volumeChanged = JSON.stringify(nextVolume) !== JSON.stringify(volumeToday);
+  if (volumeChanged) {
+    volumeToday = nextVolume;
+    save(volumeKey, volumeToday);
+  }
   const changed = JSON.stringify(next) !== JSON.stringify(historyToday);
   if (changed) {
     historyToday = next;
     save(triggerKey, next);
   }
   if (ready && active && added) chime();
-  return changed || before.updated_ist!==feed.updated_ist || before.quoted_count!==feed.quoted_count ||
+  return changed || volumeChanged || before.updated_ist!==feed.updated_ist || before.quoted_count!==feed.quoted_count ||
     Boolean(document.querySelector('.feed.fresh'))!==active;
 }
 async function refresh(manual=false, announced=null) {

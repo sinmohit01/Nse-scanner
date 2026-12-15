@@ -37,6 +37,7 @@ from nse_bulk_fetcher import (
 )
 from ohlcv_fetcher import YF_HEADERS, _build_ssl_context, load_cached_bars, read_nse_archive
 from run_daily_scan import build_red_pause_watchlist
+from volume_scan import prepare_watch
 from rvol_screener import MCAP_OHLCV_DIR, _rvol, fetch_mcap_universe, run_screener
 
 DOCS_DATA_DIR = config.BASE_DIR / "docs" / "data"
@@ -921,6 +922,11 @@ def build_web_bundle(sync_latest: bool = True, min_mcap_cr: float = 1000.0) -> P
 
     json_path = DOCS_DATA_DIR / "latest.json"
     previous = json.loads(json_path.read_text(encoding="utf-8")) if json_path.exists() else {}
+    try:
+        payload["volume_watch"] = prepare_watch(DOCS_DATA_DIR, payload["trade_date"])
+    except Exception as exc:
+        payload["volume_watch"] = {}
+        print(f"::warning::1% watchlist pending. Live scan will retry: {exc}")
     payload["trigger_isins"] = watchlist_isins(
         [r["symbol"] for r in red_pause_records + upper_circuit],
         [NSE_EQ_LIST_CACHE, NSE_SME_LIST_CACHE], previous.get("trigger_isins", {}), refresh=sync_latest,

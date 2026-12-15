@@ -1,5 +1,5 @@
 export const mainTabs = {
-  all: 'All Stocks', red: 'Red Pause', pos: 'Green RVOL', w52: '52W High',
+  all: 'All Stocks', volume: '1% Volume', red: 'Red Pause', pos: 'Green RVOL', w52: '52W High',
   trig: 'Breakouts', uc: 'Upper Circuit', live: 'Live Triggers',
 };
 export const sections = { screener: 'Stock Screener', bulk: 'Bulk Deals', ipo: 'IPO Tracker', saved: 'Watchlist' };
@@ -10,11 +10,14 @@ export const metrics = {
   breakouts: ['20D Breakouts', 'zap', 'gold', 'Closed above the highest high of the previous 20 sessions'],
 };
 export const defaults = {
-  all: 'mcap_cr', saved: 'mcap_cr', red: 'streak', pos: 'rvol', w52: 'distance',
+  volume: 'volume_at', all: 'mcap_cr', saved: 'mcap_cr', red: 'streak', pos: 'rvol', w52: 'distance',
   trig: 'change', uc: 'change', live: 'breakout_at', bulk: 'total_cr', smart: 'net_buy_cr', ipo: 'listing_date',
 };
 
 export const fields = {
+  volume_at: '1% time (IST)', volume_price: 'Price at 1%', volume_pct: 'Shares traded %',
+  range_at: 'Break time', range_side: 'Break', range_price: 'Break close',
+  bulk_days: 'Bulk days', last_bulk: 'Last deal', issue_size: 'Issued shares',
   symbol: 'Stock', price: 'Price', change: 'Change %', trend: 'Trend (20D)', volume: 'Volume',
   rvol: 'RVOL', mcap_cr: 'Market Cap (Cr)', turnover_cr: 'Turnover (Cr)', streak: 'Streak',
   open: 'Open', high: 'High', low: 'Low', pause_age: 'Pause', entry_above: 'Entry', sl_below: 'Stop loss',
@@ -28,6 +31,11 @@ export const fields = {
   post_ipo_high: 'IPO high', ipoDistance: 'From IPO high', total_sub: 'Subscription',
 };
 export const fieldHelp = {
+  volume_at: 'End of the first completed minute with at least 1% of issued shares traded, from 09:15 IST',
+  volume_price: 'Close of the first 1% minute',
+  volume_pct: 'Cumulative volume as a percentage of issued shares at the first crossing',
+  range_at: 'First minute close beyond the running day high or low, at or after 1% (IST)',
+  bulk_days: 'Distinct NSE bulk deal dates in the preceding seven sessions',
   price: 'End-of-day close, or latest price for a quoted stock when the feed is active',
   change: 'Price change from the previous close',
   trend: 'Closing prices over the last 20 trading sessions',
@@ -47,6 +55,7 @@ export const fieldHelp = {
   turnover_cr: 'Closing price × volume, in ₹ crore',
 };
 export const baseColumns = {
+  volume: 'symbol volume_at volume_price volume_pct range_side range_at last_bulk mcap_cr',
   all: 'symbol price change trend volume rvol mcap_cr',
   saved: 'symbol price change trend volume rvol mcap_cr',
   red: 'symbol price change trend pause_age rvol streak status distance',
@@ -60,6 +69,7 @@ export const baseColumns = {
   ipo: 'symbol listing_date price change qib_sub gain ipoDistance rvol',
 };
 const optional = {
+  volume: 'bulk_days range_price issue_size trend',
   all: 'streak turnover_cr open high low',
   saved: 'streak turnover_cr open high low',
   red: 'entry_above sl_below sl_pct peak_rvol mcap_cr turnover_cr w52_high',
@@ -75,6 +85,8 @@ const optional = {
 export const columnOptions = key => (baseColumns[key] + ' ' + optional[key]).split(' ');
 
 export const chips = {
+  recentBulk: ['Deal last session', r => r.recentBulk],
+  multipleBulk: ['Bulk deals on 2+ days', r => r.bulk_days >= 2],
   streak: ['Streak ≥ 3D', r => r.streak >= 3],
   near: ['Within 10% of 52W high', r => r.distance != null && r.distance >= -10],
   tight: ['SL < 5%', r => r.sl_pct != null && r.sl_pct < 5],
@@ -90,7 +102,7 @@ export const chips = {
 };
 
 export const filtersFor = {
-  all: ['streak'], saved: ['streak'], red: ['streak','near','tight','focus','peak','triggered'],
+  volume: ['recentBulk','multipleBulk'], all: ['streak'], saved: ['streak'], red: ['streak','near','tight','focus','peak','triggered'],
   live: ['streak','near','tight'], pos: ['streak','near'], w52: ['streak'], trig: ['streak','near'],
   uc: ['streak','near','triggered'], bulk: ['repeat','streak','near'], smart: ['repeat','institutional','near'],
   ipo: ['ipoHigh','above','qib','positive','streak'],
@@ -173,6 +185,33 @@ export function sessionTriggers(day, ...snapshots) {
 const fromHigh = (price, high, fallback) =>
   price > 0 && high > 0 ? Math.min(0, (price / high - 1) * 100) : fallback;
 
+// Volume events have their own clock and survive a quote outage.
+export function volumeSession(day, ...snapshots) {
+  const hits = new Map();
+  let meta = {};
+  for (const snap of snapshots) {
+    if (snap?.day !== day || !Array.isArray(snap.hits)) continue;
+    if ((snap.checked_at || '') >= (meta.checked_at || '')) meta = snap;
+    for (const event of snap.hits) {
+      if (!event?.symbol || !/^\d{2}:\d{2}$/.test(event.volume_at)) continue;
+      const old = hits.get(event.symbol);
+      const first = !old || event.volume_at < old.volume_at ? event : old;
+      const br = !old?.range_at || (event.range_at && event.range_at < old.range_at) ? event : old;
+      hits.set(event.symbol, br.range_at ? {...first, range_at:br.range_at, range_side:br.range_side,
+        range_price:br.range_price} : first);
+    }
+  }
+  return {...meta, day, hits:[...hits.values()]};
+}
+
+function volumeRows(snapshot) {
+  if (!snapshot) return [];
+  const early = snapshot.hits.filter(r=>r.last_bulk===snapshot.as_of && r.range_at && r.range_at<='10:30')
+    .sort((a,b)=>a.range_at.localeCompare(b.range_at) || b.bulk_days-a.bulk_days || a.symbol.localeCompare(b.symbol))
+    .slice(0,3);
+  return snapshot.hits.map(r=>({...r, recentBulk:r.last_bulk===snapshot.as_of, shortlist:early.includes(r)}));
+}
+
 export function buildSources(market, scan, ipo, feed, saved) {
   const stocks = market.stocks || [];
   const stockMap = new Map(stocks.map(r => [r.symbol, r]));
@@ -188,7 +227,7 @@ export function buildSources(market, scan, ipo, feed, saved) {
   const days = scan.bulk_deal_days?.length ? scan.bulk_deal_days :
     [{label: scan.bulk_deals_all?.[0]?.date || 'Latest', deals: scan.bulk_deals_all || []}];
   const lists = {
-    all: stocks, red: (scan.red_pause || []).map(r=>({...r,hit:redHits.get(r.symbol)})), pos: scan.positive_green || [], w52: scan.w52_breakouts || [],
+    volume: volumeRows(feed.volume_scan), all: stocks, red: (scan.red_pause || []).map(r=>({...r,hit:redHits.get(r.symbol)})), pos: scan.positive_green || [], w52: scan.w52_breakouts || [],
     trig: scan.triggered_today || [], uc: (scan.upper_circuit || []).map(r=>({...r,hit:ucHits.get(r.symbol)})), live: triggers,
     ipo: ipo.ipos || [], smart: scan.bulk_deals || [], ...Object.fromEntries(days.map((d,i) => ['day'+i,d.deals])),
   };
@@ -213,11 +252,11 @@ export function rowData(row, key, context) {
   const last = points.at(-1);
   const prev = points.at(-2);
   const q = feed.quotes?.[row.symbol] || {};
-  const quote = q.ltp > 0 ? q : null;
+  const quote = key !== 'volume' && q.ltp > 0 ? q : null;
   const close = row.close ?? row.today_close;
   const live = key === 'live';
   const hit = live ? row : row.hit;
-  const price = quote?.ltp ?? (live ? null : row.ltp ?? close);
+  const price = key === 'volume' ? row.volume_price : quote?.ltp ?? (live ? null : row.ltp ?? close);
   const daily = prev && last[0] === date && prev[1] > 0 && close > 0 ? (close/prev[1]-1)*100 : null;
   const change = quote?.chg_pct ?? (live ? null : row.chg_pct ?? daily);
   const base = row.issue_price > 0 ? row.issue_price : row.listing_close;
@@ -259,6 +298,11 @@ export function filterRows(rows, f) {
     if (f.rv && !(r.rvol != null && (f.rv === 'low' ? r.rvol < 1 : r.rvol >= +f.rv))) return false;
     if (f.age && r.pause_age !== +f.age) return false;
     if (f.signal && !r.signals?.includes(f.signal)) return false;
+    if (f.volView==='short' && !r.shortlist) return false;
+    if (f.volView==='confirmed' && !r.range_at) return false;
+    if (f.volView==='pending' && r.range_at) return false;
+    if (f.volView==='High' && r.range_side!=='High') return false;
+    if (f.volView==='Low' && r.range_side!=='Low') return false;
     if (f.source && r.source !== f.source) return false;
     if (f.segment && r.segment !== f.segment) return false;
     if (f.days && !(r.days_listed <= +f.days)) return false;
@@ -290,7 +334,7 @@ export function csvContent(rows, columns, date) {
   const keys = columns.filter(k => k !== 'trend');
   const lines = [['Scan date','Company','Price source', ...keys.map(k => fields[k])]];
   for (const row of rows) {
-    lines.push([row.snapshotDate || date, row.company_name, row.quoted ? 'Quote' : row.triggered_at || row.breakout_at ? 'Unavailable' : 'Snapshot',
+    lines.push([row.snapshotDate || date, row.company_name, row.volume_at ? 'Upstox 1m close' : row.quoted ? 'Quote' : row.triggered_at || row.breakout_at ? 'Unavailable' : 'Snapshot',
       ...keys.map(k => typeof row[k] === 'number' ? +row[k].toFixed(4) : row[k])]);
   }
   return '\uFEFF' + lines.map(line => line.map(escapeCell).join(',')).join('\r\n');

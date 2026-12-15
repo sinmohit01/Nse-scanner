@@ -34,6 +34,7 @@ from live_monitor import (
     evaluate_triggers,
     fetch_google_finance_quotes,
 )
+from volume_scan import merge_volume, volume_sweep
 from trigger_history import BUCKETS, merge_triggers, save_snapshot
 
 DOCS_DIR = config.BASE_DIR / "docs"
@@ -100,7 +101,8 @@ def _publish(payload, history):
     global _LIVE_PAYLOAD
     merged = merge_triggers(history["trigger_date"], _LIVE_PAYLOAD, history)
     changed = any(merged[k] != _LIVE_PAYLOAD.get(k) for k in ("trigger_date", *BUCKETS))
-    _LIVE_PAYLOAD = {**payload, **merged}
+    volume = merge_volume(history["trigger_date"], _LIVE_PAYLOAD.get("volume_scan"))
+    _LIVE_PAYLOAD = {**payload, **merged, "volume_scan": volume}
     if changed:
         save_snapshot(LIVE_QUOTES_JSON, _LIVE_PAYLOAD)
 
@@ -115,6 +117,27 @@ def _refresh_candles(latest, now):
                 sweep[field] = {**_CANDLE_DATA[field], **sweep[field]}
         _CANDLE_DATA = sweep
         _publish(_LIVE_PAYLOAD, sweep)
+
+
+def _volume_poller():
+    """Sweep independently so the larger volume universe cannot delay quote or ORB updates."""
+    first = True
+    while True:
+        now = datetime.now(IST)
+        minute = now.hour * 60 + now.minute
+        try:
+            if OPEN < minute <= CLOSE + 5 or (first and minute > CLOSE + 5):
+                latest = json.loads(LATEST_JSON.read_text(encoding="utf-8"))
+                sweep = volume_sweep(latest, now)
+                if sweep:
+                    with _STATE_LOCK:
+                        _LIVE_PAYLOAD["volume_scan"] = merge_volume(
+                            sweep["day"], _LIVE_PAYLOAD.get("volume_scan"), sweep)
+                        save_snapshot(LIVE_QUOTES_JSON, _LIVE_PAYLOAD)
+        except Exception as exc:
+            print(f"Volume replay failed. Retaining previous events: {exc}")
+        first = False
+        time.sleep(max(10, 60 - (datetime.now(IST) - now).total_seconds()))
 
 
 def _candle_poller():
@@ -283,6 +306,7 @@ def main() -> None:
     t = threading.Thread(target=_background_poller, daemon=True)
     t.start()
     threading.Thread(target=_candle_poller, daemon=True).start()
+    threading.Thread(target=_volume_poller, daemon=True).start()
 
     server = ThreadingHTTPServer(("0.0.0.0", port), LiveScreenerHandler)
     print(f"NSE Live Screener running at http://localhost:{port} (Real-time 10s ticks active!)")

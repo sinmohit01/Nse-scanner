@@ -6,6 +6,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from volume_scan import update_volume
 from breakout_candles import OPEN, CLOSE, scan_minutes
 
 BUCKETS = ("live_triggers", "uc_live_triggers")
@@ -136,6 +137,9 @@ if __name__ == "__main__":
     target = Path(__file__).resolve().parent / "docs/data/live_quotes.json"
     existing = read_snapshot(target)
     now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
-    candles = scan_minutes(read_snapshot(target.with_name("latest.json")), now)
-    history = merge_triggers(now.date().isoformat(), existing, render_history(), candles)
-    save_snapshot(target, {**existing, **history})
+    scan = read_snapshot(target.with_name("latest.json"))
+    remote = render_history()
+    candles = scan_minutes(scan, now)
+    history = merge_triggers(now.date().isoformat(), existing, remote, candles)
+    volume = update_volume(scan, now, existing, remote)
+    save_snapshot(target, {**existing, **history, "volume_scan": volume})

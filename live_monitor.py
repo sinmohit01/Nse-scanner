@@ -37,6 +37,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 import config
 from breakout_candles import CLOSE, OPEN, scan_minutes
+from volume_scan import update_volume
 from trigger_history import merge_triggers, read_snapshot, render_history, save_snapshot
 from ohlcv_fetcher import YF_HEADERS, _build_ssl_context
 
@@ -629,8 +630,10 @@ def run_once(
     now_ist = datetime.now(IST)
     today_str = now_ist.date().isoformat()
     previous = read_snapshot(LIVE_QUOTES_JSON)
+    remote = render_history() if sync_render else {}
+    volume = previous.get("volume_scan", {}) if init_from_eod else update_volume(latest, now_ist, previous, remote)
     if sync_render:
-        previous = merge_triggers(today_str, previous, render_history())
+        previous = merge_triggers(today_str, previous, remote)
     candles = {} if init_from_eod else scan_minutes(latest, now_ist)
     history = evaluate_triggers(latest, quotes, now_ist, angel, previous, init_from_eod, candles)
 
@@ -642,6 +645,7 @@ def run_once(
         "quoted_count": len(quotes),
         "total_watched": len(all_syms),
         **history,
+        "volume_scan": volume,
         "quotes": quotes,
     }
 

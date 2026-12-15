@@ -89,7 +89,7 @@ def session_minutes(rows, now):
                 continue
             if not (0 < lo <= min(op, close) <= max(op, close) <= hi and vol >= 0):
                 continue
-            bar = (stamp, op, hi, lo, vol)
+            bar = (stamp, op, hi, lo, vol, close)
             if minute in indexed and indexed[minute] != bar:
                 return []
             indexed[minute] = bar
@@ -105,7 +105,7 @@ def session_minutes(rows, now):
 
 def crossing(bars, entry, *, upper=False):
     """Red Pause touches entry. Upper Circuit must exceed the first five-minute high."""
-    for stamp, op, high, low, vol in (bars[5:] if upper else bars):
+    for stamp, op, high, low, vol, _ in (bars[5:] if upper else bars):
         if vol and (high > entry if upper else high >= entry):
             return {"breakout_at": stamp.strftime("%I:%M %p IST"), "breakout_high": high,
                     "breakout_source": "Upstox 1m"}

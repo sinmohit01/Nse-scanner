@@ -136,3 +136,19 @@ test('a new closing scan refreshes open tabs even when quotes have stopped',()=>
   assert.ok(!needsScanRefresh({scan_updated_ist:old.updated_ist},fresh,fresh,fresh));
   assert.ok(needsScanRefresh({scan_updated_ist:'14 Dec 2026, 09:04 PM IST'},fresh,fresh,fresh));
 });
+
+import {volumeSession} from '../docs/assets/model.js';
+test('1% tab keeps all crossings and picks prior-session first three by break time only', () => {
+  const day='2026-12-15', as_of='2026-12-14';
+  const hits=['10:15','09:30','09:28','09:31',null,'09:20','11:00'].map((range_at,i)=>({
+    symbol:'S'+i,last_bulk:i===5?'2026-12-10':as_of,range_at,volume_at:'09:17',volume_price:99,
+  }));
+  const snapshot=volumeSession(day,{day,as_of,hits,checked_at:'11:12:00'},{day,hits:[]});
+  const rows=buildSources({},{},{},{volume_scan:snapshot},new Set()).lists.volume;
+  assert.equal(rows.length,7);
+  assert.equal(filterRows(rows,{volView:'pending'})[0].symbol,'S4');
+  assert.deepEqual(filterRows(rows,{volView:'short'}).map(r=>r.symbol),['S1','S2','S3']);
+  assert.equal(volumeSession('2026-12-16',snapshot).hits.length,0);
+  const stock=rowData(hits[1],'volume',{stockMap:new Map(),dates:[],date:day,feed:{quotes:{S1:{ltp:90}}}});
+  assert.equal(stock.price,99);
+});

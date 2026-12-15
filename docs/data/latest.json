@@ -7473,5 +7473,642 @@
     "SWIGGY": "INE00H001014",
     "TATAELXSI": "INE670A01012",
     "ZETWERK": "INE09PO01019"
+  },
+  "volume_watch": {
+    "as_of": "2026-12-14",
+    "stocks": [
+      {
+        "symbol": "63MOONS",
+        "issue_size": 46078537,
+        "mcap_cr": 4386.68,
+        "isin": "INE111B01023",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "ADANIPOWER",
+        "issue_size": 19284694705,
+        "mcap_cr": 367932.69,
+        "isin": "INE814H01029",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "ADFFOODS",
+        "issue_size": 109863595,
+        "mcap_cr": 2748.79,
+        "isin": "INE982B01027",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "AEROPLANE",
+        "issue_size": 103551556,
+        "mcap_cr": 2769.28,
+        "isin": "INE05TO01019",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "APCOTEXIND",
+        "issue_size": 51844960,
+        "mcap_cr": 2674.68,
+        "isin": "INE116A01032",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "APEX",
+        "issue_size": 31250000,
+        "mcap_cr": 1060.16,
+        "isin": "INE346W01013",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "ARIS",
+        "issue_size": 81793846,
+        "mcap_cr": 1738.94,
+        "isin": "INE0H9P01028",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "AURIONPRO",
+        "issue_size": 55261664,
+        "mcap_cr": 3651.14,
+        "isin": "INE132H01018",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "AVANTIFEED",
+        "issue_size": 136245630,
+        "mcap_cr": 10881.94,
+        "isin": "INE871C01038",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "AWFIS",
+        "issue_size": 71563186,
+        "mcap_cr": 1954.03,
+        "isin": "INE108V01019",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "BAJAJHCARE",
+        "issue_size": 33665161,
+        "mcap_cr": 1287.52,
+        "isin": "INE411U01027",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "BALUFORGE",
+        "issue_size": 121391900,
+        "mcap_cr": 6393.71,
+        "isin": "INE011E01029",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "BLACKBUCK",
+        "issue_size": 182167195,
+        "mcap_cr": 9616.61,
+        "isin": "INE0UIZ01018",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "BLSPOLY",
+        "issue_size": 62031834,
+        "mcap_cr": 1904.38,
+        "isin": "INE0ZCQ01019",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "CARRARO",
+        "issue_size": 56851538,
+        "mcap_cr": 3600.69,
+        "isin": "INE0V7W01012",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 3
+      },
+      {
+        "symbol": "CHEMPLASTS",
+        "issue_size": 158109574,
+        "mcap_cr": 5507.75,
+        "isin": "INE488A01050",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "CORONA",
+        "issue_size": 61160088,
+        "mcap_cr": 16600.68,
+        "isin": "INE02ZQ01018",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "DATAPATTNS",
+        "issue_size": 55983969,
+        "mcap_cr": 26088.53,
+        "isin": "INE0IX101010",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "DCXINDIA",
+        "issue_size": 111386427,
+        "mcap_cr": 1723.59,
+        "isin": "INE0KL801015",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "DELHIVERY",
+        "issue_size": 749294369,
+        "mcap_cr": 35085.71,
+        "isin": "INE148O01028",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "DELTACORP",
+        "issue_size": 267771097,
+        "mcap_cr": 2074.42,
+        "isin": "INE124G01033",
+        "last_bulk": "2026-12-07",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "ENCUBE",
+        "issue_size": 304926240,
+        "mcap_cr": 29623.58,
+        "isin": "INE302V01026",
+        "last_bulk": "2026-12-10",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "EPACKPEB",
+        "issue_size": 100631006,
+        "mcap_cr": 2057.3,
+        "isin": "INE0MLS01022",
+        "last_bulk": "2026-12-10",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "FAZE3Q",
+        "issue_size": 24597840,
+        "mcap_cr": 1526.05,
+        "isin": "INE963C01033",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "GCSL",
+        "issue_size": 24159346,
+        "mcap_cr": 2177.6,
+        "isin": "INE199P01028",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "GLASSWALL",
+        "issue_size": 87935253,
+        "mcap_cr": 2273.57,
+        "isin": "INE644Q01039",
+        "last_bulk": "2026-12-10",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "GMRAIRPORT",
+        "issue_size": 10558975952,
+        "mcap_cr": 98124.56,
+        "isin": "INE776C01039",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "GUJVICTORY",
+        "issue_size": 73947500,
+        "mcap_cr": 1115.2,
+        "isin": "INE2CH301028",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "HGINFRA",
+        "issue_size": 65171111,
+        "mcap_cr": 2369.3,
+        "isin": "INE926X01010",
+        "last_bulk": "2026-12-07",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "HIKAL",
+        "issue_size": 123300750,
+        "mcap_cr": 3068.83,
+        "isin": "INE475B01022",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "HPL",
+        "issue_size": 64300486,
+        "mcap_cr": 1959.88,
+        "isin": "INE495S01016",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "HUBTOWN",
+        "issue_size": 142100657,
+        "mcap_cr": 3393.51,
+        "isin": "INE703H01016",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 4
+      },
+      {
+        "symbol": "INDOBORAX",
+        "issue_size": 32090000,
+        "mcap_cr": 1266.75,
+        "isin": "INE803D01021",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "INTEGRIS",
+        "issue_size": 121023038,
+        "mcap_cr": 6166.12,
+        "isin": "INE05GT01023",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "IVALUE",
+        "issue_size": 54753660,
+        "mcap_cr": 1770.84,
+        "isin": "INE056801025",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 7
+      },
+      {
+        "symbol": "KAYNES",
+        "issue_size": 67034654,
+        "mcap_cr": 17817.81,
+        "isin": "INE918Z01012",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "KITEX",
+        "issue_size": 199500000,
+        "mcap_cr": 3495.04,
+        "isin": "INE602G01020",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "KNACK",
+        "issue_size": 122365164,
+        "mcap_cr": 2400.19,
+        "isin": "INE17QZ01016",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "KPITTECH",
+        "issue_size": 274143808,
+        "mcap_cr": 14891.49,
+        "isin": "INE04I401011",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "KSHINTL",
+        "issue_size": 67755700,
+        "mcap_cr": 7279.67,
+        "isin": "INE987S01020",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "LAXMIDENTL",
+        "issue_size": 55029420,
+        "mcap_cr": 1132.62,
+        "isin": "INE0WO601020",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "MANAKCOAT",
+        "issue_size": 118633897,
+        "mcap_cr": 2286.19,
+        "isin": "INE830Q01018",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "MARSONS",
+        "issue_size": 172100000,
+        "mcap_cr": 3271.45,
+        "isin": "INE415B01044",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "MEESHO",
+        "issue_size": 4626220635,
+        "mcap_cr": 121600.21,
+        "isin": "INE0VDM01015",
+        "last_bulk": "2026-12-10",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "MOBIKWIK",
+        "issue_size": 78746917,
+        "mcap_cr": 1730.7,
+        "isin": "INE0HLU01028",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "MOL",
+        "issue_size": 254314211,
+        "mcap_cr": 1322.69,
+        "isin": "INE0CT101020",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "MPHASIS",
+        "issue_size": 190950043,
+        "mcap_cr": 46209.91,
+        "isin": "INE356A01018",
+        "last_bulk": "2026-12-10",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "MUFIN",
+        "issue_size": 198162188,
+        "mcap_cr": 2574.32,
+        "isin": "INE08KJ01020",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "NCC",
+        "issue_size": 627846588,
+        "mcap_cr": 7472.0,
+        "isin": "INE868B01028",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "NELCAST",
+        "issue_size": 87001200,
+        "mcap_cr": 1742.46,
+        "isin": "INE189I01024",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "NIITLTD",
+        "issue_size": 136993744,
+        "mcap_cr": 1015.26,
+        "isin": "INE161A01038",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "NITCO",
+        "issue_size": 240566105,
+        "mcap_cr": 1791.5,
+        "isin": "INE858F01012",
+        "last_bulk": "2026-12-10",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "OLAELEC",
+        "issue_size": 4628408313,
+        "mcap_cr": 14343.44,
+        "isin": "INE0LXG01040",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "PARAGMILK",
+        "issue_size": 125609554,
+        "mcap_cr": 4589.15,
+        "isin": "INE883N01014",
+        "last_bulk": "2026-12-07",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "PARAS",
+        "issue_size": 80587330,
+        "mcap_cr": 12032.49,
+        "isin": "INE045601023",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "PAYTM",
+        "issue_size": 641607824,
+        "mcap_cr": 106089.85,
+        "isin": "INE982J01020",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "PCJEWELLER",
+        "issue_size": 9752134855,
+        "mcap_cr": 13019.1,
+        "isin": "INE785M01021",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 3
+      },
+      {
+        "symbol": "PIIND",
+        "issue_size": 151718118,
+        "mcap_cr": 20352.99,
+        "isin": "INE603J01030",
+        "last_bulk": "2026-12-11",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "POONAWALLA",
+        "issue_size": 880575662,
+        "mcap_cr": 45578.6,
+        "isin": "INE511C01022",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "QUADFUTURE",
+        "issue_size": 40000000,
+        "mcap_cr": 1705.6,
+        "isin": "INE0LRY01011",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "QUICKHEAL",
+        "issue_size": 54273580,
+        "mcap_cr": 1386.31,
+        "isin": "INE306L01010",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 6
+      },
+      {
+        "symbol": "RATNAVEER",
+        "issue_size": 83926350,
+        "mcap_cr": 4310.46,
+        "isin": "INE05CZ01011",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 3
+      },
+      {
+        "symbol": "ROTO",
+        "issue_size": 188445660,
+        "mcap_cr": 1574.46,
+        "isin": "INE535D01037",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "SAKSOFT",
+        "issue_size": 132551250,
+        "mcap_cr": 2212.68,
+        "isin": "INE667G01023",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 5
+      },
+      {
+        "symbol": "SALSTEEL",
+        "issue_size": 144766700,
+        "mcap_cr": 1403.8,
+        "isin": "INE658G01014",
+        "last_bulk": "2026-12-07",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "SHALPAINTS",
+        "issue_size": 83711178,
+        "mcap_cr": 1164.59,
+        "isin": "INE849C01026",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 7
+      },
+      {
+        "symbol": "SHILPAMED",
+        "issue_size": 195581816,
+        "mcap_cr": 18699.58,
+        "isin": "INE790G01031",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "SHUKRAMED",
+        "issue_size": 439614440,
+        "mcap_cr": 4704.31,
+        "isin": "INE551C01044",
+        "last_bulk": "2026-12-07",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "STUDDS",
+        "issue_size": 39353400,
+        "mcap_cr": 2073.92,
+        "isin": "INE00Q601028",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "STYLEBAAZA",
+        "issue_size": 76117353,
+        "mcap_cr": 4943.82,
+        "isin": "INE01FR01028",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 4
+      },
+      {
+        "symbol": "SUBEXLTD",
+        "issue_size": 562002935,
+        "mcap_cr": 1236.97,
+        "isin": "INE754A01055",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "SULA",
+        "issue_size": 84447229,
+        "mcap_cr": 1120.28,
+        "isin": "INE142Q01026",
+        "last_bulk": "2026-12-07",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "SUNSHINE",
+        "issue_size": 31148784,
+        "mcap_cr": 1858.49,
+        "isin": "INE1B3O01011",
+        "last_bulk": "2026-12-10",
+        "bulk_days": 3
+      },
+      {
+        "symbol": "SWARA",
+        "issue_size": 284834592,
+        "mcap_cr": 2666.62,
+        "isin": "INE1CDT01026",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "SWIGGY",
+        "issue_size": 2760313555,
+        "mcap_cr": 56368.36,
+        "isin": "INE00H001014",
+        "last_bulk": "2026-12-14",
+        "bulk_days": 3
+      },
+      {
+        "symbol": "SYNCOMF",
+        "issue_size": 940000000,
+        "mcap_cr": 2641.4,
+        "isin": "INE312C01025",
+        "last_bulk": "2026-12-07",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "TATAELXSI",
+        "issue_size": 62305731,
+        "mcap_cr": 23651.26,
+        "isin": "INE670A01012",
+        "last_bulk": "2026-12-09",
+        "bulk_days": 2
+      },
+      {
+        "symbol": "VIKRAMSOLR",
+        "issue_size": 362354381,
+        "mcap_cr": 5778.1,
+        "isin": "INE078V01014",
+        "last_bulk": "2026-12-08",
+        "bulk_days": 1
+      },
+      {
+        "symbol": "WALCHANNAG",
+        "issue_size": 67904532,
+        "mcap_cr": 1230.16,
+        "isin": "INE711A01022",
+        "last_bulk": "2026-12-04",
+        "bulk_days": 1
+      }
+    ]
   }
 }
