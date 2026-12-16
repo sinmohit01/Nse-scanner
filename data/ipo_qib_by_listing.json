@@ -173,6 +173,10 @@
     "qib_sub": 123.87,
     "total_sub": 39.17
   },
+  "INCRDFIN|2026-12-16": {
+    "qib_sub": 13.05,
+    "total_sub": 4.31
+  },
   "INDOMIM|2026-07-30": {
     "issue_price": 485.0,
     "qib_sub": 204.34,
@@ -443,6 +447,10 @@
     "issue_price": 148.0,
     "qib_sub": 3.16,
     "total_sub": 1.58
+  },
+  "VERITASFIN|2026-12-16": {
+    "qib_sub": 3.07,
+    "total_sub": 1.06
   },
   "WAKEFIT|2025-12-15": {
     "issue_price": 195.0,
