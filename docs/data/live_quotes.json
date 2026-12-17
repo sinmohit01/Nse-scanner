@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "16 Dec 2026, 06:31 PM IST",
-  "updated_ist": "17 Dec 2026, 09:53:01 AM IST",
+  "updated_ist": "17 Dec 2026, 10:02:35 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -141,8 +141,8 @@
   "volume_scan": {
     "day": "2026-12-17",
     "as_of": "2026-12-16",
-    "checked_at": "09:53:01",
-    "checked": 1517,
+    "checked_at": "10:02:35",
+    "checked": 1523,
     "total": 1533,
     "hits": [
       {
@@ -377,7 +377,10 @@
         "volume_at": "09:36",
         "volume_price": 1596.3,
         "volume": 575456,
-        "volume_pct": 1.0046
+        "volume_pct": 1.0046,
+        "range_at": "10:02",
+        "range_price": 1568.4,
+        "range_side": "Low"
       },
       {
         "symbol": "RATNAVEER",
@@ -389,7 +392,10 @@
         "volume_at": "09:38",
         "volume_price": 519.9,
         "volume": 1015399,
-        "volume_pct": 1.2099
+        "volume_pct": 1.2099,
+        "range_at": "09:59",
+        "range_price": 512.4,
+        "range_side": "Low"
       },
       {
         "symbol": "DATAPATTNS",
@@ -422,6 +428,18 @@
         "range_price": 305.9
       },
       {
+        "symbol": "INDOBORAX",
+        "issue_size": 32090000,
+        "mcap_cr": 1207.55,
+        "last_bulk": "2026-12-08",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "09:43",
+        "volume_price": 418.95,
+        "volume": 326913,
+        "volume_pct": 1.0187
+      },
+      {
         "symbol": "KITEX",
         "issue_size": 199500000,
         "mcap_cr": 3612.35,
@@ -434,6 +452,21 @@
         "volume_pct": 1.006
       },
       {
+        "symbol": "XPROINDIA",
+        "issue_size": 23470378,
+        "mcap_cr": 2796.03,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "09:46",
+        "volume_price": 1329.0,
+        "volume": 257457,
+        "volume_pct": 1.0969,
+        "range_at": "09:46",
+        "range_side": "High",
+        "range_price": 1329.0
+      },
+      {
         "symbol": "GRMOVER",
         "issue_size": 207210000,
         "mcap_cr": 1697.67,
@@ -444,11 +477,23 @@
         "volume_price": 81.97,
         "volume": 2081201,
         "volume_pct": 1.0044
+      },
+      {
+        "symbol": "SUBEXLTD",
+        "issue_size": 562002935,
+        "mcap_cr": 1188.07,
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "09:56",
+        "volume_price": 21.49,
+        "volume": 5626432,
+        "volume_pct": 1.0011
       }
     ],
-    "minute_checks": 137,
-    "cursor": "ASIANPAINT",
-    "hot_cursor": "TAJGVK"
+    "minute_checks": 147,
+    "cursor": "CUPID",
+    "hot_cursor": "BENARAS"
   },
   "quotes": {}
 }
