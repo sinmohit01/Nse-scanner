@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "16 Dec 2026, 06:31 PM IST",
-  "updated_ist": "17 Dec 2026, 11:27:23 AM IST",
+  "updated_ist": "17 Dec 2026, 12:12:07 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -54,9 +54,83 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "UJJIVANSFB",
+      "mcap_cr": 9981.6,
+      "indices": [],
+      "close": 51.16,
+      "rvol": 2.92,
+      "peak_rvol": 2.92,
+      "streak": 5,
+      "entry_above": 51.46,
+      "sl_below": 48.65,
+      "sl_pct": 5.46,
+      "turnover_cr": 279.8,
+      "pause_age": 1,
+      "red_date": "16 Dec",
+      "is_mid_small": true,
+      "w52_high": 73.94,
+      "pct_from_52w": -30.81,
+      "w52_date": "20-AUG-2026",
+      "breakout_at": "11:50 AM IST",
+      "breakout_high": 51.5,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    },
+    {
+      "symbol": "APLLTD",
+      "mcap_cr": 21331.0,
+      "indices": [],
+      "close": 1085.2,
+      "rvol": 1.05,
+      "peak_rvol": 10.82,
+      "streak": 6,
+      "entry_above": 1112.11,
+      "sl_below": 1074.87,
+      "sl_pct": 3.35,
+      "turnover_cr": 35.0,
+      "pause_age": 1,
+      "red_date": "16 Dec",
+      "is_mid_small": false,
+      "w52_high": 1123.9,
+      "pct_from_52w": -3.44,
+      "w52_date": "15-DEC-2026",
+      "breakout_at": "12:01 PM IST",
+      "breakout_high": 1112.4,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    },
+    {
+      "symbol": "CROMPTON",
+      "mcap_cr": 13174.5,
+      "indices": [
+        "NIFTY500"
+      ],
+      "close": 204.6,
+      "rvol": 2.71,
+      "peak_rvol": 3.5,
+      "streak": 4,
+      "entry_above": 211.99,
+      "sl_below": 201.89,
+      "sl_pct": 4.76,
+      "turnover_cr": 261.2,
+      "pause_age": 1,
+      "red_date": "16 Dec",
+      "is_mid_small": true,
+      "w52_high": 310.5,
+      "pct_from_52w": -34.11,
+      "w52_date": "15-MAY-2026",
+      "breakout_at": "12:11 PM IST",
+      "breakout_high": 211.99,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 2,
+  "live_triggers_count": 5,
   "uc_live_triggers": [
     {
       "symbol": "GRANDOAK",
@@ -141,8 +215,8 @@
   "volume_scan": {
     "day": "2026-12-17",
     "as_of": "2026-12-16",
-    "checked_at": "11:27:23",
-    "checked": 1530,
+    "checked_at": "12:12:07",
+    "checked": 1532,
     "total": 1533,
     "hits": [
       {
@@ -317,7 +391,11 @@
         "volume_pct": 1.0241,
         "range_at": "09:29",
         "range_side": "High",
-        "range_price": 520.7
+        "range_price": 520.7,
+        "ten_at": "11:33",
+        "ten_price": 525.4,
+        "ten_volume": 7041817,
+        "ten_pct": 10.0018
       },
       {
         "symbol": "RICOAUTO",
@@ -573,7 +651,10 @@
         "volume_at": "10:30",
         "volume_price": 253.61,
         "volume": 1654198,
-        "volume_pct": 1.1641
+        "volume_pct": 1.1641,
+        "range_at": "11:59",
+        "range_price": 249.28,
+        "range_side": "Low"
       },
       {
         "symbol": "MARSONS",
@@ -735,7 +816,10 @@
         "volume_at": "11:13",
         "volume_price": 988.3,
         "volume": 3050312,
-        "volume_pct": 1.0003
+        "volume_pct": 1.0003,
+        "range_at": "11:52",
+        "range_price": 1006.25,
+        "range_side": "High"
       },
       {
         "symbol": "EMUDHRA",
@@ -771,7 +855,10 @@
         "volume_at": "11:16",
         "volume_price": 209.19,
         "volume": 8150924,
-        "volume_pct": 1.2658
+        "volume_pct": 1.2658,
+        "range_at": "12:08",
+        "range_price": 211.42,
+        "range_side": "High"
       },
       {
         "symbol": "AGIIL",
@@ -796,10 +883,76 @@
         "volume_price": 151.15,
         "volume": 1577927,
         "volume_pct": 1.0022
+      },
+      {
+        "symbol": "TECHNOCRAF",
+        "issue_size": 39606200,
+        "mcap_cr": 2208.84,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:37",
+        "volume_price": 567.2,
+        "volume": 401295,
+        "volume_pct": 1.0132,
+        "range_at": "12:05",
+        "range_side": "High",
+        "range_price": 570.0
+      },
+      {
+        "symbol": "PARAGMILK",
+        "issue_size": 125609554,
+        "mcap_cr": 4631.85,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:48",
+        "volume_price": 352.15,
+        "volume": 1257969,
+        "volume_pct": 1.0015
+      },
+      {
+        "symbol": "STYLEBAAZA",
+        "issue_size": 76117353,
+        "mcap_cr": 5472.84,
+        "last_bulk": "2026-12-16",
+        "bulk_days": 4,
+        "bulk_complete": true,
+        "volume_at": "11:49",
+        "volume_price": 728.5,
+        "volume": 766605,
+        "volume_pct": 1.0071
+      },
+      {
+        "symbol": "GOKEX",
+        "issue_size": 73277628,
+        "mcap_cr": 6814.82,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:56",
+        "volume_price": 947.2,
+        "volume": 766403,
+        "volume_pct": 1.0459,
+        "range_at": "11:58",
+        "range_side": "High",
+        "range_price": 951.5
+      },
+      {
+        "symbol": "MARINE",
+        "issue_size": 139944410,
+        "mcap_cr": 6229.63,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:57",
+        "volume_price": 414.9,
+        "volume": 1401609,
+        "volume_pct": 1.0015
       }
     ],
-    "minute_checks": 156,
-    "cursor": "GUJTHEM",
+    "minute_checks": 152,
+    "cursor": "INDIAGLYCO",
     "hot_cursor": "BAJAJHCARE"
   },
   "quotes": {}
