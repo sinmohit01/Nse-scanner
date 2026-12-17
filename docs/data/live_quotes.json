@@ -1,5 +1,5 @@
 {
-  "scan_updated_ist": "16 Dec 2026, 06:31 PM IST",
+  "scan_updated_ist": "17 Dec 2026, 06:29 PM IST",
   "updated_ist": "17 Dec 2026, 04:40:31 PM IST",
   "is_market_live": false,
   "source": "NONE",
@@ -313,8 +313,8 @@
   "volume_scan": {
     "day": "2026-12-17",
     "as_of": "2026-12-16",
-    "checked_at": "16:40:31",
-    "checked": 1531,
+    "checked_at": "18:28:03",
+    "checked": 1532,
     "total": 1533,
     "hits": [
       {
@@ -1879,9 +1879,9 @@
         "range_price": 229.85
       }
     ],
-    "minute_checks": 156,
-    "cursor": "NETWORK18",
-    "hot_cursor": "SHREEJISPG"
+    "minute_checks": 154,
+    "cursor": "ONESOURCE",
+    "hot_cursor": "POLICYBZR"
   },
   "quotes": {}
 }
