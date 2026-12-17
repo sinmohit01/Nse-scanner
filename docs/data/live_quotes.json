@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "16 Dec 2026, 06:31 PM IST",
-  "updated_ist": "17 Dec 2026, 10:02:35 AM IST",
+  "updated_ist": "17 Dec 2026, 10:47:24 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -141,8 +141,8 @@
   "volume_scan": {
     "day": "2026-12-17",
     "as_of": "2026-12-16",
-    "checked_at": "10:02:35",
-    "checked": 1523,
+    "checked_at": "10:47:24",
+    "checked": 1529,
     "total": 1533,
     "hits": [
       {
@@ -212,7 +212,10 @@
         "volume_at": "09:20",
         "volume_price": 149.76,
         "volume": 994869,
-        "volume_pct": 1.1885
+        "volume_pct": 1.1885,
+        "range_at": "10:12",
+        "range_price": 148.52,
+        "range_side": "Low"
       },
       {
         "symbol": "HONASA",
@@ -353,7 +356,10 @@
         "volume_at": "09:35",
         "volume_price": 745.0,
         "volume": 152230,
-        "volume_pct": 1.009
+        "volume_pct": 1.009,
+        "range_at": "10:18",
+        "range_price": 726.85,
+        "range_side": "Low"
       },
       {
         "symbol": "GALAPREC",
@@ -476,7 +482,10 @@
         "volume_at": "09:51",
         "volume_price": 81.97,
         "volume": 2081201,
-        "volume_pct": 1.0044
+        "volume_pct": 1.0044,
+        "range_at": "10:32",
+        "range_price": 85.27,
+        "range_side": "High"
       },
       {
         "symbol": "SUBEXLTD",
@@ -488,12 +497,120 @@
         "volume_at": "09:56",
         "volume_price": 21.49,
         "volume": 5626432,
-        "volume_pct": 1.0011
+        "volume_pct": 1.0011,
+        "range_at": "10:40",
+        "range_price": 22.31,
+        "range_side": "High"
+      },
+      {
+        "symbol": "BLSPOLY",
+        "issue_size": 62031834,
+        "mcap_cr": 1983.16,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:04",
+        "volume_price": 325.85,
+        "volume": 626334,
+        "volume_pct": 1.0097,
+        "range_at": "10:05",
+        "range_side": "High",
+        "range_price": 327.9
+      },
+      {
+        "symbol": "APLAPOLLO",
+        "issue_size": 277658405,
+        "mcap_cr": 44139.36,
+        "last_bulk": "2026-12-16",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:10",
+        "volume_price": 1622.5,
+        "volume": 2852566,
+        "volume_pct": 1.0274,
+        "range_at": "10:17",
+        "range_side": "High",
+        "range_price": 1638.9
+      },
+      {
+        "symbol": "SWIGGY",
+        "issue_size": 2760313555,
+        "mcap_cr": 60528.16,
+        "last_bulk": "2026-12-15",
+        "bulk_days": 4,
+        "bulk_complete": true,
+        "volume_at": "10:20",
+        "volume_price": 209.08,
+        "volume": 27981618,
+        "volume_pct": 1.0137
+      },
+      {
+        "symbol": "MANAKCOAT",
+        "issue_size": 118633897,
+        "mcap_cr": 2330.92,
+        "last_bulk": "2026-12-15",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "10:26",
+        "volume_price": 202.0,
+        "volume": 1206965,
+        "volume_pct": 1.0174
+      },
+      {
+        "symbol": "HUBTOWN",
+        "issue_size": 142100657,
+        "mcap_cr": 3610.49,
+        "last_bulk": "2026-12-16",
+        "bulk_days": 6,
+        "bulk_complete": true,
+        "volume_at": "10:30",
+        "volume_price": 253.61,
+        "volume": 1654198,
+        "volume_pct": 1.1641
+      },
+      {
+        "symbol": "MARSONS",
+        "issue_size": 172100000,
+        "mcap_cr": 3300.02,
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:35",
+        "volume_price": 209.47,
+        "volume": 1889882,
+        "volume_pct": 1.0981,
+        "range_at": "10:35",
+        "range_side": "High",
+        "range_price": 209.47
+      },
+      {
+        "symbol": "SAKSOFT",
+        "issue_size": 132551250,
+        "mcap_cr": 2092.85,
+        "last_bulk": "2026-12-14",
+        "bulk_days": 3,
+        "bulk_complete": true,
+        "volume_at": "10:39",
+        "volume_price": 153.24,
+        "volume": 1336971,
+        "volume_pct": 1.0086
+      },
+      {
+        "symbol": "IVALUE",
+        "issue_size": 54753660,
+        "mcap_cr": 1567.98,
+        "last_bulk": "2026-12-15",
+        "bulk_days": 6,
+        "bulk_complete": true,
+        "volume_at": "10:43",
+        "volume_price": 286.05,
+        "volume": 549289,
+        "volume_pct": 1.0032
       }
     ],
-    "minute_checks": 147,
-    "cursor": "CUPID",
-    "hot_cursor": "BENARAS"
+    "minute_checks": 151,
+    "cursor": "FILATEX",
+    "hot_cursor": "BAJAJHCARE"
   },
   "quotes": {}
 }
