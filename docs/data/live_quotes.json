@@ -1,5 +1,5 @@
 {
-  "scan_updated_ist": "17 Dec 2026, 06:29 PM IST",
+  "scan_updated_ist": "18 Dec 2026, 07:29 PM IST",
   "updated_ist": "18 Dec 2026, 04:40:18 PM IST",
   "is_market_live": false,
   "source": "NONE",
@@ -296,7 +296,7 @@
   "volume_scan": {
     "day": "2026-12-18",
     "as_of": "2026-12-17",
-    "checked_at": "16:40:18",
+    "checked_at": "19:28:08",
     "checked": 1537,
     "total": 1539,
     "hits": [
@@ -1909,9 +1909,9 @@
         "volume_pct": 1.0016
       }
     ],
-    "minute_checks": 153,
-    "cursor": "APOLLOTYRE",
-    "hot_cursor": "SOLARA"
+    "minute_checks": 152,
+    "cursor": "AVADHSUGAR",
+    "hot_cursor": "ONEPOINT"
   },
   "quotes": {}
 }
