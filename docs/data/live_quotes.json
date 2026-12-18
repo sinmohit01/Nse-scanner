@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "17 Dec 2026, 06:29 PM IST",
-  "updated_ist": "18 Dec 2026, 09:56:18 AM IST",
+  "updated_ist": "18 Dec 2026, 10:04:55 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -244,8 +244,8 @@
   "volume_scan": {
     "day": "2026-12-18",
     "as_of": "2026-12-17",
-    "checked_at": "09:56:18",
-    "checked": 1527,
+    "checked_at": "10:04:55",
+    "checked": 1528,
     "total": 1539,
     "hits": [
       {
@@ -306,7 +306,11 @@
         "volume_pct": 1.027,
         "range_at": "09:20",
         "range_side": "High",
-        "range_price": 586.65
+        "range_price": 586.65,
+        "ten_at": "10:03",
+        "ten_price": 592.0,
+        "ten_volume": 7055855,
+        "ten_pct": 10.0217
       },
       {
         "symbol": "NFL",
@@ -508,11 +512,23 @@
         "volume_price": 4535.8,
         "volume": 597319,
         "volume_pct": 1.0048
+      },
+      {
+        "symbol": "ITDC",
+        "issue_size": 85769400,
+        "mcap_cr": 5325.42,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "09:52",
+        "volume_price": 677.25,
+        "volume": 861964,
+        "volume_pct": 1.005
       }
     ],
-    "minute_checks": 138,
-    "cursor": "ATHERENERG",
-    "hot_cursor": "VHLTD"
+    "minute_checks": 148,
+    "cursor": "DCMSHRIRAM",
+    "hot_cursor": "BAJAJ-AUTO"
   },
   "quotes": {}
 }
