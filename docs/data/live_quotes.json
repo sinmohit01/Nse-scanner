@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "17 Dec 2026, 06:29 PM IST",
-  "updated_ist": "18 Dec 2026, 02:47:20 PM IST",
+  "updated_ist": "18 Dec 2026, 03:30:49 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -296,8 +296,8 @@
   "volume_scan": {
     "day": "2026-12-18",
     "as_of": "2026-12-17",
-    "checked_at": "14:47:20",
-    "checked": 1537,
+    "checked_at": "15:30:49",
+    "checked": 1535,
     "total": 1539,
     "hits": [
       {
@@ -415,7 +415,11 @@
         "volume_pct": 1.0416,
         "range_at": "09:47",
         "range_side": "High",
-        "range_price": 480.2
+        "range_price": 480.2,
+        "ten_at": "14:50",
+        "ten_price": 481.15,
+        "ten_volume": 3367858,
+        "ten_pct": 10.004
       },
       {
         "symbol": "BLS",
@@ -460,7 +464,11 @@
         "volume_pct": 1.0529,
         "range_at": "09:33",
         "range_side": "High",
-        "range_price": 282.88
+        "range_price": 282.88,
+        "ten_at": "15:29",
+        "ten_price": 277.04,
+        "ten_volume": 14210697,
+        "ten_pct": 10.0004
       },
       {
         "symbol": "BSE",
@@ -881,7 +889,10 @@
         "volume_at": "10:56",
         "volume_price": 788.0,
         "volume": 483043,
-        "volume_pct": 1.0049
+        "volume_pct": 1.0049,
+        "range_at": "15:16",
+        "range_price": 797.1,
+        "range_side": "High"
       },
       {
         "symbol": "WAAREEENER",
@@ -926,7 +937,11 @@
         "volume_pct": 1.1321,
         "range_at": "11:24",
         "range_side": "High",
-        "range_price": 376.7
+        "range_price": 376.7,
+        "ten_at": "14:56",
+        "ten_price": 391.35,
+        "ten_volume": 12630684,
+        "ten_pct": 10.0555
       },
       {
         "symbol": "HEGAM",
@@ -1140,7 +1155,10 @@
         "volume_at": "12:32",
         "volume_price": 29.18,
         "volume": 46465424,
-        "volume_pct": 1.0039
+        "volume_pct": 1.0039,
+        "range_at": "15:02",
+        "range_price": 30.1,
+        "range_side": "High"
       },
       {
         "symbol": "TECHNOCRAF",
@@ -1416,7 +1434,10 @@
         "volume_at": "14:10",
         "volume_price": 912.0,
         "volume": 282907,
-        "volume_pct": 1.171
+        "volume_pct": 1.171,
+        "range_at": "14:57",
+        "range_price": 914.9,
+        "range_side": "High"
       },
       {
         "symbol": "GRANULES",
@@ -1543,11 +1564,303 @@
         "volume_price": 688.8,
         "volume": 246860,
         "volume_pct": 1.0036
+      },
+      {
+        "symbol": "SIGACHI",
+        "issue_size": 382117010,
+        "mcap_cr": 1052.35,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:39",
+        "volume_price": 29.35,
+        "volume": 3993898,
+        "volume_pct": 1.0452,
+        "range_at": "14:43",
+        "range_side": "High",
+        "range_price": 29.68,
+        "ten_at": "15:11",
+        "ten_price": 30.15,
+        "ten_volume": 38248964,
+        "ten_pct": 10.0098
+      },
+      {
+        "symbol": "FCL",
+        "issue_size": 1164500900,
+        "mcap_cr": 5456.85,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:50",
+        "volume_price": 47.85,
+        "volume": 11690394,
+        "volume_pct": 1.0039
+      },
+      {
+        "symbol": "LEAPIND",
+        "issue_size": 440536458,
+        "mcap_cr": 6642.41,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:57",
+        "volume_price": 152.69,
+        "volume": 4408227,
+        "volume_pct": 1.0006
+      },
+      {
+        "symbol": "ARFIN",
+        "issue_size": 168722482,
+        "mcap_cr": 2055.88,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:58",
+        "volume_price": 124.1,
+        "volume": 1704000,
+        "volume_pct": 1.0099,
+        "range_at": "14:58",
+        "range_side": "High",
+        "range_price": 124.1
+      },
+      {
+        "symbol": "INDOKEM",
+        "issue_size": 27888255,
+        "mcap_cr": 1287.46,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:58",
+        "volume_price": 494.9,
+        "volume": 279109,
+        "volume_pct": 1.0008
+      },
+      {
+        "symbol": "KAYNES",
+        "issue_size": 67034654,
+        "mcap_cr": 17401.53,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:05",
+        "volume_price": 2599.0,
+        "volume": 672409,
+        "volume_pct": 1.0031
+      },
+      {
+        "symbol": "TIMETECHNO",
+        "issue_size": 493635379,
+        "mcap_cr": 9507.91,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:05",
+        "volume_price": 198.85,
+        "volume": 4944352,
+        "volume_pct": 1.0016
+      },
+      {
+        "symbol": "VEDPOWER",
+        "issue_size": 3910388057,
+        "mcap_cr": 13295.32,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:07",
+        "volume_price": 32.94,
+        "volume": 39608106,
+        "volume_pct": 1.0129
+      },
+      {
+        "symbol": "AEROPLANE",
+        "issue_size": 103551556,
+        "mcap_cr": 2951.74,
+        "last_bulk": "2026-12-16",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "15:08",
+        "volume_price": 290.87,
+        "volume": 1054028,
+        "volume_pct": 1.0179
+      },
+      {
+        "symbol": "PATANJALI",
+        "issue_size": 1088108595,
+        "mcap_cr": 34057.8,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:08",
+        "volume_price": 312.35,
+        "volume": 10985031,
+        "volume_pct": 1.0096
+      },
+      {
+        "symbol": "EPL",
+        "issue_size": 320371279,
+        "mcap_cr": 6839.29,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:10",
+        "volume_price": 213.28,
+        "volume": 3367761,
+        "volume_pct": 1.0512
+      },
+      {
+        "symbol": "SAMMAANCAP",
+        "issue_size": 1161543321,
+        "mcap_cr": 14770.18,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:11",
+        "volume_price": 127.31,
+        "volume": 11761146,
+        "volume_pct": 1.0125
+      },
+      {
+        "symbol": "VOGL",
+        "issue_size": 3910388057,
+        "mcap_cr": 10968.64,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:11",
+        "volume_price": 26.55,
+        "volume": 39828007,
+        "volume_pct": 1.0185,
+        "range_at": "15:11",
+        "range_side": "Low",
+        "range_price": 26.55
+      },
+      {
+        "symbol": "VAML",
+        "issue_size": 3910388057,
+        "mcap_cr": 142729.16,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:12",
+        "volume_price": 348.65,
+        "volume": 42347781,
+        "volume_pct": 1.083,
+        "range_at": "15:20",
+        "range_side": "Low",
+        "range_price": 342.35
+      },
+      {
+        "symbol": "POLICYBZR",
+        "issue_size": 462752755,
+        "mcap_cr": 55807.98,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:15",
+        "volume_price": 1233.0,
+        "volume": 4678115,
+        "volume_pct": 1.0109
+      },
+      {
+        "symbol": "ACE",
+        "issue_size": 119083196,
+        "mcap_cr": 15988.11,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:19",
+        "volume_price": 1382.7,
+        "volume": 1191640,
+        "volume_pct": 1.0007
+      },
+      {
+        "symbol": "WABAG",
+        "issue_size": 62491568,
+        "mcap_cr": 11595.31,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:20",
+        "volume_price": 1848.5,
+        "volume": 626048,
+        "volume_pct": 1.0018
+      },
+      {
+        "symbol": "PINELABS",
+        "issue_size": 1153858090,
+        "mcap_cr": 18619.81,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:22",
+        "volume_price": 163.5,
+        "volume": 11754912,
+        "volume_pct": 1.0187
+      },
+      {
+        "symbol": "XPROINDIA",
+        "issue_size": 23470378,
+        "mcap_cr": 3106.3,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:23",
+        "volume_price": 1353.4,
+        "volume": 235059,
+        "volume_pct": 1.0015
+      },
+      {
+        "symbol": "GROWW",
+        "issue_size": 6273596631,
+        "mcap_cr": 148069.43,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:25",
+        "volume_price": 246.65,
+        "volume": 63402362,
+        "volume_pct": 1.0106
+      },
+      {
+        "symbol": "RAIN",
+        "issue_size": 336345679,
+        "mcap_cr": 4974.22,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:25",
+        "volume_price": 150.5,
+        "volume": 3373181,
+        "volume_pct": 1.0029
+      },
+      {
+        "symbol": "SHIPROCKET",
+        "issue_size": 727577587,
+        "mcap_cr": 8212.9,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:29",
+        "volume_price": 115.5,
+        "volume": 7307726,
+        "volume_pct": 1.0044
+      },
+      {
+        "symbol": "KEC",
+        "issue_size": 266200000,
+        "mcap_cr": 7895.49,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:30",
+        "volume_price": 296.5,
+        "volume": 2666264,
+        "volume_pct": 1.0016
       }
     ],
-    "minute_checks": 154,
-    "cursor": "WELSPUNLIV",
-    "hot_cursor": "CROMPTON"
+    "minute_checks": 157,
+    "cursor": "ABCAPITAL",
+    "hot_cursor": "AWHCL"
   },
   "quotes": {}
 }
