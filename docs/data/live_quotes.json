@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "17 Dec 2026, 06:29 PM IST",
-  "updated_ist": "18 Dec 2026, 11:27:16 AM IST",
+  "updated_ist": "18 Dec 2026, 12:09:54 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -272,8 +272,8 @@
   "volume_scan": {
     "day": "2026-12-18",
     "as_of": "2026-12-17",
-    "checked_at": "11:27:16",
-    "checked": 1535,
+    "checked_at": "12:09:54",
+    "checked": 1536,
     "total": 1539,
     "hits": [
       {
@@ -353,7 +353,11 @@
         "volume_pct": 1.0785,
         "range_at": "09:22",
         "range_side": "High",
-        "range_price": 68.99
+        "range_price": 68.99,
+        "ten_at": "12:00",
+        "ten_price": 66.5,
+        "ten_volume": 49074188,
+        "ten_pct": 10.0033
       },
       {
         "symbol": "GUJVICTORY",
@@ -578,7 +582,11 @@
         "volume_pct": 1.0974,
         "range_at": "10:25",
         "range_side": "High",
-        "range_price": 571.15
+        "range_price": 571.15,
+        "ten_at": "11:28",
+        "ten_price": 563.6,
+        "ten_volume": 3279619,
+        "ten_pct": 10.1102
       },
       {
         "symbol": "AEROFLEX",
@@ -869,6 +877,21 @@
         "volume_pct": 1.0009
       },
       {
+        "symbol": "PARAGMILK",
+        "issue_size": 125609554,
+        "mcap_cr": 4515.66,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:24",
+        "volume_price": 376.7,
+        "volume": 1422080,
+        "volume_pct": 1.1321,
+        "range_at": "11:24",
+        "range_side": "High",
+        "range_price": 376.7
+      },
+      {
         "symbol": "HEGAM",
         "issue_size": 329798912,
         "mcap_cr": 11444.02,
@@ -879,11 +902,110 @@
         "volume_price": 363.35,
         "volume": 3328451,
         "volume_pct": 1.0092
+      },
+      {
+        "symbol": "MIIL",
+        "issue_size": 21723750,
+        "mcap_cr": 1746.81,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:34",
+        "volume_price": 775.0,
+        "volume": 227962,
+        "volume_pct": 1.0494
+      },
+      {
+        "symbol": "GRMOVER",
+        "issue_size": 207210000,
+        "mcap_cr": 1825.73,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "11:38",
+        "volume_price": 84.35,
+        "volume": 2099040,
+        "volume_pct": 1.013,
+        "range_at": "11:41",
+        "range_side": "Low",
+        "range_price": 82.99
+      },
+      {
+        "symbol": "HONASA",
+        "issue_size": 326024216,
+        "mcap_cr": 18219.86,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:51",
+        "volume_price": 578.5,
+        "volume": 3261662,
+        "volume_pct": 1.0004
+      },
+      {
+        "symbol": "URBANCO",
+        "issue_size": 1702437013,
+        "mcap_cr": 32576.13,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:51",
+        "volume_price": 201.0,
+        "volume": 17047060,
+        "volume_pct": 1.0013
+      },
+      {
+        "symbol": "MSTCLTD",
+        "issue_size": 70400000,
+        "mcap_cr": 4284.9,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:53",
+        "volume_price": 632.6,
+        "volume": 704133,
+        "volume_pct": 1.0002
+      },
+      {
+        "symbol": "PROTEAN",
+        "issue_size": 40779165,
+        "mcap_cr": 2738.73,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:55",
+        "volume_price": 701.9,
+        "volume": 410352,
+        "volume_pct": 1.0063
+      },
+      {
+        "symbol": "SETL",
+        "issue_size": 199491662,
+        "mcap_cr": 10010.49,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:57",
+        "volume_price": 550.3,
+        "volume": 2012740,
+        "volume_pct": 1.0089
+      },
+      {
+        "symbol": "NATCOPHARM",
+        "issue_size": 196167953,
+        "mcap_cr": 16384.93,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:00",
+        "volume_price": 887.1,
+        "volume": 1989175,
+        "volume_pct": 1.014
       }
     ],
-    "minute_checks": 153,
-    "cursor": "JYOTIRES",
-    "hot_cursor": "BAJAJHCARE"
+    "minute_checks": 150,
+    "cursor": "PARKHOSPS",
+    "hot_cursor": "JAIBALAJI"
   },
   "quotes": {}
 }
