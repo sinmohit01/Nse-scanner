@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "17 Dec 2026, 06:29 PM IST",
-  "updated_ist": "18 Dec 2026, 01:14:51 PM IST",
+  "updated_ist": "18 Dec 2026, 01:59:54 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -296,7 +296,7 @@
   "volume_scan": {
     "day": "2026-12-18",
     "as_of": "2026-12-17",
-    "checked_at": "13:14:51",
+    "checked_at": "13:59:54",
     "checked": 1537,
     "total": 1539,
     "hits": [
@@ -890,7 +890,10 @@
         "volume_at": "11:06",
         "volume_price": 2165.6,
         "volume": 2883833,
-        "volume_pct": 1.0025
+        "volume_pct": 1.0025,
+        "range_at": "13:53",
+        "range_price": 2106.0,
+        "range_side": "Low"
       },
       {
         "symbol": "INCRDFIN",
@@ -1143,7 +1146,10 @@
         "volume_at": "12:32",
         "volume_price": 577.4,
         "volume": 396180,
-        "volume_pct": 1.0003
+        "volume_pct": 1.0003,
+        "range_at": "13:40",
+        "range_price": 572.8,
+        "range_side": "Low"
       },
       {
         "symbol": "SWIGGY",
@@ -1167,7 +1173,10 @@
         "volume_at": "12:35",
         "volume_price": 67.63,
         "volume": 9139213,
-        "volume_pct": 1.0018
+        "volume_pct": 1.0018,
+        "range_at": "13:15",
+        "range_price": 66.96,
+        "range_side": "Low"
       },
       {
         "symbol": "PNBGILTS",
@@ -1216,10 +1225,124 @@
         "volume_price": 3840.9,
         "volume": 460183,
         "volume_pct": 1.0005
+      },
+      {
+        "symbol": "RENUKA",
+        "issue_size": 2128489773,
+        "mcap_cr": 4112.24,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:16",
+        "volume_price": 20.01,
+        "volume": 21445100,
+        "volume_pct": 1.0075
+      },
+      {
+        "symbol": "KALYANKJIL",
+        "issue_size": 1032750972,
+        "mcap_cr": 73015.49,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:18",
+        "volume_price": 722.4,
+        "volume": 10333440,
+        "volume_pct": 1.0006
+      },
+      {
+        "symbol": "ONEPOINT",
+        "issue_size": 262936776,
+        "mcap_cr": 2466.08,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:25",
+        "volume_price": 93.58,
+        "volume": 2644226,
+        "volume_pct": 1.0057,
+        "range_at": "13:36",
+        "range_side": "Low",
+        "range_price": 93.37
+      },
+      {
+        "symbol": "MTARTECH",
+        "issue_size": 30759591,
+        "mcap_cr": 21883.91,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:26",
+        "volume_price": 7175.0,
+        "volume": 307658,
+        "volume_pct": 1.0002,
+        "range_at": "13:26",
+        "range_side": "Low",
+        "range_price": 7175.0
+      },
+      {
+        "symbol": "ASIANENE",
+        "issue_size": 48662651,
+        "mcap_cr": 1459.88,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:33",
+        "volume_price": 294.0,
+        "volume": 486973,
+        "volume_pct": 1.0007
+      },
+      {
+        "symbol": "SBC",
+        "issue_size": 476190000,
+        "mcap_cr": 3978.09,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:34",
+        "volume_price": 84.56,
+        "volume": 4851849,
+        "volume_pct": 1.0189
+      },
+      {
+        "symbol": "APLAPOLLO",
+        "issue_size": 277658405,
+        "mcap_cr": 46368.95,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "13:45",
+        "volume_price": 1644.0,
+        "volume": 2785574,
+        "volume_pct": 1.0032
+      },
+      {
+        "symbol": "SPAL",
+        "issue_size": 125694415,
+        "mcap_cr": 3048.72,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "13:49",
+        "volume_price": 241.0,
+        "volume": 1257365,
+        "volume_pct": 1.0003
+      },
+      {
+        "symbol": "KOPRAN",
+        "issue_size": 48287601,
+        "mcap_cr": 1461.91,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:50",
+        "volume_price": 302.0,
+        "volume": 483413,
+        "volume_pct": 1.0011
       }
     ],
-    "minute_checks": 155,
-    "cursor": "SHREEPUSHK",
+    "minute_checks": 157,
+    "cursor": "SULA",
     "hot_cursor": "ITDC"
   },
   "quotes": {}
