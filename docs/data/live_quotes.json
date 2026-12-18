@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "17 Dec 2026, 06:29 PM IST",
-  "updated_ist": "18 Dec 2026, 03:30:49 PM IST",
+  "updated_ist": "18 Dec 2026, 03:59:54 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -296,8 +296,8 @@
   "volume_scan": {
     "day": "2026-12-18",
     "as_of": "2026-12-17",
-    "checked_at": "15:30:49",
-    "checked": 1535,
+    "checked_at": "15:59:54",
+    "checked": 1537,
     "total": 1539,
     "hits": [
       {
@@ -1774,6 +1774,33 @@
         "volume_pct": 1.0007
       },
       {
+        "symbol": "CCAVENUE",
+        "issue_size": 348947763,
+        "mcap_cr": 4049.54,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:20",
+        "volume_price": 121.0,
+        "volume": 3742962,
+        "volume_pct": 1.0726,
+        "range_at": "15:21",
+        "range_side": "High",
+        "range_price": 121.65
+      },
+      {
+        "symbol": "CGCL",
+        "issue_size": 962153962,
+        "mcap_cr": 23581.43,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:20",
+        "volume_price": 257.7,
+        "volume": 9652370,
+        "volume_pct": 1.0032
+      },
+      {
         "symbol": "WABAG",
         "issue_size": 62491568,
         "mcap_cr": 11595.31,
@@ -1834,6 +1861,18 @@
         "volume_pct": 1.0029
       },
       {
+        "symbol": "RADICO",
+        "issue_size": 133982398,
+        "mcap_cr": 59252.38,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:28",
+        "volume_price": 4272.9,
+        "volume": 1385707,
+        "volume_pct": 1.0342
+      },
+      {
         "symbol": "SHIPROCKET",
         "issue_size": 727577587,
         "mcap_cr": 8212.9,
@@ -1844,6 +1883,18 @@
         "volume_price": 115.5,
         "volume": 7307726,
         "volume_pct": 1.0044
+      },
+      {
+        "symbol": "BEML",
+        "issue_size": 83289000,
+        "mcap_cr": 19262.25,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:30",
+        "volume_price": 2420.0,
+        "volume": 836748,
+        "volume_pct": 1.0046
       },
       {
         "symbol": "KEC",
@@ -1858,9 +1909,9 @@
         "volume_pct": 1.0016
       }
     ],
-    "minute_checks": 157,
-    "cursor": "ABCAPITAL",
-    "hot_cursor": "AWHCL"
+    "minute_checks": 156,
+    "cursor": "AIIL",
+    "hot_cursor": "AGIIL"
   },
   "quotes": {}
 }
