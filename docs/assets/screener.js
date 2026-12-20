@@ -1,7 +1,7 @@
 import {
   mainTabs, sections, metrics, defaults, fields, fieldHelp, baseColumns, columnOptions, chips,
   filtersFor, isFresh, needsScanRefresh, parseIST, recentQuotes, istDay, sessionTriggers, volumeSession, buildSources, rowData, filterRows, sortRows, csvContent,
-} from './model.js?v=volume3';
+} from './model.js?v=volume4';
 import { icon } from './icons.js';
 
 const $ = id => document.getElementById(id);
@@ -28,6 +28,9 @@ const saved = new Set(read('amx_watchlist', []));
 const triggerKey = 'amx_daily_triggers';
 let historyToday = sessionTriggers(istDay(), read(triggerKey, null));
 const volumeTab = () => tab==='volume' || tab==='both';
+let allVolume = false;
+const morningView = () => tab==='volume' && !allVolume;
+const scanList = id => sources.lists[id==='volume' && !allVolume ? 'morning' : id];
 const volumeKey = 'amx_volume_session';
 let volumeToday = volumeSession(istDay(), read(volumeKey, null));
 let sound = false, nextScanCheck = 0;
@@ -63,6 +66,8 @@ function inGroup(id) {
 }
 function route() {
   let id = location.hash.slice(1) || (location.pathname.endsWith('/ipo.html') ? 'ipo' : 'all');
+  allVolume = id==='volume-all';
+  if (allVolume) id='volume';
   if (!Object.hasOwn(mainTabs,id) && !['ipo','bulk','saved'].includes(id)) id = 'all';
   tab = id;
   group = inGroup(tab);
@@ -73,7 +78,7 @@ function resetView() {
   key = tab === 'bulk' && bulkDay === 'smart' ? 'smart' : tab;
   filters = {};
   page = 1;
-  sortKey = defaults[key];
+  sortKey = morningView() ? 'range_at' : defaults[key];
   sortDir = key === 'live' ? 1 : -1;
   selectedColumns = getColumns();
   if (!selectedColumns.includes(sortKey)) { sortKey='symbol'; sortDir=1; }
@@ -131,21 +136,27 @@ function summary() {
     return;
   }
   if (volumeTab()) {
-    const v = volumeToday, hits = sources.lists[tab], matches = sources.lists.both;
+    const v = volumeToday, hits = scanList(tab), matches = sources.lists.both;
     const both = tab==='both';
     const checked = v.checked_at ? 'Scan '+esc(v.checked_at)+' IST · '+format.format(v.checked)+'/'+format.format(v.total)+' screened' : 'Waiting for today’s scan';
+    const morning = morningView();
     const breaks = side => {
       const n = hits.filter(r => r.range_side === side).length;
-      return n+' '+side.toLowerCase()+' break'+(n===1?'':'s');
+      return n+' '+side.toLowerCase()+(morning ? '' : ' break'+(n===1?'':'s'));
     };
+    const views = `<div class="seg volume-views" role="group" aria-label="1% volume view">
+      <a href="#volume" ${morning?'aria-current="page"':''}>Morning breaks · ${sources.lists.morning.length}</a>
+      <a href="#volume-all" ${morning?'':'aria-current="page"'}>All 1% · ${v.hits.length}</a>
+    </div>`;
     $('summary').innerHTML = `<div class="volume-info">
-      <div class="volume-line"><strong>${both ? '1% + 10% volume' : '1% of issued shares'}</strong>
-        ${both ? `<a class="volume-link" href="#volume">All 1% hits · ${v.hits.length}</a>` : `<a class="volume-link" href="#both">1% + 10% · ${matches.length}</a>`}
+      <div class="volume-line">${both ? '<strong>1% + 10% volume</strong>' : views}
+        ${both ? `<a class="volume-link" href="#volume-all">All 1% hits · ${v.hits.length}</a>` : `<a class="volume-link" href="#both">1% + 10% · ${matches.length}</a>`}
         <span class="sky">${hits.filter(r=>r.bulk_complete && r.bulk_days===0).length} NEW</span>
         <span class="green">${breaks('High')}</span><span class="red">${breaks('Low')}</span>
         <span class="vol-time">${checked}</span></div>
-      ${matches.length && !both ? `<a href="#both" class="volume-names">Reached both · ${matches.map(r=>esc(r.symbol)).join(' · ')}</a>` : ''}
-      <p>${both ? 'Only stocks that reached both volume levels today. 10% volume does not confirm an NSE bulk deal.' : 'NSE stocks above ₹1,000 Cr. NEW means no bulk deal in the prior 7 sessions.'} Times mark completed candles (IST). Signals may appear later during batch checks.</p>
+      ${matches.length && !both && !morning ? `<a href="#both" class="volume-names">Reached both · ${matches.map(r=>esc(r.symbol)).join(' · ')}</a>` : ''}
+      ${morning ? '<p><strong>1% of issued shares traded by 10:30 IST.</strong> First 1m close beyond the day’s high or low 1–10 minutes later. Same-minute breaks excluded.</p>' : ''}
+      <p>${both ? 'Only stocks that reached both volume levels today. 10% volume does not confirm an NSE bulk deal.' : 'NSE above ₹1,000 Cr. NEW = no bulk deal in 7 prior sessions.'} Candle close times in IST. Scans may lag.</p>
       </div>`;
     return;
   }
@@ -194,7 +205,7 @@ function header() {
 function tabs() {
   let html = '';
   if (group === 'screener') {
-    html = Object.entries(mainTabs).map(([id, label]) => `<a href="#${id}" ${id===tab?'aria-current="page"':''}>${id==='live'?icon('zap',15):''}${label}<small>${format.format(sources.lists[id].length)}</small></a>`).join('');
+    html = Object.entries(mainTabs).map(([id, label]) => `<a href="#${id}" ${id===tab?'aria-current="page"':''}>${id==='live'?icon('zap',15):''}${label}<small>${format.format(scanList(id).length)}</small></a>`).join('');
   } else if (tab === 'bulk') {
     html = [...sources.days.map((d,i) => ['day'+i, d.label]), ['smart','Smart Money']].map(([id,label]) =>
       `<button data-day="${id}" aria-pressed="${bulkDay===id}">${esc(label)}<small>${sources.lists[id].length}</small></button>`).join('');
@@ -223,7 +234,9 @@ const options = {
   direction: ['Any change',['up','Gainers'],['down','Losers']],
 };
 function select(name, extra='') {
-  const [title,...pairs] = options[name];
+  const [title,...pairs] = name==='volView' && morningView()
+    ? ['All breaks', ...options.volView.slice(1).filter(([value])=>['High','Low'].includes(value))]
+    : options[name];
   const value = filters[name] || '';
   const list = [['',title],...pairs];
   const label = list.find(p=>String(p[0])===value)?.[1] || title;
@@ -333,7 +346,7 @@ function table() {
   document.querySelector('[data-do="csv"]').disabled = !count;
   const sort = sortDir===1 ? 'ascending' : 'descending';
   $('head').innerHTML = `<tr>${selectedColumns.map(k => {
-    const label = fields[k];
+    const label = morningView() && k==='volume_at' ? '1% time' : fields[k];
     const name = k===sortKey ? sort : 'sort';
     return `<th scope="col" class="c-${k}" ${k===sortKey?'aria-sort="'+sort+'"':''} title="${esc(fieldHelp[k]||label)}">
       ${k==='trend' ? label : `<button data-sort="${k}">${label}${icon(name,14)}</button>`}</th>`;
@@ -347,9 +360,12 @@ function table() {
     const empty = rows.length===0;
     const text = !empty ? 'No stocks match these filters' : key==='saved' ? 'Your watchlist is empty' :
       key==='both' ? (volumeToday.checked ? 'No stocks have reached both volume levels today' : 'Waiting for today’s completed candles') :
+      morningView() && volumeToday.hits.length ? 'No 1% stocks match the morning break rule' :
       key==='volume' ? (volumeToday.checked ? 'No 1% crossings recorded today' : 'Waiting for today’s completed candles') :
       key==='live' ? 'No triggers recorded today' : key==='smart' ? 'No qualifying Smart Money deals' : 'No stocks in this scan';
-    const action = !empty ? btn('reset','Reset filters') : (key==='live' || volumeTab()) ? btn('refresh','Refresh quotes','refresh') :
+    const action = !empty ? btn('reset','Reset filters') :
+      morningView() && volumeToday.hits.length ? '<a href="#volume-all" class="btn">View all 1% hits</a>' :
+      (key==='live' || volumeTab()) ? btn('refresh','Refresh quotes','refresh') :
       key==='smart' ? '<button class="btn" data-day="day0">See all deals</button>' :
         '<a class="btn" href="#all">Browse all stocks</a>';
     $('empty').innerHTML = `${icon(key==='saved'?'star':key==='live'?'zap':'search',28)}<h3>${text}</h3>${action}`;
@@ -366,7 +382,7 @@ function render(fromPoll = false) {
   date = volumeTab() ? volumeToday.day : key==='live' ? historyToday.trigger_date : key==='ipo' ? ipo.trade_date : ['all','saved'].includes(key) ? market.trade_date || scan.trade_date :
     key==='bulk' ? sources.days[Number(bulkDay.slice(3))]?.date || scan.trade_date : scan.trade_date;
   const context = {stockMap:sources.stockMap, dates:market.dates || [], date:key==='bulk'?scan.trade_date:date, feed:currentFeed};
-  const list = sources.lists[tab==='bulk'?bulkDay:tab] || [];
+  const list = scanList(tab==='bulk'?bulkDay:tab) || [];
   rows = list.map(row => rowData(row,key,context));
   header();
   summary();
@@ -392,7 +408,7 @@ function showFilters() {
   const checks = filtersFor[key].map(name => check(name,chips[name][0],filters[name])).join('');
   const number = (name,label) => `<label class="field">${label} (₹)<input type="number" min="0" step="any" name="${name}" placeholder="Any" value="${esc(filters[name])}"></label>`;
   show('Filters',`<form id="filter-form"><div class="filter-grid">${controls}${number('min','Min price')}${number('max','Max price')}</div>
-    ${key==='volume'?'<p>First 3 uses previous-session bulk deals and the earliest confirmed breaks by 10:30 IST. Price filters use the 1% candle close.</p>':key==='both'?'<p>Price filters use the 10% candle close. NEW means no bulk deal in the prior 7 sessions.</p>':''}
+    ${morningView()?'<p>Price filters use the 1% candle close.</p>':key==='volume'?'<p>First 3 uses previous-session bulk deals and the earliest confirmed breaks by 10:30 IST. Price filters use the 1% candle close.</p>':key==='both'?'<p>Price filters use the 10% candle close. NEW means no bulk deal in the prior 7 sessions.</p>':''}
     <h3>Quick filters</h3>${checks}
     ${tab==='all' ? `<h3>Market activity</h3><select name="signal" aria-label="Market activity"><option value="">All stocks</option>${Object.entries(metrics).map(([id,[title]])=>`<option value="${id}" ${id===filters.signal?'selected':''}>${title}</option>`).join('')}</select>` : ''}
     </form>`,'',btn('reset','Reset filters')+'<button form="filter-form" class="btn primary">Apply filters</button>');
@@ -498,7 +514,7 @@ function exportCsv() {
   const data = csvContent(matched,selectedColumns,date);
   const url = URL.createObjectURL(new Blob([data], {type:'text/csv;charset=utf-8'}));
   const link = document.createElement('a');
-  link.download = `AMX-${key}-${date}.csv`;
+  link.download = `AMX-${morningView()?'morning-breaks':key}-${date}.csv`;
   link.href = url;
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);

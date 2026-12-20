@@ -62,7 +62,7 @@ export const fieldHelp = {
 };
 export const baseColumns = {
   both: 'symbol volume_at ten_at last_bulk volume_price ten_price range_side range_at mcap_cr',
-  volume: 'symbol volume_at last_bulk ten_at volume_price volume_pct range_side range_at mcap_cr',
+  volume: 'symbol volume_at range_at range_side last_bulk ten_at volume_price volume_pct mcap_cr',
   all: 'symbol price change trend volume rvol mcap_cr',
   saved: 'symbol price change trend volume rvol mcap_cr',
   red: 'symbol price change trend pause_age rvol streak status distance',
@@ -222,6 +222,17 @@ export function volumeSession(day, ...snapshots) {
   return {...meta, day, hits:[...hits.values()]};
 }
 
+// Use the first recorded break, even when it occurred on the crossing candle.
+// A later move cannot turn a same-minute break into a qualifying signal.
+function morningBreak({volume_at, range_at, range_side}) {
+  const minutes = time => /^\d{2}:[0-5]\d$/.test(time)
+    ? Number(time.slice(0,2))*60 + Number(time.slice(3)) : NaN;
+  const crossing = minutes(volume_at);
+  const gap = minutes(range_at) - crossing;
+  return crossing >= 9*60+16 && crossing <= 10*60+30 && gap >= 1 && gap <= 10
+    && (range_side==='High' || range_side==='Low');
+}
+
 function volumeRows(snapshot) {
   if (!snapshot) return [];
   const early = snapshot.hits.filter(r=>r.last_bulk && r.last_bulk===snapshot.as_of && r.range_at && r.range_at<='10:30')
@@ -249,7 +260,8 @@ export function buildSources(market, scan, ipo, feed, saved) {
     [{label: scan.bulk_deals_all?.[0]?.date || 'Latest', deals: scan.bulk_deals_all || []}];
   const volume = volumeRows(feed.volume_scan);
   const lists = {
-    volume, both: volume.filter(r=>r.volume_at && r.ten_at && r.ten_at >= r.volume_at),
+    volume, morning: volume.filter(morningBreak),
+    both: volume.filter(r=>r.volume_at && r.ten_at && r.ten_at >= r.volume_at),
     all: stocks, red: (scan.red_pause || []).map(r=>({...r,hit:redHits.get(r.symbol)})), pos: scan.positive_green || [], w52: scan.w52_breakouts || [],
     trig: scan.triggered_today || [], uc: (scan.upper_circuit || []).map(r=>({...r,hit:ucHits.get(r.symbol)})), live: triggers,
     ipo: ipo.ipos || [], smart: scan.bulk_deals || [], ...Object.fromEntries(days.map((d,i) => ['day'+i,d.deals])),

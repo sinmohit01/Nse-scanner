@@ -189,3 +189,34 @@ test('combined tab requires both thresholds and preserves independent times acro
   assert.match(csvContent(lists.both,['symbol','volume_at','ten_at'],day),/"A","09:20","10:10"/);
   assert.equal(volumeSession('2026-12-16',snapshot).hits.length,0);
 });
+
+test('morning breaks require a separate first break 1–10 minutes after 1% by 10:30 IST', () => {
+  const day='2026-12-18';
+  const hit = (symbol,volume_at,range_at,range_side='High') =>
+    ({symbol,volume_at,range_at,range_side,bulk_complete:true,bulk_days:0});
+  const hits=[
+    hit('OPEN','09:16','09:17'),
+    {...hit('HOUR','09:55','10:05','Low'),last_bulk:'2026-12-17',bulk_days:1},
+    hit('LIMIT','10:30','10:40'),
+    hit('LATE','10:31','10:32'),
+    hit('SLOW','09:50','10:01'),
+    {...hit('SAME','09:50','09:50'),ten_at:'10:28'},
+    hit('EARLY','09:30','09:29'),
+    hit('PENDING','09:30',null),
+    hit('INVALID','09:59','09:61'),
+    hit('NODIRECTION','09:35','09:38',null),
+  ];
+  const listsFor = volume_scan => buildSources({},{},{},{volume_scan},new Set()).lists;
+  const snapshot=volumeSession(day,{day,hits},{day,hits:[
+    {symbol:'HOUR',volume_at:'09:55'},hit('SAME','09:50','09:51'),
+  ]});
+  const lists=listsFor(snapshot);
+  assert.deepEqual(lists.morning.map(r=>r.symbol),['OPEN','HOUR','LIMIT']);
+  assert.deepEqual(lists.morning.map(r=>r.last_bulk),['NEW','2026-12-17','NEW']);
+  assert.deepEqual(filterRows(lists.morning,{volView:'Low'}).map(r=>r.symbol),['HOUR']);
+  assert.equal(lists.volume.length,hits.length);
+  assert.deepEqual(lists.both.map(r=>r.symbol),['SAME']);
+  const next=volumeSession(day,snapshot,{day,hits:[hit('PENDING','09:30','09:32')]});
+  assert.equal(listsFor(next).morning.length,4);
+  assert.equal(listsFor(volumeSession('2026-12-21',next)).morning.length,0);
+});
