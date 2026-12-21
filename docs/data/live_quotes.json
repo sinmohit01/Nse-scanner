@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "18 Dec 2026, 07:29 PM IST",
-  "updated_ist": "21 Dec 2026, 12:11:31 PM IST",
+  "updated_ist": "21 Dec 2026, 01:31:34 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -278,9 +278,35 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "AVANTIFEED",
+      "mcap_cr": 10820.6,
+      "indices": [
+        "NIFTY500"
+      ],
+      "close": 794.2,
+      "rvol": 1.34,
+      "peak_rvol": 58.23,
+      "streak": 5,
+      "entry_above": 802.5,
+      "sl_below": 761.86,
+      "sl_pct": 5.06,
+      "turnover_cr": 98.3,
+      "pause_age": 2,
+      "red_date": "17 Dec",
+      "is_mid_small": true,
+      "w52_high": 1593.8,
+      "pct_from_52w": -50.17,
+      "w52_date": "21-APR-2026",
+      "breakout_at": "12:48 PM IST",
+      "breakout_high": 808.85,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 11,
+  "live_triggers_count": 12,
   "uc_live_triggers": [
     {
       "symbol": "INDOKEM",
@@ -313,7 +339,7 @@
   "volume_scan": {
     "day": "2026-12-21",
     "as_of": "2026-12-18",
-    "checked_at": "12:11:31",
+    "checked_at": "13:31:34",
     "checked": 1535,
     "total": 1537,
     "hits": [
@@ -445,7 +471,11 @@
         "volume_pct": 1.0097,
         "range_at": "09:47",
         "range_side": "High",
-        "range_price": 264.08
+        "range_price": 264.08,
+        "ten_at": "12:45",
+        "ten_price": 274.03,
+        "ten_volume": 97252955,
+        "ten_pct": 10.0556
       },
       {
         "symbol": "PRISMOYO",
@@ -514,7 +544,10 @@
         "volume_at": "09:47",
         "volume_price": 30.4,
         "volume": 3846580,
-        "volume_pct": 1.0066
+        "volume_pct": 1.0066,
+        "range_at": "12:14",
+        "range_price": 29.82,
+        "range_side": "Low"
       },
       {
         "symbol": "AFFLE",
@@ -789,7 +822,10 @@
         "volume_at": "10:43",
         "volume_price": 1642.5,
         "volume": 577071,
-        "volume_pct": 1.0074
+        "volume_pct": 1.0074,
+        "range_at": "12:42",
+        "range_price": 1675.2,
+        "range_side": "High"
       },
       {
         "symbol": "CUB",
@@ -906,7 +942,10 @@
         "volume_at": "11:37",
         "volume_price": 207.54,
         "volume": 1748934,
-        "volume_pct": 1.0162
+        "volume_pct": 1.0162,
+        "range_at": "12:41",
+        "range_price": 209.51,
+        "range_side": "High"
       },
       {
         "symbol": "PROTEAN",
@@ -972,7 +1011,10 @@
         "volume_at": "11:47",
         "volume_price": 149.51,
         "volume": 1407482,
-        "volume_pct": 1.0618
+        "volume_pct": 1.0618,
+        "range_at": "12:28",
+        "range_price": 154.3,
+        "range_side": "High"
       },
       {
         "symbol": "CGCL",
@@ -1011,11 +1053,197 @@
         "volume_at": "12:05",
         "volume_price": 466.9,
         "volume": 336924,
-        "volume_pct": 1.0008
+        "volume_pct": 1.0008,
+        "range_at": "12:18",
+        "range_price": 462.3,
+        "range_side": "Low"
+      },
+      {
+        "symbol": "SMT",
+        "issue_size": 101646778,
+        "mcap_cr": 5394.9,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:12",
+        "volume_price": 583.0,
+        "volume": 1016964,
+        "volume_pct": 1.0005,
+        "range_at": "12:29",
+        "range_side": "High",
+        "range_price": 593.0
+      },
+      {
+        "symbol": "LALBABA",
+        "issue_size": 118498284,
+        "mcap_cr": 6033.34,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "12:14",
+        "volume_price": 513.0,
+        "volume": 1192441,
+        "volume_pct": 1.0063,
+        "range_at": "12:14",
+        "range_side": "High",
+        "range_price": 513.0
+      },
+      {
+        "symbol": "TEMPSENS",
+        "issue_size": 83832691,
+        "mcap_cr": 4960.8,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:15",
+        "volume_price": 603.85,
+        "volume": 839746,
+        "volume_pct": 1.0017
+      },
+      {
+        "symbol": "DHANBANK",
+        "issue_size": 394698851,
+        "mcap_cr": 1570.9,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:18",
+        "volume_price": 39.99,
+        "volume": 3947346,
+        "volume_pct": 1.0001
+      },
+      {
+        "symbol": "TFCILTD",
+        "issue_size": 462977240,
+        "mcap_cr": 7772.46,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:19",
+        "volume_price": 169.0,
+        "volume": 4962806,
+        "volume_pct": 1.0719
+      },
+      {
+        "symbol": "TEJASNET",
+        "issue_size": 178097603,
+        "mcap_cr": 6903.06,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:21",
+        "volume_price": 405.4,
+        "volume": 1783532,
+        "volume_pct": 1.0014,
+        "range_at": "12:28",
+        "range_side": "High",
+        "range_price": 412.75
+      },
+      {
+        "symbol": "NACLIND",
+        "issue_size": 234243330,
+        "mcap_cr": 2703.64,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:26",
+        "volume_price": 123.63,
+        "volume": 2376918,
+        "volume_pct": 1.0147
+      },
+      {
+        "symbol": "CENTUM",
+        "issue_size": 14762016,
+        "mcap_cr": 7771.46,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:27",
+        "volume_price": 5326.0,
+        "volume": 147935,
+        "volume_pct": 1.0021
+      },
+      {
+        "symbol": "VIKRAMSOLR",
+        "issue_size": 362354381,
+        "mcap_cr": 5866.52,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:38",
+        "volume_price": 151.3,
+        "volume": 3674540,
+        "volume_pct": 1.0141,
+        "range_at": "13:09",
+        "range_side": "Low",
+        "range_price": 147.16
+      },
+      {
+        "symbol": "SBC",
+        "issue_size": 476190000,
+        "mcap_cr": 3949.52,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:52",
+        "volume_price": 82.52,
+        "volume": 4841263,
+        "volume_pct": 1.0167
+      },
+      {
+        "symbol": "APEX",
+        "issue_size": 31250000,
+        "mcap_cr": 1140.31,
+        "last_bulk": "2026-12-15",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "13:05",
+        "volume_price": 370.9,
+        "volume": 329600,
+        "volume_pct": 1.0547,
+        "range_at": "13:06",
+        "range_side": "High",
+        "range_price": 377.05
+      },
+      {
+        "symbol": "INA",
+        "issue_size": 220451875,
+        "mcap_cr": 1941.96,
+        "last_bulk": "2026-12-16",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "13:05",
+        "volume_price": 80.34,
+        "volume": 2207426,
+        "volume_pct": 1.0013
+      },
+      {
+        "symbol": "AVANTIFEED",
+        "issue_size": 136245630,
+        "mcap_cr": 10820.63,
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "13:17",
+        "volume_price": 822.75,
+        "volume": 1370267,
+        "volume_pct": 1.0057
+      },
+      {
+        "symbol": "ENCUBE",
+        "issue_size": 304926240,
+        "mcap_cr": 30320.34,
+        "last_bulk": "2026-12-10",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "13:31",
+        "volume_price": 1042.5,
+        "volume": 3104455,
+        "volume_pct": 1.0181
       }
     ],
-    "minute_checks": 156,
-    "cursor": "INDNIPPON",
+    "minute_checks": 157,
+    "cursor": "JNPR",
     "hot_cursor": "ETL"
   },
   "quotes": {}
