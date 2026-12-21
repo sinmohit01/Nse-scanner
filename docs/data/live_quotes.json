@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "18 Dec 2026, 07:29 PM IST",
-  "updated_ist": "21 Dec 2026, 11:14:55 AM IST",
+  "updated_ist": "21 Dec 2026, 12:11:31 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -254,9 +254,33 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "GOKEX",
+      "mcap_cr": 6842.3,
+      "indices": [],
+      "close": 933.75,
+      "rvol": 1.02,
+      "peak_rvol": 11.74,
+      "streak": 10,
+      "entry_above": 955.65,
+      "sl_below": 925.42,
+      "sl_pct": 3.16,
+      "turnover_cr": 56.0,
+      "pause_age": 1,
+      "red_date": "18 Dec",
+      "is_mid_small": true,
+      "w52_high": 985.0,
+      "pct_from_52w": -5.2,
+      "w52_date": "15-DEC-2026",
+      "breakout_at": "11:32 AM IST",
+      "breakout_high": 960.0,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 10,
+  "live_triggers_count": 11,
   "uc_live_triggers": [
     {
       "symbol": "INDOKEM",
@@ -289,7 +313,7 @@
   "volume_scan": {
     "day": "2026-12-21",
     "as_of": "2026-12-18",
-    "checked_at": "11:14:55",
+    "checked_at": "12:11:31",
     "checked": 1535,
     "total": 1537,
     "hits": [
@@ -544,7 +568,11 @@
         "volume_pct": 1.0456,
         "range_at": "10:08",
         "range_side": "High",
-        "range_price": 305.76
+        "range_price": 305.76,
+        "ten_at": "11:58",
+        "ten_price": 322.14,
+        "ten_volume": 5829876,
+        "ten_pct": 10.6475
       },
       {
         "symbol": "DATAPATTNS",
@@ -746,7 +774,10 @@
         "volume_at": "10:41",
         "volume_price": 166.2,
         "volume": 740463,
-        "volume_pct": 1.0013
+        "volume_pct": 1.0013,
+        "range_at": "11:45",
+        "range_price": 167.5,
+        "range_side": "High"
       },
       {
         "symbol": "TONBO",
@@ -812,12 +843,180 @@
         "volume_at": "11:05",
         "volume_price": 12125.0,
         "volume": 111345,
-        "volume_pct": 1.0031
+        "volume_pct": 1.0031,
+        "range_at": "11:17",
+        "range_price": 12226.0,
+        "range_side": "High"
+      },
+      {
+        "symbol": "OAL",
+        "issue_size": 33653576,
+        "mcap_cr": 1458.71,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:16",
+        "volume_price": 478.75,
+        "volume": 341822,
+        "volume_pct": 1.0157
+      },
+      {
+        "symbol": "GCSL",
+        "issue_size": 24159346,
+        "mcap_cr": 2209.98,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:21",
+        "volume_price": 915.8,
+        "volume": 315767,
+        "volume_pct": 1.307
+      },
+      {
+        "symbol": "ZENTEC",
+        "issue_size": 90290356,
+        "mcap_cr": 16794.91,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:27",
+        "volume_price": 1921.0,
+        "volume": 903437,
+        "volume_pct": 1.0006
+      },
+      {
+        "symbol": "AGIIL",
+        "issue_size": 135374746,
+        "mcap_cr": 5129.35,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 3,
+        "bulk_complete": true,
+        "volume_at": "11:36",
+        "volume_price": 379.9,
+        "volume": 1562937,
+        "volume_pct": 1.1545
+      },
+      {
+        "symbol": "MARSONS",
+        "issue_size": 172100000,
+        "mcap_cr": 3503.78,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "11:37",
+        "volume_price": 207.54,
+        "volume": 1748934,
+        "volume_pct": 1.0162
+      },
+      {
+        "symbol": "PROTEAN",
+        "issue_size": 40779165,
+        "mcap_cr": 3010.52,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:39",
+        "volume_price": 714.3,
+        "volume": 407814,
+        "volume_pct": 1.0001,
+        "range_at": "11:55",
+        "range_side": "Low",
+        "range_price": 711.45
+      },
+      {
+        "symbol": "NH",
+        "issue_size": 204360804,
+        "mcap_cr": 43240.7,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:43",
+        "volume_price": 1933.2,
+        "volume": 2044418,
+        "volume_pct": 1.0004
+      },
+      {
+        "symbol": "ONEPOINT",
+        "issue_size": 262936776,
+        "mcap_cr": 2457.14,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:43",
+        "volume_price": 97.48,
+        "volume": 2634276,
+        "volume_pct": 1.0019,
+        "range_at": "12:00",
+        "range_side": "Low",
+        "range_price": 93.62
+      },
+      {
+        "symbol": "PCJEWELLER",
+        "issue_size": 9752134855,
+        "mcap_cr": 13448.19,
+        "last_bulk": "2026-12-11",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:43",
+        "volume_price": 13.58,
+        "volume": 97591542,
+        "volume_pct": 1.0007
+      },
+      {
+        "symbol": "SAKSOFT",
+        "issue_size": 132551250,
+        "mcap_cr": 1949.43,
+        "last_bulk": "2026-12-14",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "11:47",
+        "volume_price": 149.51,
+        "volume": 1407482,
+        "volume_pct": 1.0618
+      },
+      {
+        "symbol": "CGCL",
+        "issue_size": 962153962,
+        "mcap_cr": 24798.56,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:49",
+        "volume_price": 233.56,
+        "volume": 9674729,
+        "volume_pct": 1.0055
+      },
+      {
+        "symbol": "V2RETAIL",
+        "issue_size": 364637550,
+        "mcap_cr": 4773.47,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:59",
+        "volume_price": 135.76,
+        "volume": 3652799,
+        "volume_pct": 1.0018,
+        "range_at": "12:00",
+        "range_side": "High",
+        "range_price": 135.98
+      },
+      {
+        "symbol": "BAJAJHCARE",
+        "issue_size": 33665161,
+        "mcap_cr": 1605.83,
+        "last_bulk": "2026-12-18",
+        "bulk_days": 5,
+        "bulk_complete": true,
+        "volume_at": "12:05",
+        "volume_price": 466.9,
+        "volume": 336924,
+        "volume_pct": 1.0008
       }
     ],
-    "minute_checks": 157,
-    "cursor": "FLUOROCHEM",
-    "hot_cursor": "SWSOLAR"
+    "minute_checks": 156,
+    "cursor": "INDNIPPON",
+    "hot_cursor": "ETL"
   },
   "quotes": {}
 }
