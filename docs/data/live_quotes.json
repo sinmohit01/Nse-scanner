@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "18 Dec 2026, 07:29 PM IST",
-  "updated_ist": "21 Dec 2026, 10:09:24 AM IST",
+  "updated_ist": "21 Dec 2026, 10:18:53 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -163,8 +163,8 @@
   "volume_scan": {
     "day": "2026-12-21",
     "as_of": "2026-12-18",
-    "checked_at": "10:09:24",
-    "checked": 1531,
+    "checked_at": "10:18:53",
+    "checked": 1533,
     "total": 1537,
     "hits": [
       {
@@ -435,7 +435,10 @@
         "volume_at": "09:58",
         "volume_price": 281.15,
         "volume": 1422623,
-        "volume_pct": 1.0011
+        "volume_pct": 1.0011,
+        "range_at": "10:12",
+        "range_price": 284.25,
+        "range_side": "High"
       },
       {
         "symbol": "HEROMOTORS",
@@ -460,11 +463,62 @@
         "volume_price": 580.65,
         "volume": 397709,
         "volume_pct": 1.0042
+      },
+      {
+        "symbol": "PARAGMILK",
+        "issue_size": 125609554,
+        "mcap_cr": 4936.46,
+        "last_bulk": "2026-12-18",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:05",
+        "volume_price": 403.05,
+        "volume": 1279852,
+        "volume_pct": 1.0189,
+        "range_at": "10:05",
+        "range_side": "High",
+        "range_price": 403.05
+      },
+      {
+        "symbol": "SUBEXLTD",
+        "issue_size": 562002935,
+        "mcap_cr": 1165.03,
+        "last_bulk": "2026-12-14",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:11",
+        "volume_price": 19.3,
+        "volume": 5662579,
+        "volume_pct": 1.0076
+      },
+      {
+        "symbol": "BLS",
+        "issue_size": 411740908,
+        "mcap_cr": 11948.72,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:17",
+        "volume_price": 290.34,
+        "volume": 4155822,
+        "volume_pct": 1.0093
+      },
+      {
+        "symbol": "JAGSNPHARM",
+        "issue_size": 65957420,
+        "mcap_cr": 1299.56,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:18",
+        "volume_price": 212.35,
+        "volume": 664440,
+        "volume_pct": 1.0074
       }
     ],
-    "minute_checks": 149,
-    "cursor": "ASTRAMICRO",
-    "hot_cursor": "TECHNOCRAF"
+    "minute_checks": 154,
+    "cursor": "DCAL",
+    "hot_cursor": "SWSOLAR"
   },
   "quotes": {}
 }
