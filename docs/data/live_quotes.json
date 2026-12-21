@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "18 Dec 2026, 07:29 PM IST",
-  "updated_ist": "21 Dec 2026, 04:07:50 PM IST",
+  "updated_ist": "21 Dec 2026, 04:10:31 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -365,8 +365,8 @@
   "volume_scan": {
     "day": "2026-12-21",
     "as_of": "2026-12-18",
-    "checked_at": "16:07:50",
-    "checked": 1534,
+    "checked_at": "16:10:31",
+    "checked": 1535,
     "total": 1537,
     "hits": [
       {
@@ -1438,7 +1438,10 @@
         "volume_at": "14:03",
         "volume_price": 4178.0,
         "volume": 392233,
-        "volume_pct": 1.0041
+        "volume_pct": 1.0041,
+        "range_at": "15:26",
+        "range_price": 4189.7,
+        "range_side": "High"
       },
       {
         "symbol": "WAAREEENER",
@@ -1573,7 +1576,10 @@
         "volume_at": "14:58",
         "volume_price": 73.42,
         "volume": 9214799,
-        "volume_pct": 1.008
+        "volume_pct": 1.008,
+        "range_at": "15:27",
+        "range_price": 73.3,
+        "range_side": "Low"
       },
       {
         "symbol": "HONASA",
@@ -1862,8 +1868,8 @@
       }
     ],
     "minute_checks": 158,
-    "cursor": "MCLOUD",
-    "hot_cursor": "NACLIND"
+    "cursor": "NATIONALUM",
+    "hot_cursor": "OLAELEC"
   },
   "quotes": {}
 }
