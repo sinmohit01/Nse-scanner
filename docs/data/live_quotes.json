@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "21 Dec 2026, 06:39 PM IST",
-  "updated_ist": "22 Dec 2026, 09:58:39 AM IST",
+  "updated_ist": "22 Dec 2026, 10:09:29 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -113,8 +113,8 @@
   "volume_scan": {
     "day": "2026-12-22",
     "as_of": "2026-12-21",
-    "checked_at": "09:58:39",
-    "checked": 1518,
+    "checked_at": "10:09:29",
+    "checked": 1521,
     "total": 1529,
     "hits": [
       {
@@ -164,7 +164,11 @@
         "volume_pct": 1.394,
         "range_at": "09:19",
         "range_side": "High",
-        "range_price": 100.02
+        "range_price": 100.02,
+        "ten_at": "10:00",
+        "ten_price": 94.35,
+        "ten_volume": 15369222,
+        "ten_pct": 10.0213
       },
       {
         "symbol": "VIKRAN",
@@ -281,7 +285,11 @@
         "volume_pct": 1.0374,
         "range_at": "09:32",
         "range_side": "High",
-        "range_price": 263.85
+        "range_price": 263.85,
+        "ten_at": "10:08",
+        "ten_price": 276.35,
+        "ten_volume": 6473784,
+        "ten_pct": 10.0354
       },
       {
         "symbol": "TALBROAUTO",
@@ -338,6 +346,21 @@
         "volume_pct": 1.0175
       },
       {
+        "symbol": "VINCOFE",
+        "issue_size": 146488409,
+        "mcap_cr": 2176.52,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "09:54",
+        "volume_price": 160.72,
+        "volume": 1466467,
+        "volume_pct": 1.0011,
+        "range_at": "09:54",
+        "range_side": "High",
+        "range_price": 160.72
+      },
+      {
         "symbol": "ATOMBERG",
         "issue_size": 548723634,
         "mcap_cr": 9400.18,
@@ -348,11 +371,38 @@
         "volume_price": 170.23,
         "volume": 5559481,
         "volume_pct": 1.0132
+      },
+      {
+        "symbol": "JSWHL",
+        "issue_size": 11099625,
+        "mcap_cr": 14009.95,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "09:59",
+        "volume_price": 13586.0,
+        "volume": 116291,
+        "volume_pct": 1.0477
+      },
+      {
+        "symbol": "GUJVICTORY",
+        "issue_size": 73947500,
+        "mcap_cr": 1215.7,
+        "last_bulk": "2026-12-21",
+        "bulk_days": 3,
+        "bulk_complete": true,
+        "volume_at": "10:01",
+        "volume_price": 163.95,
+        "volume": 741188,
+        "volume_pct": 1.0023,
+        "range_at": "10:07",
+        "range_price": 162.74,
+        "range_side": "Low"
       }
     ],
-    "minute_checks": 143,
-    "cursor": "ASTRAZEN",
-    "hot_cursor": "VINYAS"
+    "minute_checks": 149,
+    "cursor": "DIVGIITTS",
+    "hot_cursor": "ELCIDIN"
   },
   "quotes": {}
 }
