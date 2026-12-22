@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "21 Dec 2026, 06:39 PM IST",
-  "updated_ist": "22 Dec 2026, 03:27:26 PM IST",
+  "updated_ist": "22 Dec 2026, 04:05:26 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -137,8 +137,8 @@
   "volume_scan": {
     "day": "2026-12-22",
     "as_of": "2026-12-21",
-    "checked_at": "15:27:26",
-    "checked": 1527,
+    "checked_at": "16:05:26",
+    "checked": 1525,
     "total": 1529,
     "hits": [
       {
@@ -1640,11 +1640,35 @@
         "volume_price": 72.01,
         "volume": 2220575,
         "volume_pct": 1.0073
+      },
+      {
+        "symbol": "V2RETAIL",
+        "issue_size": 364637550,
+        "mcap_cr": 4776.75,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:29",
+        "volume_price": 127.18,
+        "volume": 3686379,
+        "volume_pct": 1.011
+      },
+      {
+        "symbol": "JAYBARMARU",
+        "issue_size": 108250000,
+        "mcap_cr": 1191.94,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:30",
+        "volume_price": 109.0,
+        "volume": 1087239,
+        "volume_pct": 1.0044
       }
     ],
-    "minute_checks": 157,
-    "cursor": "MAHLIFE",
-    "hot_cursor": "BSOFT"
+    "minute_checks": 155,
+    "cursor": "MHRIL",
+    "hot_cursor": "ARIS"
   },
   "quotes": {}
 }
