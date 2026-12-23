@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "22 Dec 2026, 06:34 PM IST",
-  "updated_ist": "23 Dec 2026, 10:00:31 AM IST",
+  "updated_ist": "23 Dec 2026, 10:10:23 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -141,8 +141,8 @@
   "volume_scan": {
     "day": "2026-12-23",
     "as_of": "2026-12-22",
-    "checked_at": "10:00:31",
-    "checked": 1517,
+    "checked_at": "10:10:23",
+    "checked": 1519,
     "total": 1529,
     "hits": [
       {
@@ -313,7 +313,10 @@
         "volume_at": "09:34",
         "volume_price": 2005.5,
         "volume": 470113,
-        "volume_pct": 1.0237
+        "volume_pct": 1.0237,
+        "range_at": "10:09",
+        "range_price": 2036.3,
+        "range_side": "High"
       },
       {
         "symbol": "SCI",
@@ -412,7 +415,10 @@
         "volume_at": "09:46",
         "volume_price": 868.2,
         "volume": 244002,
-        "volume_pct": 1.01
+        "volume_pct": 1.01,
+        "range_at": "10:06",
+        "range_price": 873.6,
+        "range_side": "High"
       },
       {
         "symbol": "NATCOPHARM",
@@ -437,11 +443,35 @@
         "volume_price": 317.01,
         "volume": 547729,
         "volume_pct": 1.0004
+      },
+      {
+        "symbol": "SFCTECH",
+        "issue_size": 97956724,
+        "mcap_cr": 4568.21,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:03",
+        "volume_price": 476.05,
+        "volume": 980871,
+        "volume_pct": 1.0013
+      },
+      {
+        "symbol": "TFCILTD",
+        "issue_size": 462977240,
+        "mcap_cr": 7253.0,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:05",
+        "volume_price": 165.01,
+        "volume": 4670153,
+        "volume_pct": 1.0087
       }
     ],
-    "minute_checks": 142,
-    "cursor": "ASTERDM",
-    "hot_cursor": "ZSARACOM"
+    "minute_checks": 148,
+    "cursor": "DCBBANK",
+    "hot_cursor": "SJVN"
   },
   "quotes": {}
 }
