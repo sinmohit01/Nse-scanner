@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "22 Dec 2026, 06:34 PM IST",
-  "updated_ist": "23 Dec 2026, 10:10:23 AM IST",
+  "updated_ist": "23 Dec 2026, 10:59:19 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -141,8 +141,8 @@
   "volume_scan": {
     "day": "2026-12-23",
     "as_of": "2026-12-22",
-    "checked_at": "10:10:23",
-    "checked": 1519,
+    "checked_at": "10:59:19",
+    "checked": 1525,
     "total": 1529,
     "hits": [
       {
@@ -208,7 +208,10 @@
         "volume_at": "09:18",
         "volume_price": 168.5,
         "volume": 1992894,
-        "volume_pct": 1.158
+        "volume_pct": 1.158,
+        "range_at": "10:43",
+        "range_price": 153.82,
+        "range_side": "Low"
       },
       {
         "symbol": "HARSHA",
@@ -358,7 +361,10 @@
         "volume_at": "09:39",
         "volume_price": 269.05,
         "volume": 4169019,
-        "volume_pct": 1.0125
+        "volume_pct": 1.0125,
+        "range_at": "10:28",
+        "range_price": 279.26,
+        "range_side": "High"
       },
       {
         "symbol": "TONBO",
@@ -388,7 +394,11 @@
         "volume_pct": 1.0265,
         "range_at": "09:43",
         "range_side": "High",
-        "range_price": 526.4
+        "range_price": 526.4,
+        "ten_at": "10:11",
+        "ten_price": 532.15,
+        "ten_volume": 2900352,
+        "ten_pct": 10.0077
       },
       {
         "symbol": "STYLEBAAZA",
@@ -466,11 +476,131 @@
         "volume_at": "10:05",
         "volume_price": 165.01,
         "volume": 4670153,
-        "volume_pct": 1.0087
+        "volume_pct": 1.0087,
+        "range_at": "10:11",
+        "range_price": 166.2,
+        "range_side": "High"
+      },
+      {
+        "symbol": "ATOMBERG",
+        "issue_size": 548723634,
+        "mcap_cr": 9241.6,
+        "last_bulk": "2026-12-18",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:07",
+        "volume_price": 165.41,
+        "volume": 5495642,
+        "volume_pct": 1.0015
+      },
+      {
+        "symbol": "IREDA",
+        "issue_size": 2809231268,
+        "mcap_cr": 30839.74,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:10",
+        "volume_price": 119.51,
+        "volume": 28332125,
+        "volume_pct": 1.0085
+      },
+      {
+        "symbol": "SHRINGARMS",
+        "issue_size": 96432080,
+        "mcap_cr": 2066.06,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:14",
+        "volume_price": 206.8,
+        "volume": 977407,
+        "volume_pct": 1.0136
+      },
+      {
+        "symbol": "TEMPSENS",
+        "issue_size": 83832691,
+        "mcap_cr": 5008.58,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:18",
+        "volume_price": 618.15,
+        "volume": 875237,
+        "volume_pct": 1.044,
+        "range_at": "10:18",
+        "range_side": "High",
+        "range_price": 618.15
+      },
+      {
+        "symbol": "CYIENTDLM",
+        "issue_size": 79383368,
+        "mcap_cr": 6952.0,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:26",
+        "volume_price": 946.95,
+        "volume": 823764,
+        "volume_pct": 1.0377,
+        "range_at": "10:44",
+        "range_side": "High",
+        "range_price": 955.8
+      },
+      {
+        "symbol": "KALAMANDIR",
+        "issue_size": 153366112,
+        "mcap_cr": 1399.31,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "10:32",
+        "volume_price": 88.1,
+        "volume": 1534641,
+        "volume_pct": 1.0006
+      },
+      {
+        "symbol": "LALBABA",
+        "issue_size": 118498284,
+        "mcap_cr": 5797.53,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:47",
+        "volume_price": 520.5,
+        "volume": 1186693,
+        "volume_pct": 1.0014
+      },
+      {
+        "symbol": "LINCOLN",
+        "issue_size": 20029728,
+        "mcap_cr": 1163.83,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:48",
+        "volume_price": 626.5,
+        "volume": 201361,
+        "volume_pct": 1.0053,
+        "range_at": "10:50",
+        "range_side": "High",
+        "range_price": 634.1
+      },
+      {
+        "symbol": "SYNCOMF",
+        "issue_size": 940000000,
+        "mcap_cr": 2885.8,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:52",
+        "volume_price": 30.73,
+        "volume": 9404449,
+        "volume_pct": 1.0005
       }
     ],
-    "minute_checks": 148,
-    "cursor": "DCBBANK",
+    "minute_checks": 149,
+    "cursor": "FRACTAL",
     "hot_cursor": "SJVN"
   },
   "quotes": {}
