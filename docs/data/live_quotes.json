@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "22 Dec 2026, 06:34 PM IST",
-  "updated_ist": "23 Dec 2026, 12:55:39 PM IST",
+  "updated_ist": "23 Dec 2026, 01:56:55 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -202,9 +202,35 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "COROMANDEL",
+      "mcap_cr": 59749.8,
+      "indices": [
+        "NIFTY500"
+      ],
+      "close": 2025.0,
+      "rvol": 1.34,
+      "peak_rvol": 3.88,
+      "streak": 7,
+      "entry_above": 2059.96,
+      "sl_below": 2002.57,
+      "sl_pct": 2.79,
+      "turnover_cr": 52.4,
+      "pause_age": 1,
+      "red_date": "22 Dec",
+      "is_mid_small": false,
+      "w52_high": 2429.9,
+      "pct_from_52w": -16.66,
+      "w52_date": "24-DEC-2025",
+      "breakout_at": "01:18 PM IST",
+      "breakout_high": 2061.0,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 8,
+  "live_triggers_count": 9,
   "uc_live_triggers": [
     {
       "symbol": "JSWHL",
@@ -237,7 +263,7 @@
   "volume_scan": {
     "day": "2026-12-23",
     "as_of": "2026-12-22",
-    "checked_at": "12:55:39",
+    "checked_at": "13:56:55",
     "checked": 1525,
     "total": 1529,
     "hits": [
@@ -734,7 +760,11 @@
         "volume_pct": 1.0045,
         "range_at": "11:03",
         "range_side": "High",
-        "range_price": 987.0
+        "range_price": 987.0,
+        "ten_at": "12:58",
+        "ten_price": 1008.0,
+        "ten_volume": 8228542,
+        "ten_pct": 10.0249
       },
       {
         "symbol": "SBC",
@@ -930,10 +960,127 @@
         "range_at": "12:45",
         "range_side": "High",
         "range_price": 105.5
+      },
+      {
+        "symbol": "BLSPOLY",
+        "issue_size": 62031834,
+        "mcap_cr": 1959.9,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:57",
+        "volume_price": 315.3,
+        "volume": 621244,
+        "volume_pct": 1.0015
+      },
+      {
+        "symbol": "MILEGEARS",
+        "issue_size": 126036036,
+        "mcap_cr": 2921.52,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:03",
+        "volume_price": 243.29,
+        "volume": 1356973,
+        "volume_pct": 1.0767,
+        "range_at": "13:03",
+        "range_side": "High",
+        "range_price": 243.29
+      },
+      {
+        "symbol": "TECHNOCRAF",
+        "issue_size": 39606200,
+        "mcap_cr": 2056.55,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:05",
+        "volume_price": 513.0,
+        "volume": 404897,
+        "volume_pct": 1.0223
+      },
+      {
+        "symbol": "AEROFLEX",
+        "issue_size": 132330768,
+        "mcap_cr": 6678.07,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:23",
+        "volume_price": 508.4,
+        "volume": 1347038,
+        "volume_pct": 1.0179,
+        "range_at": "13:29",
+        "range_side": "Low",
+        "range_price": 494.55
+      },
+      {
+        "symbol": "PCJEWELLER",
+        "issue_size": 9752134855,
+        "mcap_cr": 12697.28,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:23",
+        "volume_price": 13.14,
+        "volume": 98574548,
+        "volume_pct": 1.0108,
+        "range_at": "13:26",
+        "range_side": "Low",
+        "range_price": 12.89
+      },
+      {
+        "symbol": "TEXINFRA",
+        "issue_size": 127426590,
+        "mcap_cr": 1650.94,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:28",
+        "volume_price": 130.5,
+        "volume": 1274417,
+        "volume_pct": 1.0001
+      },
+      {
+        "symbol": "ARMEE",
+        "issue_size": 31731386,
+        "mcap_cr": 1092.04,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "13:46",
+        "volume_price": 352.35,
+        "volume": 335380,
+        "volume_pct": 1.0569
+      },
+      {
+        "symbol": "PNBGILTS",
+        "issue_size": 180010134,
+        "mcap_cr": 1534.95,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:48",
+        "volume_price": 88.45,
+        "volume": 1800463,
+        "volume_pct": 1.0002
+      },
+      {
+        "symbol": "JSWHL",
+        "issue_size": 11099625,
+        "mcap_cr": 16364.18,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:50",
+        "volume_price": 13716.0,
+        "volume": 111028,
+        "volume_pct": 1.0003
       }
     ],
-    "minute_checks": 150,
-    "cursor": "INSECTICID",
+    "minute_checks": 151,
+    "cursor": "KAMAHOLD",
     "hot_cursor": "SJVN"
   },
   "quotes": {}
