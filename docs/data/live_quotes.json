@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "22 Dec 2026, 06:34 PM IST",
-  "updated_ist": "23 Dec 2026, 11:45:57 AM IST",
+  "updated_ist": "23 Dec 2026, 12:55:39 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -154,9 +154,57 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "ONEPOINT",
+      "mcap_cr": 2410.9,
+      "indices": [],
+      "close": 91.69,
+      "rvol": 3.59,
+      "peak_rvol": 3.59,
+      "streak": 4,
+      "entry_above": 95.54,
+      "sl_below": 85.74,
+      "sl_pct": 10.26,
+      "turnover_cr": 92.7,
+      "pause_age": 1,
+      "red_date": "22 Dec",
+      "is_mid_small": true,
+      "w52_high": 98.0,
+      "pct_from_52w": -6.44,
+      "w52_date": "21-DEC-2026",
+      "breakout_at": "12:14 PM IST",
+      "breakout_high": 95.75,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    },
+    {
+      "symbol": "INTERARCH",
+      "mcap_cr": 2469.6,
+      "indices": [],
+      "close": 293.7,
+      "rvol": 4.47,
+      "peak_rvol": 7.95,
+      "streak": 19,
+      "entry_above": 296.1,
+      "sl_below": 288.73,
+      "sl_pct": 2.49,
+      "turnover_cr": 10.9,
+      "pause_age": 1,
+      "red_date": "22 Dec",
+      "is_mid_small": true,
+      "w52_high": 495.8,
+      "pct_from_52w": -40.76,
+      "w52_date": "22-DEC-2025",
+      "breakout_at": "12:35 PM IST",
+      "breakout_high": 296.7,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 6,
+  "live_triggers_count": 8,
   "uc_live_triggers": [
     {
       "symbol": "JSWHL",
@@ -189,7 +237,7 @@
   "volume_scan": {
     "day": "2026-12-23",
     "as_of": "2026-12-22",
-    "checked_at": "11:45:57",
+    "checked_at": "12:55:39",
     "checked": 1525,
     "total": 1529,
     "hits": [
@@ -542,7 +590,10 @@
         "volume_at": "10:07",
         "volume_price": 165.41,
         "volume": 5495642,
-        "volume_pct": 1.0015
+        "volume_pct": 1.0015,
+        "range_at": "12:32",
+        "range_price": 173.2,
+        "range_side": "High"
       },
       {
         "symbol": "IREDA",
@@ -623,7 +674,10 @@
         "volume_at": "10:47",
         "volume_price": 520.5,
         "volume": 1186693,
-        "volume_pct": 1.0014
+        "volume_pct": 1.0014,
+        "range_at": "11:50",
+        "range_price": 528.6,
+        "range_side": "High"
       },
       {
         "symbol": "LINCOLN",
@@ -731,7 +785,10 @@
         "volume_at": "11:33",
         "volume_price": 268.0,
         "volume": 861415,
-        "volume_pct": 1.0045
+        "volume_pct": 1.0045,
+        "range_at": "12:15",
+        "range_price": 272.15,
+        "range_side": "High"
       },
       {
         "symbol": "IGARASHI",
@@ -756,10 +813,127 @@
         "volume_price": 92.25,
         "volume": 1356056,
         "volume_pct": 1.0024
+      },
+      {
+        "symbol": "INOXWIND",
+        "issue_size": 1728237822,
+        "mcap_cr": 8565.15,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:44",
+        "volume_price": 50.68,
+        "volume": 17319418,
+        "volume_pct": 1.0021
+      },
+      {
+        "symbol": "QUADFUTURE",
+        "issue_size": 40000000,
+        "mcap_cr": 1839.0,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:49",
+        "volume_price": 480.6,
+        "volume": 407167,
+        "volume_pct": 1.0179
+      },
+      {
+        "symbol": "SHAKTIPUMP",
+        "issue_size": 123397965,
+        "mcap_cr": 4105.45,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:55",
+        "volume_price": 358.35,
+        "volume": 1271937,
+        "volume_pct": 1.0308,
+        "range_at": "11:56",
+        "range_side": "High",
+        "range_price": 360.5
+      },
+      {
+        "symbol": "FISCHER",
+        "issue_size": 654515470,
+        "mcap_cr": 1250.78,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:04",
+        "volume_price": 20.17,
+        "volume": 6731219,
+        "volume_pct": 1.0284,
+        "range_at": "12:10",
+        "range_side": "High",
+        "range_price": 20.5
+      },
+      {
+        "symbol": "OLAELEC",
+        "issue_size": 4628408313,
+        "mcap_cr": 13626.03,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:05",
+        "volume_price": 30.35,
+        "volume": 46596187,
+        "volume_pct": 1.0067
+      },
+      {
+        "symbol": "BELRISE",
+        "issue_size": 967151919,
+        "mcap_cr": 26968.06,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:12",
+        "volume_price": 279.28,
+        "volume": 9685851,
+        "volume_pct": 1.0015
+      },
+      {
+        "symbol": "ENCUBE",
+        "issue_size": 304926240,
+        "mcap_cr": 30753.34,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:30",
+        "volume_price": 1064.9,
+        "volume": 3052583,
+        "volume_pct": 1.0011
+      },
+      {
+        "symbol": "PARAS",
+        "issue_size": 80587330,
+        "mcap_cr": 13232.44,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:38",
+        "volume_price": 1610.5,
+        "volume": 806669,
+        "volume_pct": 1.001
+      },
+      {
+        "symbol": "SHUKRAMED",
+        "issue_size": 439614440,
+        "mcap_cr": 4380.32,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "12:45",
+        "volume_price": 105.5,
+        "volume": 4439169,
+        "volume_pct": 1.0098,
+        "range_at": "12:45",
+        "range_side": "High",
+        "range_price": 105.5
       }
     ],
-    "minute_checks": 154,
-    "cursor": "HEIDELBERG",
+    "minute_checks": 150,
+    "cursor": "INSECTICID",
     "hot_cursor": "SJVN"
   },
   "quotes": {}
