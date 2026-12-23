@@ -393,6 +393,10 @@
     "qib_sub": 122.8,
     "total_sub": 99.38
   },
+  "SILLVERTON|2026-12-23": {
+    "qib_sub": 3.23,
+    "total_sub": 7.25
+  },
   "SKYWAYS|2026-09-01": {
     "issue_price": 138.0,
     "qib_sub": 139.69,
@@ -417,6 +421,10 @@
     "issue_price": 360.0,
     "qib_sub": 123.52,
     "total_sub": 105.81
+  },
+  "SVATANTRA|2026-12-23": {
+    "qib_sub": 5.06,
+    "total_sub": 2.22
   },
   "SYMBIOTEC|2026-09-01": {
     "issue_price": 988.0,
