@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "22 Dec 2026, 06:34 PM IST",
-  "updated_ist": "23 Dec 2026, 03:32:02 PM IST",
+  "updated_ist": "23 Dec 2026, 04:06:55 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -342,7 +342,7 @@
   "volume_scan": {
     "day": "2026-12-23",
     "as_of": "2026-12-22",
-    "checked_at": "15:32:02",
+    "checked_at": "16:06:55",
     "checked": 1527,
     "total": 1529,
     "hits": [
@@ -1542,6 +1542,18 @@
         "volume_pct": 1.0028
       },
       {
+        "symbol": "PAISALO",
+        "issue_size": 914149114,
+        "mcap_cr": 6422.81,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:22",
+        "volume_price": 70.8,
+        "volume": 9252824,
+        "volume_pct": 1.0122
+      },
+      {
         "symbol": "INCRDFIN",
         "issue_size": 728808943,
         "mcap_cr": 10342.53,
@@ -1578,8 +1590,8 @@
         "volume_pct": 1.002
       }
     ],
-    "minute_checks": 155,
-    "cursor": "MCLOUD",
+    "minute_checks": 154,
+    "cursor": "MWL",
     "hot_cursor": "SJVN"
   },
   "quotes": {}
