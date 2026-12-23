@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "22 Dec 2026, 06:34 PM IST",
-  "updated_ist": "23 Dec 2026, 01:56:55 PM IST",
+  "updated_ist": "23 Dec 2026, 02:45:56 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -228,9 +228,36 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "VMM",
+      "mcap_cr": 38541.9,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
+      "close": 82.27,
+      "rvol": 2.54,
+      "peak_rvol": 7.22,
+      "streak": 4,
+      "entry_above": 84.98,
+      "sl_below": 81.34,
+      "sl_pct": 4.28,
+      "turnover_cr": 270.4,
+      "pause_age": 1,
+      "red_date": "22 Dec",
+      "is_mid_small": false,
+      "w52_high": 138.5,
+      "pct_from_52w": -40.6,
+      "w52_date": "23-DEC-2025",
+      "breakout_at": "02:11 PM IST",
+      "breakout_high": 85.13,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 9,
+  "live_triggers_count": 10,
   "uc_live_triggers": [
     {
       "symbol": "JSWHL",
@@ -263,8 +290,8 @@
   "volume_scan": {
     "day": "2026-12-23",
     "as_of": "2026-12-22",
-    "checked_at": "13:56:55",
-    "checked": 1525,
+    "checked_at": "14:45:56",
+    "checked": 1527,
     "total": 1529,
     "hits": [
       {
@@ -830,7 +857,14 @@
         "volume_at": "11:34",
         "volume_price": 347.85,
         "volume": 325683,
-        "volume_pct": 1.0347
+        "volume_pct": 1.0347,
+        "ten_at": "14:33",
+        "ten_price": 371.2,
+        "ten_volume": 3177732,
+        "ten_pct": 10.096,
+        "range_at": "14:26",
+        "range_price": 368.75,
+        "range_side": "High"
       },
       {
         "symbol": "RICOAUTO",
@@ -920,7 +954,10 @@
         "volume_at": "12:12",
         "volume_price": 279.28,
         "volume": 9685851,
-        "volume_pct": 1.0015
+        "volume_pct": 1.0015,
+        "range_at": "14:07",
+        "range_price": 285.32,
+        "range_side": "High"
       },
       {
         "symbol": "ENCUBE",
@@ -1077,10 +1114,124 @@
         "volume_price": 13716.0,
         "volume": 111028,
         "volume_pct": 1.0003
+      },
+      {
+        "symbol": "ZEEL",
+        "issue_size": 960519420,
+        "mcap_cr": 5754.47,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:52",
+        "volume_price": 60.78,
+        "volume": 9664663,
+        "volume_pct": 1.0062
+      },
+      {
+        "symbol": "ONEPOINT",
+        "issue_size": 262936776,
+        "mcap_cr": 2410.87,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "13:57",
+        "volume_price": 95.45,
+        "volume": 2632080,
+        "volume_pct": 1.001
+      },
+      {
+        "symbol": "AONESTEELS",
+        "issue_size": 77234693,
+        "mcap_cr": 4047.48,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:11",
+        "volume_price": 499.55,
+        "volume": 772995,
+        "volume_pct": 1.0008
+      },
+      {
+        "symbol": "WALCHANNAG",
+        "issue_size": 67904532,
+        "mcap_cr": 1085.39,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:23",
+        "volume_price": 155.99,
+        "volume": 679787,
+        "volume_pct": 1.0011,
+        "range_at": "14:24",
+        "range_side": "Low",
+        "range_price": 155.8
+      },
+      {
+        "symbol": "MOLDTKPAC",
+        "issue_size": 66241278,
+        "mcap_cr": 2068.72,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "14:25",
+        "volume_price": 312.55,
+        "volume": 670257,
+        "volume_pct": 1.0118,
+        "range_at": "14:28",
+        "range_side": "High",
+        "range_price": 314.35
+      },
+      {
+        "symbol": "GENUSPOWER",
+        "issue_size": 304242615,
+        "mcap_cr": 6854.59,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:27",
+        "volume_price": 228.2,
+        "volume": 3047186,
+        "volume_pct": 1.0016
+      },
+      {
+        "symbol": "VOGL",
+        "issue_size": 3910388057,
+        "mcap_cr": 9271.53,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:32",
+        "volume_price": 24.4,
+        "volume": 39202142,
+        "volume_pct": 1.0025
+      },
+      {
+        "symbol": "FORCEMOT",
+        "issue_size": 13032914,
+        "mcap_cr": 34302.63,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:42",
+        "volume_price": 26785.0,
+        "volume": 130379,
+        "volume_pct": 1.0004
+      },
+      {
+        "symbol": "ASHAPURMIN",
+        "issue_size": 95526098,
+        "mcap_cr": 3915.61,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:43",
+        "volume_price": 428.3,
+        "volume": 966806,
+        "volume_pct": 1.0121
       }
     ],
-    "minute_checks": 151,
-    "cursor": "KAMAHOLD",
+    "minute_checks": 157,
+    "cursor": "LGHL",
     "hot_cursor": "SJVN"
   },
   "quotes": {}
