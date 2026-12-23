@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "22 Dec 2026, 06:34 PM IST",
-  "updated_ist": "23 Dec 2026, 10:59:19 AM IST",
+  "updated_ist": "23 Dec 2026, 11:45:57 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -106,9 +106,57 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "PNBGILTS",
+      "mcap_cr": 1535.0,
+      "indices": [],
+      "close": 85.27,
+      "rvol": 2.06,
+      "peak_rvol": 4.22,
+      "streak": 6,
+      "entry_above": 89.08,
+      "sl_below": 82.87,
+      "sl_pct": 6.97,
+      "turnover_cr": 13.1,
+      "pause_age": 1,
+      "red_date": "22 Dec",
+      "is_mid_small": true,
+      "w52_high": 99.8,
+      "pct_from_52w": -14.56,
+      "w52_date": "05-JUN-2026",
+      "breakout_at": "11:04 AM IST",
+      "breakout_high": 89.49,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    },
+    {
+      "symbol": "SPAL",
+      "mcap_cr": 2808.6,
+      "indices": [],
+      "close": 223.45,
+      "rvol": 1.74,
+      "peak_rvol": 64.72,
+      "streak": 18,
+      "entry_above": 231.73,
+      "sl_below": 221.03,
+      "sl_pct": 4.62,
+      "turnover_cr": 13.3,
+      "pause_age": 1,
+      "red_date": "22 Dec",
+      "is_mid_small": true,
+      "w52_high": 258.9,
+      "pct_from_52w": -13.69,
+      "w52_date": "18-DEC-2026",
+      "breakout_at": "11:20 AM IST",
+      "breakout_high": 232.0,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 4,
+  "live_triggers_count": 6,
   "uc_live_triggers": [
     {
       "symbol": "JSWHL",
@@ -141,7 +189,7 @@
   "volume_scan": {
     "day": "2026-12-23",
     "as_of": "2026-12-22",
-    "checked_at": "10:59:19",
+    "checked_at": "11:45:57",
     "checked": 1525,
     "total": 1529,
     "hits": [
@@ -304,7 +352,10 @@
         "volume_at": "09:34",
         "volume_price": 168.3,
         "volume": 956753,
-        "volume_pct": 1.2938
+        "volume_pct": 1.2938,
+        "range_at": "11:38",
+        "range_price": 166.57,
+        "range_side": "Low"
       },
       {
         "symbol": "RPEL",
@@ -557,7 +608,10 @@
         "volume_at": "10:32",
         "volume_price": 88.1,
         "volume": 1534641,
-        "volume_pct": 1.0006
+        "volume_pct": 1.0006,
+        "range_at": "11:09",
+        "range_price": 91.64,
+        "range_side": "High"
       },
       {
         "symbol": "LALBABA",
@@ -587,6 +641,21 @@
         "range_price": 634.1
       },
       {
+        "symbol": "JBMA",
+        "issue_size": 236494264,
+        "mcap_cr": 9705.72,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:49",
+        "volume_price": 464.05,
+        "volume": 2548294,
+        "volume_pct": 1.0775,
+        "range_at": "10:49",
+        "range_side": "High",
+        "range_price": 464.05
+      },
+      {
         "symbol": "SYNCOMF",
         "issue_size": 940000000,
         "mcap_cr": 2885.8,
@@ -597,10 +666,100 @@
         "volume_price": 30.73,
         "volume": 9404449,
         "volume_pct": 1.0005
+      },
+      {
+        "symbol": "OLECTRA",
+        "issue_size": 82080737,
+        "mcap_cr": 7360.18,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:54",
+        "volume_price": 978.75,
+        "volume": 824468,
+        "volume_pct": 1.0045,
+        "range_at": "11:03",
+        "range_side": "High",
+        "range_price": 987.0
+      },
+      {
+        "symbol": "SBC",
+        "issue_size": 476190000,
+        "mcap_cr": 3715.23,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:00",
+        "volume_price": 78.52,
+        "volume": 5349580,
+        "volume_pct": 1.1234
+      },
+      {
+        "symbol": "IIFL",
+        "issue_size": 426811890,
+        "mcap_cr": 18954.72,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:16",
+        "volume_price": 454.0,
+        "volume": 4303984,
+        "volume_pct": 1.0084,
+        "range_at": "11:22",
+        "range_side": "High",
+        "range_price": 457.55
+      },
+      {
+        "symbol": "TALBROAUTO",
+        "issue_size": 61728150,
+        "mcap_cr": 2766.66,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:24",
+        "volume_price": 459.5,
+        "volume": 620649,
+        "volume_pct": 1.0055
+      },
+      {
+        "symbol": "TRUALT",
+        "issue_size": 85752591,
+        "mcap_cr": 2097.94,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:33",
+        "volume_price": 268.0,
+        "volume": 861415,
+        "volume_pct": 1.0045
+      },
+      {
+        "symbol": "IGARASHI",
+        "issue_size": 31475048,
+        "mcap_cr": 1013.02,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:34",
+        "volume_price": 347.85,
+        "volume": 325683,
+        "volume_pct": 1.0347
+      },
+      {
+        "symbol": "RICOAUTO",
+        "issue_size": 135285000,
+        "mcap_cr": 1224.46,
+        "last_bulk": "2026-12-16",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "11:37",
+        "volume_price": 92.25,
+        "volume": 1356056,
+        "volume_pct": 1.0024
       }
     ],
-    "minute_checks": 149,
-    "cursor": "FRACTAL",
+    "minute_checks": 154,
+    "cursor": "HEIDELBERG",
     "hot_cursor": "SJVN"
   },
   "quotes": {}
