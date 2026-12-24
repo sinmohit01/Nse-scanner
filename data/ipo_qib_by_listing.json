@@ -19,6 +19,10 @@
     "qib_sub": 7.3,
     "total_sub": 11.61
   },
+  "APPLCONTNR|2026-12-24": {
+    "qib_sub": 11.75,
+    "total_sub": 7.7
+  },
   "ARCIL|2026-09-17": {
     "issue_price": 139.0,
     "qib_sub": 52.65,
@@ -167,6 +171,10 @@
     "issue_price": 60.0,
     "qib_sub": 1.85,
     "total_sub": 1.45
+  },
+  "HOTELPOLO|2026-12-24": {
+    "qib_sub": 2.14,
+    "total_sub": 1.09
   },
   "ICICIAMC|2025-12-19": {
     "issue_price": 2165.0,
@@ -454,6 +462,10 @@
     "issue_price": 152.0,
     "qib_sub": 1.59,
     "total_sub": 1.2
+  },
+  "UJINPHARMA|2026-12-24": {
+    "qib_sub": 8.53,
+    "total_sub": 6.57
   },
   "VARMORA|2026-09-29": {
     "issue_price": 148.0,

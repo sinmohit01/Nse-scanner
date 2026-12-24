@@ -1,5 +1,5 @@
 {
-  "scan_updated_ist": "23 Dec 2026, 07:13 PM IST",
+  "scan_updated_ist": "24 Dec 2026, 07:12 PM IST",
   "updated_ist": "24 Dec 2026, 04:10:35 PM IST",
   "is_market_live": false,
   "source": "NONE",
@@ -143,7 +143,7 @@
   "volume_scan": {
     "day": "2026-12-24",
     "as_of": "2026-12-23",
-    "checked_at": "16:10:35",
+    "checked_at": "19:11:03",
     "checked": 1530,
     "total": 1531,
     "hits": [
@@ -1488,7 +1488,7 @@
       }
     ],
     "minute_checks": 157,
-    "cursor": "MSUMI",
+    "cursor": "NPST",
     "hot_cursor": "JBMA"
   },
   "quotes": {}
