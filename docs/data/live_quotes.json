@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "23 Dec 2026, 07:13 PM IST",
-  "updated_ist": "24 Dec 2026, 10:01:09 AM IST",
+  "updated_ist": "24 Dec 2026, 10:10:48 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -65,8 +65,8 @@
   "volume_scan": {
     "day": "2026-12-24",
     "as_of": "2026-12-23",
-    "checked_at": "10:01:09",
-    "checked": 1522,
+    "checked_at": "10:10:48",
+    "checked": 1523,
     "total": 1531,
     "hits": [
       {
@@ -311,6 +311,21 @@
         "volume_pct": 1.0077
       },
       {
+        "symbol": "TVSSCS",
+        "issue_size": 441223777,
+        "mcap_cr": 5059.51,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "09:52",
+        "volume_price": 106.39,
+        "volume": 28988158,
+        "volume_pct": 6.5699,
+        "range_at": "09:52",
+        "range_side": "Low",
+        "range_price": 106.39
+      },
+      {
         "symbol": "FISCHER",
         "issue_size": 654515470,
         "mcap_cr": 1373.17,
@@ -333,11 +348,65 @@
         "volume_price": 386.05,
         "volume": 277807,
         "volume_pct": 1.0011
+      },
+      {
+        "symbol": "CLEAN",
+        "issue_size": 106284121,
+        "mcap_cr": 6459.95,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "09:58",
+        "volume_price": 630.0,
+        "volume": 1109829,
+        "volume_pct": 1.0442
+      },
+      {
+        "symbol": "MOBIKWIK",
+        "issue_size": 78746917,
+        "mcap_cr": 1747.79,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "09:59",
+        "volume_price": 210.01,
+        "volume": 809239,
+        "volume_pct": 1.0276,
+        "range_at": "09:59",
+        "range_side": "Low",
+        "range_price": 210.01
+      },
+      {
+        "symbol": "BBL",
+        "issue_size": 11303120,
+        "mcap_cr": 2920.73,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:01",
+        "volume_price": 2762.5,
+        "volume": 113159,
+        "volume_pct": 1.0011,
+        "range_at": "10:04",
+        "range_side": "High",
+        "range_price": 2800.1
+      },
+      {
+        "symbol": "INTEGRIS",
+        "issue_size": 121023038,
+        "mcap_cr": 6669.58,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:02",
+        "volume_price": 553.65,
+        "volume": 1220051,
+        "volume_pct": 1.0081
       }
     ],
-    "minute_checks": 142,
-    "cursor": "ATLANTAELE",
-    "hot_cursor": "ZSARACOM"
+    "minute_checks": 149,
+    "cursor": "DELHIVERY",
+    "hot_cursor": "JBMA"
   },
   "quotes": {}
 }
