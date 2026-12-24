@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "23 Dec 2026, 07:13 PM IST",
-  "updated_ist": "24 Dec 2026, 10:10:48 AM IST",
+  "updated_ist": "24 Dec 2026, 11:00:13 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -65,8 +65,8 @@
   "volume_scan": {
     "day": "2026-12-24",
     "as_of": "2026-12-23",
-    "checked_at": "10:10:48",
-    "checked": 1523,
+    "checked_at": "11:00:13",
+    "checked": 1529,
     "total": 1531,
     "hits": [
       {
@@ -128,7 +128,11 @@
         "volume_pct": 1.0673,
         "range_at": "09:24",
         "range_side": "High",
-        "range_price": 643.25
+        "range_price": 643.25,
+        "ten_at": "10:12",
+        "ten_price": 671.5,
+        "ten_volume": 15961222,
+        "ten_pct": 10.0208
       },
       {
         "symbol": "JBMA",
@@ -359,7 +363,10 @@
         "volume_at": "09:58",
         "volume_price": 630.0,
         "volume": 1109829,
-        "volume_pct": 1.0442
+        "volume_pct": 1.0442,
+        "range_at": "10:23",
+        "range_price": 661.5,
+        "range_side": "High"
       },
       {
         "symbol": "MOBIKWIK",
@@ -392,6 +399,21 @@
         "range_price": 2800.1
       },
       {
+        "symbol": "GMDCLTD",
+        "issue_size": 318000000,
+        "mcap_cr": 13667.64,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:02",
+        "volume_price": 464.6,
+        "volume": 3289033,
+        "volume_pct": 1.0343,
+        "range_at": "10:09",
+        "range_side": "High",
+        "range_price": 469.25
+      },
+      {
         "symbol": "INTEGRIS",
         "issue_size": 121023038,
         "mcap_cr": 6669.58,
@@ -402,10 +424,112 @@
         "volume_price": 553.65,
         "volume": 1220051,
         "volume_pct": 1.0081
+      },
+      {
+        "symbol": "MOL",
+        "issue_size": 254314211,
+        "mcap_cr": 1244.61,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:14",
+        "volume_price": 52.9,
+        "volume": 2590389,
+        "volume_pct": 1.0186
+      },
+      {
+        "symbol": "TFCILTD",
+        "issue_size": 462977240,
+        "mcap_cr": 7428.01,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:16",
+        "volume_price": 161.7,
+        "volume": 4761374,
+        "volume_pct": 1.0284
+      },
+      {
+        "symbol": "SILLVERTON",
+        "issue_size": 280982145,
+        "mcap_cr": 2062.13,
+        "last_bulk": "2026-12-23",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:17",
+        "volume_price": 69.9,
+        "volume": 2810184,
+        "volume_pct": 1.0001
+      },
+      {
+        "symbol": "WSTCSTPAPR",
+        "issue_size": 66048908,
+        "mcap_cr": 4280.63,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:18",
+        "volume_price": 707.15,
+        "volume": 685340,
+        "volume_pct": 1.0376,
+        "range_at": "10:19",
+        "range_side": "High",
+        "range_price": 710.35
+      },
+      {
+        "symbol": "STYLEBAAZA",
+        "issue_size": 76117353,
+        "mcap_cr": 4823.94,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "10:22",
+        "volume_price": 630.4,
+        "volume": 828412,
+        "volume_pct": 1.0883,
+        "range_at": "10:58",
+        "range_side": "High",
+        "range_price": 643.0
+      },
+      {
+        "symbol": "MUFIN",
+        "issue_size": 198162188,
+        "mcap_cr": 2403.51,
+        "last_bulk": "2026-12-23",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:29",
+        "volume_price": 120.52,
+        "volume": 2203021,
+        "volume_pct": 1.1117
+      },
+      {
+        "symbol": "KIOCL",
+        "issue_size": 607751096,
+        "mcap_cr": 18335.85,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:49",
+        "volume_price": 350.1,
+        "volume": 6096997,
+        "volume_pct": 1.0032
+      },
+      {
+        "symbol": "INOXWIND",
+        "issue_size": 1728237822,
+        "mcap_cr": 8789.82,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:50",
+        "volume_price": 51.54,
+        "volume": 17747107,
+        "volume_pct": 1.0269
       }
     ],
-    "minute_checks": 149,
-    "cursor": "DELHIVERY",
+    "minute_checks": 154,
+    "cursor": "GANDHAR",
     "hot_cursor": "JBMA"
   },
   "quotes": {}
