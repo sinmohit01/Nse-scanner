@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "23 Dec 2026, 07:13 PM IST",
-  "updated_ist": "24 Dec 2026, 03:39:10 PM IST",
+  "updated_ist": "24 Dec 2026, 04:10:35 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -143,7 +143,7 @@
   "volume_scan": {
     "day": "2026-12-24",
     "as_of": "2026-12-23",
-    "checked_at": "15:39:10",
+    "checked_at": "16:10:35",
     "checked": 1530,
     "total": 1531,
     "hits": [
@@ -1487,8 +1487,8 @@
         "volume_pct": 1.0037
       }
     ],
-    "minute_checks": 156,
-    "cursor": "MAXESTATES",
+    "minute_checks": 157,
+    "cursor": "MSUMI",
     "hot_cursor": "JBMA"
   },
   "quotes": {}
