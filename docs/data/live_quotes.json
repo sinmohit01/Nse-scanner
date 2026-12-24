@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "23 Dec 2026, 07:13 PM IST",
-  "updated_ist": "24 Dec 2026, 02:50:06 PM IST",
+  "updated_ist": "24 Dec 2026, 03:39:10 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -143,7 +143,7 @@
   "volume_scan": {
     "day": "2026-12-24",
     "as_of": "2026-12-23",
-    "checked_at": "14:50:06",
+    "checked_at": "15:39:10",
     "checked": 1530,
     "total": 1531,
     "hits": [
@@ -434,7 +434,10 @@
         "volume_at": "09:54",
         "volume_price": 21.69,
         "volume": 6546931,
-        "volume_pct": 1.0003
+        "volume_pct": 1.0003,
+        "range_at": "15:18",
+        "range_price": 20.49,
+        "range_side": "Low"
       },
       {
         "symbol": "ATULAUTO",
@@ -446,7 +449,10 @@
         "volume_at": "09:55",
         "volume_price": 386.05,
         "volume": 277807,
-        "volume_pct": 1.0011
+        "volume_pct": 1.0011,
+        "range_at": "14:55",
+        "range_price": 383.05,
+        "range_side": "Low"
       },
       {
         "symbol": "CLEAN",
@@ -1100,7 +1106,10 @@
         "volume_at": "14:00",
         "volume_price": 516.4,
         "volume": 411002,
-        "volume_pct": 1.0377
+        "volume_pct": 1.0377,
+        "range_at": "15:04",
+        "range_price": 508.1,
+        "range_side": "Low"
       },
       {
         "symbol": "VIKRAMSOLR",
@@ -1214,7 +1223,10 @@
         "volume_at": "14:43",
         "volume_price": 30.59,
         "volume": 9401016,
-        "volume_pct": 1.0001
+        "volume_pct": 1.0001,
+        "range_at": "15:03",
+        "range_price": 30.3,
+        "range_side": "Low"
       },
       {
         "symbol": "CHEMPLASTS",
@@ -1239,10 +1251,244 @@
         "volume_price": 1609.7,
         "volume": 6419704,
         "volume_pct": 1.0006
+      },
+      {
+        "symbol": "ARFIN",
+        "issue_size": 168722482,
+        "mcap_cr": 1972.87,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:52",
+        "volume_price": 115.62,
+        "volume": 1693347,
+        "volume_pct": 1.0036
+      },
+      {
+        "symbol": "PARAS",
+        "issue_size": 80587330,
+        "mcap_cr": 13071.26,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:54",
+        "volume_price": 1590.7,
+        "volume": 807182,
+        "volume_pct": 1.0016,
+        "range_at": "15:03",
+        "range_side": "Low",
+        "range_price": 1581.4
+      },
+      {
+        "symbol": "UJJIVANSFB",
+        "issue_size": 1951056342,
+        "mcap_cr": 9969.9,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:54",
+        "volume_price": 53.1,
+        "volume": 19539303,
+        "volume_pct": 1.0015
+      },
+      {
+        "symbol": "IIFL",
+        "issue_size": 426811890,
+        "mcap_cr": 20028.15,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:01",
+        "volume_price": 474.7,
+        "volume": 4269213,
+        "volume_pct": 1.0003
+      },
+      {
+        "symbol": "PARAGMILK",
+        "issue_size": 125609554,
+        "mcap_cr": 4537.65,
+        "last_bulk": "2026-12-18",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:06",
+        "volume_price": 355.35,
+        "volume": 1258426,
+        "volume_pct": 1.0019
+      },
+      {
+        "symbol": "ARMEE",
+        "issue_size": 31731386,
+        "mcap_cr": 1126.62,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "15:07",
+        "volume_price": 354.4,
+        "volume": 336302,
+        "volume_pct": 1.0598
+      },
+      {
+        "symbol": "PACEDIGITK",
+        "issue_size": 215851327,
+        "mcap_cr": 3530.25,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:08",
+        "volume_price": 169.48,
+        "volume": 2174995,
+        "volume_pct": 1.0076
+      },
+      {
+        "symbol": "ZAGGLE",
+        "issue_size": 134458445,
+        "mcap_cr": 2129.28,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:08",
+        "volume_price": 162.6,
+        "volume": 1360429,
+        "volume_pct": 1.0118
+      },
+      {
+        "symbol": "RENTOMOJO",
+        "issue_size": 104114824,
+        "mcap_cr": 6373.39,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:09",
+        "volume_price": 627.45,
+        "volume": 1042925,
+        "volume_pct": 1.0017,
+        "range_at": "15:16",
+        "range_side": "High",
+        "range_price": 635.5
+      },
+      {
+        "symbol": "ENCUBE",
+        "issue_size": 304926240,
+        "mcap_cr": 31556.82,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:10",
+        "volume_price": 1097.15,
+        "volume": 3050706,
+        "volume_pct": 1.0005,
+        "range_at": "15:23",
+        "range_side": "High",
+        "range_price": 1107.5
+      },
+      {
+        "symbol": "INDOTECH",
+        "issue_size": 10620000,
+        "mcap_cr": 2317.82,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:10",
+        "volume_price": 2326.4,
+        "volume": 106208,
+        "volume_pct": 1.0001
+      },
+      {
+        "symbol": "HARSHA",
+        "issue_size": 91044105,
+        "mcap_cr": 4564.95,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:11",
+        "volume_price": 507.2,
+        "volume": 932923,
+        "volume_pct": 1.0247,
+        "range_at": "15:29",
+        "range_side": "High",
+        "range_price": 516.0
+      },
+      {
+        "symbol": "SWIGGY",
+        "issue_size": 2760313555,
+        "mcap_cr": 57055.68,
+        "last_bulk": "2026-12-15",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:11",
+        "volume_price": 206.19,
+        "volume": 27645934,
+        "volume_pct": 1.0016
+      },
+      {
+        "symbol": "JKPAPER",
+        "issue_size": 181318771,
+        "mcap_cr": 6330.74,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:14",
+        "volume_price": 361.75,
+        "volume": 1813765,
+        "volume_pct": 1.0003
+      },
+      {
+        "symbol": "PCJEWELLER",
+        "issue_size": 9752134855,
+        "mcap_cr": 12853.31,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:14",
+        "volume_price": 12.97,
+        "volume": 97955223,
+        "volume_pct": 1.0044,
+        "range_at": "15:17",
+        "range_side": "Low",
+        "range_price": 12.94
+      },
+      {
+        "symbol": "ONEPOINT",
+        "issue_size": 262936776,
+        "mcap_cr": 2524.46,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "15:17",
+        "volume_price": 95.0,
+        "volume": 2819936,
+        "volume_pct": 1.0725,
+        "range_at": "15:26",
+        "range_side": "Low",
+        "range_price": 94.02
+      },
+      {
+        "symbol": "BOSCHLTD",
+        "issue_size": 589922000,
+        "mcap_cr": 192904.49,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:19",
+        "volume_price": 2920.0,
+        "volume": 5899808,
+        "volume_pct": 1.0001
+      },
+      {
+        "symbol": "MVELECTRO",
+        "issue_size": 27282728,
+        "mcap_cr": 1872.69,
+        "last_bulk": "2026-12-21",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:29",
+        "volume_price": 689.0,
+        "volume": 273837,
+        "volume_pct": 1.0037
       }
     ],
-    "minute_checks": 158,
-    "cursor": "LEMONTREE",
+    "minute_checks": 156,
+    "cursor": "MAXESTATES",
     "hot_cursor": "JBMA"
   },
   "quotes": {}
