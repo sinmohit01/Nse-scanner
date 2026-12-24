@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "23 Dec 2026, 07:13 PM IST",
-  "updated_ist": "24 Dec 2026, 02:01:33 PM IST",
+  "updated_ist": "24 Dec 2026, 02:50:06 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -81,9 +81,36 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "GMRAIRPORT",
+      "mcap_cr": 97100.3,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
+      "close": 91.96,
+      "rvol": 1.23,
+      "peak_rvol": 2.57,
+      "streak": 4,
+      "entry_above": 92.71,
+      "sl_below": 89.63,
+      "sl_pct": 3.32,
+      "turnover_cr": 196.4,
+      "pause_age": 2,
+      "red_date": "22 Dec",
+      "is_mid_small": false,
+      "w52_high": 115.64,
+      "pct_from_52w": -20.48,
+      "w52_date": "07-JUL-2026",
+      "breakout_at": "02:39 PM IST",
+      "breakout_high": 92.8,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 3,
+  "live_triggers_count": 4,
   "uc_live_triggers": [
     {
       "symbol": "TRUALT",
@@ -116,7 +143,7 @@
   "volume_scan": {
     "day": "2026-12-24",
     "as_of": "2026-12-23",
-    "checked_at": "14:01:33",
+    "checked_at": "14:50:06",
     "checked": 1530,
     "total": 1531,
     "hits": [
@@ -690,7 +717,10 @@
         "volume_at": "11:35",
         "volume_price": 112.0,
         "volume": 9274539,
-        "volume_pct": 1.0002
+        "volume_pct": 1.0002,
+        "range_at": "14:26",
+        "range_price": 113.44,
+        "range_side": "High"
       },
       {
         "symbol": "ATOMBERG",
@@ -1018,7 +1048,11 @@
         "volume_pct": 1.0793,
         "range_at": "13:15",
         "range_side": "High",
-        "range_price": 248.4
+        "range_price": 248.4,
+        "ten_at": "14:46",
+        "ten_price": 247.63,
+        "ten_volume": 9415428,
+        "ten_pct": 10.2005
       },
       {
         "symbol": "GALAPREC",
@@ -1055,10 +1089,160 @@
         "volume_price": 205.49,
         "volume": 4976500,
         "volume_pct": 1.0081
+      },
+      {
+        "symbol": "TECHNOCRAF",
+        "issue_size": 39606200,
+        "mcap_cr": 2034.37,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:00",
+        "volume_price": 516.4,
+        "volume": 411002,
+        "volume_pct": 1.0377
+      },
+      {
+        "symbol": "VIKRAMSOLR",
+        "issue_size": 362354381,
+        "mcap_cr": 5225.87,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:14",
+        "volume_price": 146.6,
+        "volume": 3636494,
+        "volume_pct": 1.0036
+      },
+      {
+        "symbol": "HCC",
+        "issue_size": 2619468062,
+        "mcap_cr": 3659.4,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:17",
+        "volume_price": 14.77,
+        "volume": 26336349,
+        "volume_pct": 1.0054
+      },
+      {
+        "symbol": "GREAVESCOT",
+        "issue_size": 232951434,
+        "mcap_cr": 8641.33,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:20",
+        "volume_price": 379.85,
+        "volume": 2336780,
+        "volume_pct": 1.0031
+      },
+      {
+        "symbol": "MILEGEARS",
+        "issue_size": 126036036,
+        "mcap_cr": 3154.05,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:20",
+        "volume_price": 257.86,
+        "volume": 1267553,
+        "volume_pct": 1.0057
+      },
+      {
+        "symbol": "RML",
+        "issue_size": 27637137,
+        "mcap_cr": 2969.33,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:28",
+        "volume_price": 1202.0,
+        "volume": 277267,
+        "volume_pct": 1.0032
+      },
+      {
+        "symbol": "SWARA",
+        "issue_size": 284834592,
+        "mcap_cr": 2670.32,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:29",
+        "volume_price": 103.12,
+        "volume": 2848612,
+        "volume_pct": 1.0001
+      },
+      {
+        "symbol": "NITCO",
+        "issue_size": 240566105,
+        "mcap_cr": 1656.06,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:35",
+        "volume_price": 71.66,
+        "volume": 2424752,
+        "volume_pct": 1.0079,
+        "range_at": "14:35",
+        "range_side": "High",
+        "range_price": 71.66
+      },
+      {
+        "symbol": "BELRISE",
+        "issue_size": 967151919,
+        "mcap_cr": 27539.65,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:39",
+        "volume_price": 294.48,
+        "volume": 9723398,
+        "volume_pct": 1.0054,
+        "range_at": "14:40",
+        "range_side": "High",
+        "range_price": 296.32
+      },
+      {
+        "symbol": "SYNCOMF",
+        "issue_size": 940000000,
+        "mcap_cr": 2938.44,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:43",
+        "volume_price": 30.59,
+        "volume": 9401016,
+        "volume_pct": 1.0001
+      },
+      {
+        "symbol": "CHEMPLASTS",
+        "issue_size": 158109574,
+        "mcap_cr": 5291.93,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:44",
+        "volume_price": 350.0,
+        "volume": 1585791,
+        "volume_pct": 1.003
+      },
+      {
+        "symbol": "PAYTM",
+        "issue_size": 641607824,
+        "mcap_cr": 107565.55,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:47",
+        "volume_price": 1609.7,
+        "volume": 6419704,
+        "volume_pct": 1.0006
       }
     ],
-    "minute_checks": 155,
-    "cursor": "KANSAINER",
+    "minute_checks": 158,
+    "cursor": "LEMONTREE",
     "hot_cursor": "JBMA"
   },
   "quotes": {}
