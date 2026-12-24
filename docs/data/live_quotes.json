@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "23 Dec 2026, 07:13 PM IST",
-  "updated_ist": "24 Dec 2026, 11:00:13 AM IST",
+  "updated_ist": "24 Dec 2026, 11:48:22 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -57,15 +57,39 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "KRSNAA",
+      "mcap_cr": 1791.4,
+      "indices": [],
+      "close": 552.25,
+      "rvol": 1.33,
+      "peak_rvol": 115.56,
+      "streak": 4,
+      "entry_above": 565.46,
+      "sl_below": 524.92,
+      "sl_pct": 7.17,
+      "turnover_cr": 17.3,
+      "pause_age": 1,
+      "red_date": "23 Dec",
+      "is_mid_small": true,
+      "w52_high": 775.0,
+      "pct_from_52w": -28.74,
+      "w52_date": "08-JAN-2026",
+      "breakout_at": "11:44 AM IST",
+      "breakout_high": 567.95,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 2,
+  "live_triggers_count": 3,
   "uc_live_triggers": [],
   "uc_live_triggers_count": 0,
   "volume_scan": {
     "day": "2026-12-24",
     "as_of": "2026-12-23",
-    "checked_at": "11:00:13",
+    "checked_at": "11:48:22",
     "checked": 1529,
     "total": 1531,
     "hits": [
@@ -113,7 +137,10 @@
         "volume_at": "09:21",
         "volume_price": 523.25,
         "volume": 1459719,
-        "volume_pct": 1.1031
+        "volume_pct": 1.1031,
+        "range_at": "11:20",
+        "range_price": 544.05,
+        "range_side": "High"
       },
       {
         "symbol": "JUBLINGREA",
@@ -300,7 +327,11 @@
         "volume_pct": 1.1339,
         "range_at": "09:43",
         "range_side": "High",
-        "range_price": 145.15
+        "range_price": 145.15,
+        "ten_at": "11:45",
+        "ten_price": 141.66,
+        "ten_volume": 14459823,
+        "ten_pct": 10.0071
       },
       {
         "symbol": "IVALUE",
@@ -423,7 +454,10 @@
         "volume_at": "10:02",
         "volume_price": 553.65,
         "volume": 1220051,
-        "volume_pct": 1.0081
+        "volume_pct": 1.0081,
+        "range_at": "11:02",
+        "range_price": 568.55,
+        "range_side": "High"
       },
       {
         "symbol": "MOL",
@@ -513,7 +547,10 @@
         "volume_at": "10:49",
         "volume_price": 350.1,
         "volume": 6096997,
-        "volume_pct": 1.0032
+        "volume_pct": 1.0032,
+        "range_at": "11:08",
+        "range_price": 355.0,
+        "range_side": "High"
       },
       {
         "symbol": "INOXWIND",
@@ -525,11 +562,107 @@
         "volume_at": "10:50",
         "volume_price": 51.54,
         "volume": 17747107,
-        "volume_pct": 1.0269
+        "volume_pct": 1.0269,
+        "range_at": "11:20",
+        "range_price": 53.09,
+        "range_side": "High"
+      },
+      {
+        "symbol": "IPL",
+        "issue_size": 115163508,
+        "mcap_cr": 1309.75,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:56",
+        "volume_price": 123.24,
+        "volume": 1159304,
+        "volume_pct": 1.0067
+      },
+      {
+        "symbol": "ENGINERSIN",
+        "issue_size": 562042373,
+        "mcap_cr": 18249.52,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:03",
+        "volume_price": 341.0,
+        "volume": 5777207,
+        "volume_pct": 1.0279,
+        "range_at": "11:07",
+        "range_side": "High",
+        "range_price": 342.1
+      },
+      {
+        "symbol": "LALBABA",
+        "issue_size": 118498284,
+        "mcap_cr": 6279.22,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:14",
+        "volume_price": 557.7,
+        "volume": 1246628,
+        "volume_pct": 1.052,
+        "range_at": "11:14",
+        "range_side": "High",
+        "range_price": 557.7
+      },
+      {
+        "symbol": "BONDADA",
+        "issue_size": 111671485,
+        "mcap_cr": 2651.08,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:35",
+        "volume_price": 270.6,
+        "volume": 1203467,
+        "volume_pct": 1.0777,
+        "range_at": "11:44",
+        "range_side": "High",
+        "range_price": 272.55
+      },
+      {
+        "symbol": "SCI",
+        "issue_size": 465799010,
+        "mcap_cr": 10178.17,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:35",
+        "volume_price": 219.77,
+        "volume": 4661350,
+        "volume_pct": 1.0007
+      },
+      {
+        "symbol": "SVATANTRA",
+        "issue_size": 927268749,
+        "mcap_cr": 10427.14,
+        "last_bulk": "2026-12-23",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:35",
+        "volume_price": 112.0,
+        "volume": 9274539,
+        "volume_pct": 1.0002
+      },
+      {
+        "symbol": "ATOMBERG",
+        "issue_size": 548723634,
+        "mcap_cr": 9464.39,
+        "last_bulk": "2026-12-18",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:36",
+        "volume_price": 171.21,
+        "volume": 5495332,
+        "volume_pct": 1.0015
       }
     ],
-    "minute_checks": 154,
-    "cursor": "GANDHAR",
+    "minute_checks": 155,
+    "cursor": "HINDALCO",
     "hot_cursor": "JBMA"
   },
   "quotes": {}
