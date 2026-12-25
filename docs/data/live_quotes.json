@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "24 Dec 2026, 07:12 PM IST",
-  "updated_ist": "25 Dec 2026, 10:12:25 AM IST",
+  "updated_ist": "25 Dec 2026, 11:04:33 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -13,12 +13,12 @@
   "volume_scan": {
     "day": "2026-12-25",
     "as_of": "2026-12-24",
-    "checked_at": "10:12:25",
+    "checked_at": "11:04:33",
     "checked": 0,
     "total": 1537,
     "hits": [],
     "minute_checks": 0,
-    "cursor": "ASIANHOTNR",
+    "cursor": "ATUL",
     "hot_cursor": ""
   },
   "quotes": {}
