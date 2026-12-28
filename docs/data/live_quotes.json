@@ -1,5 +1,5 @@
 {
-  "scan_updated_ist": "24 Dec 2026, 07:12 PM IST",
+  "scan_updated_ist": "28 Dec 2026, 06:39 PM IST",
   "updated_ist": "28 Dec 2026, 04:10:58 PM IST",
   "is_market_live": false,
   "source": "NONE",
@@ -139,7 +139,7 @@
   "volume_scan": {
     "day": "2026-12-28",
     "as_of": "2026-12-24",
-    "checked_at": "16:10:58",
+    "checked_at": "18:37:55",
     "checked": 1536,
     "total": 1537,
     "hits": [
@@ -1289,8 +1289,8 @@
         "volume_pct": 1.0016
       }
     ],
-    "minute_checks": 157,
-    "cursor": "LODHA",
+    "minute_checks": 158,
+    "cursor": "MIIL",
     "hot_cursor": "YESBANK"
   },
   "quotes": {}
