@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "24 Dec 2026, 07:12 PM IST",
-  "updated_ist": "28 Dec 2026, 10:15:30 AM IST",
+  "updated_ist": "28 Dec 2026, 10:24:57 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -56,16 +56,43 @@
       "breakout_source": "Upstox 1m",
       "triggered_at": null,
       "trigger_price": null
+    },
+    {
+      "symbol": "PREMIERENE",
+      "mcap_cr": 31928.7,
+      "indices": [
+        "NIFTY200",
+        "NIFTY500"
+      ],
+      "close": 703.35,
+      "rvol": 2.18,
+      "peak_rvol": 20.82,
+      "streak": 5,
+      "entry_above": 712.56,
+      "sl_below": 694.86,
+      "sl_pct": 2.48,
+      "turnover_cr": 219.0,
+      "pause_age": 1,
+      "red_date": "24 Dec",
+      "is_mid_small": false,
+      "w52_high": 1134.0,
+      "pct_from_52w": -37.98,
+      "w52_date": "10-JUL-2026",
+      "breakout_at": "10:19 AM IST",
+      "breakout_high": 712.6,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
     }
   ],
-  "live_triggers_count": 2,
+  "live_triggers_count": 3,
   "uc_live_triggers": [],
   "uc_live_triggers_count": 0,
   "volume_scan": {
     "day": "2026-12-28",
     "as_of": "2026-12-24",
-    "checked_at": "10:15:30",
-    "checked": 1531,
+    "checked_at": "10:24:57",
+    "checked": 1533,
     "total": 1537,
     "hits": [
       {
@@ -81,7 +108,11 @@
         "volume_pct": 1.2849,
         "range_at": "09:18",
         "range_side": "Low",
-        "range_price": 1019.3
+        "range_price": 1019.3,
+        "ten_at": "10:21",
+        "ten_price": 965.1,
+        "ten_volume": 1502703,
+        "ten_pct": 10.0458
       },
       {
         "symbol": "MARSONS",
@@ -108,7 +139,11 @@
         "volume_pct": 1.1752,
         "range_at": "09:18",
         "range_side": "High",
-        "range_price": 1036.95
+        "range_price": 1036.95,
+        "ten_at": "10:23",
+        "ten_price": 1021.15,
+        "ten_volume": 8248086,
+        "ten_pct": 10.0487
       },
       {
         "symbol": "QUICKHEAL",
@@ -297,6 +332,21 @@
         "volume_pct": 1.2114
       },
       {
+        "symbol": "BLSPOLY",
+        "issue_size": 62031834,
+        "mcap_cr": 1923.61,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:07",
+        "volume_price": 291.0,
+        "volume": 624269,
+        "volume_pct": 1.0064,
+        "range_at": "10:09",
+        "range_side": "Low",
+        "range_price": 288.35
+      },
+      {
         "symbol": "YESBANK",
         "issue_size": 31388445931,
         "mcap_cr": 61803.85,
@@ -307,10 +357,49 @@
         "volume_price": 20.23,
         "volume": 315670538,
         "volume_pct": 1.0057
+      },
+      {
+        "symbol": "CARLINDIA",
+        "issue_size": 576125910,
+        "mcap_cr": 29025.22,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:11",
+        "volume_price": 511.5,
+        "volume": 5771020,
+        "volume_pct": 1.0017
+      },
+      {
+        "symbol": "TECHNOCRAF",
+        "issue_size": 39606200,
+        "mcap_cr": 2026.25,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:17",
+        "volume_price": 467.35,
+        "volume": 400482,
+        "volume_pct": 1.0112,
+        "range_at": "10:23",
+        "range_side": "Low",
+        "range_price": 457.05
+      },
+      {
+        "symbol": "STYLEBAAZA",
+        "issue_size": 76117353,
+        "mcap_cr": 4889.02,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "10:19",
+        "volume_price": 637.75,
+        "volume": 782940,
+        "volume_pct": 1.0286
       }
     ],
-    "minute_checks": 152,
-    "cursor": "AUROPHARMA",
+    "minute_checks": 154,
+    "cursor": "CENTUM",
     "hot_cursor": "YESBANK"
   },
   "quotes": {}
