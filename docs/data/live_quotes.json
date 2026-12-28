@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "24 Dec 2026, 07:12 PM IST",
-  "updated_ist": "28 Dec 2026, 10:24:57 AM IST",
+  "updated_ist": "28 Dec 2026, 11:18:53 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -91,8 +91,8 @@
   "volume_scan": {
     "day": "2026-12-28",
     "as_of": "2026-12-24",
-    "checked_at": "10:24:57",
-    "checked": 1533,
+    "checked_at": "11:18:53",
+    "checked": 1535,
     "total": 1537,
     "hits": [
       {
@@ -203,7 +203,11 @@
         "volume_pct": 1.0927,
         "range_at": "09:46",
         "range_side": "High",
-        "range_price": 371.8
+        "range_price": 371.8,
+        "ten_at": "11:08",
+        "ten_price": 375.5,
+        "ten_volume": 6921416,
+        "ten_pct": 10.0024
       },
       {
         "symbol": "GREENPLY",
@@ -215,7 +219,10 @@
         "volume_at": "09:34",
         "volume_price": 272.75,
         "volume": 1342888,
-        "volume_pct": 1.0752
+        "volume_pct": 1.0752,
+        "range_at": "10:52",
+        "range_price": 258.8,
+        "range_side": "Low"
       },
       {
         "symbol": "PRISMOYO",
@@ -257,7 +264,10 @@
         "volume_at": "09:38",
         "volume_price": 178.72,
         "volume": 5536485,
-        "volume_pct": 1.009
+        "volume_pct": 1.009,
+        "range_at": "10:34",
+        "range_price": 172.94,
+        "range_side": "Low"
       },
       {
         "symbol": "REGAAL",
@@ -317,7 +327,11 @@
         "volume_pct": 1.0036,
         "range_at": "09:52",
         "range_side": "High",
-        "range_price": 193.44
+        "range_price": 193.44,
+        "ten_at": "10:38",
+        "ten_price": 202.38,
+        "ten_volume": 5744900,
+        "ten_pct": 10.2058
       },
       {
         "symbol": "TFCILTD",
@@ -356,7 +370,10 @@
         "volume_at": "10:08",
         "volume_price": 20.23,
         "volume": 315670538,
-        "volume_pct": 1.0057
+        "volume_pct": 1.0057,
+        "range_at": "11:06",
+        "range_price": 20.8,
+        "range_side": "High"
       },
       {
         "symbol": "CARLINDIA",
@@ -396,10 +413,73 @@
         "volume_price": 637.75,
         "volume": 782940,
         "volume_pct": 1.0286
+      },
+      {
+        "symbol": "PROTEAN",
+        "issue_size": 40779165,
+        "mcap_cr": 2896.75,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:29",
+        "volume_price": 726.0,
+        "volume": 407935,
+        "volume_pct": 1.0004
+      },
+      {
+        "symbol": "SHUKRAMED",
+        "issue_size": 439614440,
+        "mcap_cr": 4520.56,
+        "last_bulk": "2026-12-23",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "10:39",
+        "volume_price": 100.32,
+        "volume": 4407648,
+        "volume_pct": 1.0026
+      },
+      {
+        "symbol": "AONESTEELS",
+        "issue_size": 77234693,
+        "mcap_cr": 4010.41,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:51",
+        "volume_price": 458.8,
+        "volume": 790290,
+        "volume_pct": 1.0232,
+        "range_at": "11:18",
+        "range_side": "Low",
+        "range_price": 442.95
+      },
+      {
+        "symbol": "TRUALT",
+        "issue_size": 85752591,
+        "mcap_cr": 2895.86,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:55",
+        "volume_price": 337.85,
+        "volume": 857906,
+        "volume_pct": 1.0004
+      },
+      {
+        "symbol": "IDEAFORGE",
+        "issue_size": 49708506,
+        "mcap_cr": 4496.13,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:09",
+        "volume_price": 836.65,
+        "volume": 499106,
+        "volume_pct": 1.0041
       }
     ],
-    "minute_checks": 154,
-    "cursor": "CENTUM",
+    "minute_checks": 157,
+    "cursor": "ELLEN",
     "hot_cursor": "YESBANK"
   },
   "quotes": {}
