@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "24 Dec 2026, 07:12 PM IST",
-  "updated_ist": "28 Dec 2026, 01:38:19 PM IST",
+  "updated_ist": "28 Dec 2026, 02:35:30 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -115,8 +115,8 @@
   "volume_scan": {
     "day": "2026-12-28",
     "as_of": "2026-12-24",
-    "checked_at": "13:38:19",
-    "checked": 1535,
+    "checked_at": "14:35:30",
+    "checked": 1536,
     "total": 1537,
     "hits": [
       {
@@ -621,7 +621,10 @@
         "volume_at": "11:54",
         "volume_price": 630.45,
         "volume": 1041311,
-        "volume_pct": 1.0002
+        "volume_pct": 1.0002,
+        "range_at": "14:00",
+        "range_price": 659.8,
+        "range_side": "High"
       },
       {
         "symbol": "TENNIND",
@@ -696,7 +699,10 @@
         "volume_at": "12:42",
         "volume_price": 385.9,
         "volume": 13447813,
-        "volume_pct": 1.0001
+        "volume_pct": 1.0001,
+        "range_at": "14:19",
+        "range_price": 374.9,
+        "range_side": "Low"
       },
       {
         "symbol": "SBC",
@@ -777,7 +783,11 @@
         "volume_pct": 1.0649,
         "range_at": "13:14",
         "range_side": "High",
-        "range_price": 404.45
+        "range_price": 404.45,
+        "ten_at": "14:04",
+        "ten_price": 424.1,
+        "ten_volume": 4580124,
+        "ten_pct": 10.398
       },
       {
         "symbol": "ENGINERSIN",
@@ -853,10 +863,166 @@
         "range_at": "13:35",
         "range_side": "High",
         "range_price": 485.2
+      },
+      {
+        "symbol": "HEGAM",
+        "issue_size": 329798912,
+        "mcap_cr": 10660.75,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:50",
+        "volume_price": 340.35,
+        "volume": 3310075,
+        "volume_pct": 1.0037
+      },
+      {
+        "symbol": "BAJAJHCARE",
+        "issue_size": 33665161,
+        "mcap_cr": 1583.44,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 4,
+        "bulk_complete": true,
+        "volume_at": "13:52",
+        "volume_price": 483.85,
+        "volume": 340302,
+        "volume_pct": 1.0108,
+        "range_at": "14:10",
+        "range_side": "High",
+        "range_price": 489.0
+      },
+      {
+        "symbol": "SYNCOMF",
+        "issue_size": 940000000,
+        "mcap_cr": 2850.08,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:57",
+        "volume_price": 29.1,
+        "volume": 9425342,
+        "volume_pct": 1.0027,
+        "range_at": "14:01",
+        "range_side": "Low",
+        "range_price": 28.81
+      },
+      {
+        "symbol": "AEROPLANE",
+        "issue_size": 103551556,
+        "mcap_cr": 2721.54,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "13:59",
+        "volume_price": 239.41,
+        "volume": 1044735,
+        "volume_pct": 1.0089,
+        "range_at": "13:59",
+        "range_side": "Low",
+        "range_price": 239.41
+      },
+      {
+        "symbol": "FIRSTCRY",
+        "issue_size": 522090584,
+        "mcap_cr": 8972.65,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:02",
+        "volume_price": 171.92,
+        "volume": 5226624,
+        "volume_pct": 1.0011
+      },
+      {
+        "symbol": "SWIGGY",
+        "issue_size": 2760313555,
+        "mcap_cr": 56843.14,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:05",
+        "volume_price": 208.94,
+        "volume": 27648170,
+        "volume_pct": 1.0016
+      },
+      {
+        "symbol": "JUBLINGREA",
+        "issue_size": 159281139,
+        "mcap_cr": 10550.78,
+        "last_bulk": "2026-12-24",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "14:15",
+        "volume_price": 641.75,
+        "volume": 1598059,
+        "volume_pct": 1.0033
+      },
+      {
+        "symbol": "ONEPOINT",
+        "issue_size": 262936776,
+        "mcap_cr": 2495.27,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "14:21",
+        "volume_price": 89.26,
+        "volume": 2726336,
+        "volume_pct": 1.0369,
+        "range_at": "14:22",
+        "range_side": "Low",
+        "range_price": 87.45
+      },
+      {
+        "symbol": "HOTELPOLO",
+        "issue_size": 67201358,
+        "mcap_cr": 1626.27,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:24",
+        "volume_price": 221.0,
+        "volume": 672592,
+        "volume_pct": 1.0009
+      },
+      {
+        "symbol": "NELCAST",
+        "issue_size": 87001200,
+        "mcap_cr": 1791.01,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:27",
+        "volume_price": 191.97,
+        "volume": 878689,
+        "volume_pct": 1.01
+      },
+      {
+        "symbol": "INTEGRIS",
+        "issue_size": 121023038,
+        "mcap_cr": 6763.37,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:31",
+        "volume_price": 575.75,
+        "volume": 1213297,
+        "volume_pct": 1.0025
+      },
+      {
+        "symbol": "GMMPFAUDLR",
+        "issue_size": 44957224,
+        "mcap_cr": 7231.37,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:32",
+        "volume_price": 1445.0,
+        "volume": 450197,
+        "volume_pct": 1.0014
       }
     ],
-    "minute_checks": 158,
-    "cursor": "IDBI",
+    "minute_checks": 156,
+    "cursor": "JINDALPHOT",
     "hot_cursor": "YESBANK"
   },
   "quotes": {}
