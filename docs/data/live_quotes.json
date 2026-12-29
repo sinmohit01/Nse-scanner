@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "28 Dec 2026, 06:39 PM IST",
-  "updated_ist": "29 Dec 2026, 03:58:39 PM IST",
+  "updated_ist": "29 Dec 2026, 04:09:38 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -169,7 +169,7 @@
   "volume_scan": {
     "day": "2026-12-29",
     "as_of": "2026-12-28",
-    "checked_at": "15:58:39",
+    "checked_at": "16:09:38",
     "checked": 1531,
     "total": 1532,
     "hits": [
@@ -1429,8 +1429,8 @@
         "volume_pct": 1.0054
       }
     ],
-    "minute_checks": 153,
-    "cursor": "IRCTC",
+    "minute_checks": 156,
+    "cursor": "JSWSTEEL",
     "hot_cursor": "UJINPHARMA"
   },
   "quotes": {}
