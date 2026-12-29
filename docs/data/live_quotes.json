@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "28 Dec 2026, 06:39 PM IST",
-  "updated_ist": "29 Dec 2026, 03:08:22 PM IST",
+  "updated_ist": "29 Dec 2026, 03:58:39 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -169,7 +169,7 @@
   "volume_scan": {
     "day": "2026-12-29",
     "as_of": "2026-12-28",
-    "checked_at": "15:08:22",
+    "checked_at": "15:58:39",
     "checked": 1531,
     "total": 1532,
     "hits": [
@@ -520,7 +520,10 @@
         "volume_at": "10:15",
         "volume_price": 811.15,
         "volume": 1673383,
-        "volume_pct": 1.0011
+        "volume_pct": 1.0011,
+        "range_at": "15:28",
+        "range_price": 830.0,
+        "range_side": "High"
       },
       {
         "symbol": "EMAMILTD",
@@ -696,7 +699,10 @@
         "volume_at": "11:14",
         "volume_price": 166.4,
         "volume": 768411,
-        "volume_pct": 1.0035
+        "volume_pct": 1.0035,
+        "range_at": "15:16",
+        "range_price": 169.79,
+        "range_side": "High"
       },
       {
         "symbol": "MONEYVIEW",
@@ -910,7 +916,10 @@
         "volume_at": "13:11",
         "volume_price": 454.25,
         "volume": 375510,
-        "volume_pct": 1.0033
+        "volume_pct": 1.0033,
+        "range_at": "15:25",
+        "range_price": 448.3,
+        "range_side": "Low"
       },
       {
         "symbol": "OAL",
@@ -1250,10 +1259,178 @@
         "volume_price": 2869.5,
         "volume": 114803,
         "volume_pct": 1.0157
+      },
+      {
+        "symbol": "ARMEE",
+        "issue_size": 31731386,
+        "mcap_cr": 1089.5,
+        "last_bulk": "2026-12-17",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:08",
+        "volume_price": 339.35,
+        "volume": 396234,
+        "volume_pct": 1.2487
+      },
+      {
+        "symbol": "STLNETWORK",
+        "issue_size": 488108515,
+        "mcap_cr": 2194.05,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:16",
+        "volume_price": 44.86,
+        "volume": 4889082,
+        "volume_pct": 1.0016
+      },
+      {
+        "symbol": "SHARDAMOTR",
+        "issue_size": 57407706,
+        "mcap_cr": 6733.92,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:18",
+        "volume_price": 1166.1,
+        "volume": 576313,
+        "volume_pct": 1.0039
+      },
+      {
+        "symbol": "TENNIND",
+        "issue_size": 403604309,
+        "mcap_cr": 21116.58,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:18",
+        "volume_price": 513.15,
+        "volume": 4051510,
+        "volume_pct": 1.0038
+      },
+      {
+        "symbol": "V2RETAIL",
+        "issue_size": 364637550,
+        "mcap_cr": 4435.45,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:18",
+        "volume_price": 116.04,
+        "volume": 3756470,
+        "volume_pct": 1.0302
+      },
+      {
+        "symbol": "MUFIN",
+        "issue_size": 198162188,
+        "mcap_cr": 2376.96,
+        "last_bulk": "2026-12-24",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "15:19",
+        "volume_price": 119.29,
+        "volume": 2291791,
+        "volume_pct": 1.1565
+      },
+      {
+        "symbol": "GUJVICTORY",
+        "issue_size": 73947500,
+        "mcap_cr": 1234.7,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 3,
+        "bulk_complete": true,
+        "volume_at": "15:20",
+        "volume_price": 165.47,
+        "volume": 747633,
+        "volume_pct": 1.011
+      },
+      {
+        "symbol": "LOTUSDEV",
+        "issue_size": 488723710,
+        "mcap_cr": 9826.77,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:21",
+        "volume_price": 198.9,
+        "volume": 4913135,
+        "volume_pct": 1.0053
+      },
+      {
+        "symbol": "KRISHANA",
+        "issue_size": 309138000,
+        "mcap_cr": 7739.58,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:23",
+        "volume_price": 257.61,
+        "volume": 3106526,
+        "volume_pct": 1.0049
+      },
+      {
+        "symbol": "ATULAUTO",
+        "issue_size": 27751280,
+        "mcap_cr": 1039.29,
+        "last_bulk": "2026-12-23",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "15:27",
+        "volume_price": 382.95,
+        "volume": 278039,
+        "volume_pct": 1.0019
+      },
+      {
+        "symbol": "DATAPATTNS",
+        "issue_size": 55983969,
+        "mcap_cr": 29066.88,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:27",
+        "volume_price": 5066.2,
+        "volume": 569100,
+        "volume_pct": 1.0165
+      },
+      {
+        "symbol": "KWIL",
+        "issue_size": 2349591262,
+        "mcap_cr": 9600.43,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:27",
+        "volume_price": 43.19,
+        "volume": 23554821,
+        "volume_pct": 1.0025
+      },
+      {
+        "symbol": "INA",
+        "issue_size": 220451875,
+        "mcap_cr": 1466.67,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:29",
+        "volume_price": 66.05,
+        "volume": 2234004,
+        "volume_pct": 1.0134
+      },
+      {
+        "symbol": "INCRDFIN",
+        "issue_size": 728808943,
+        "mcap_cr": 10690.9,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:29",
+        "volume_price": 143.0,
+        "volume": 7327674,
+        "volume_pct": 1.0054
       }
     ],
-    "minute_checks": 157,
-    "cursor": "IGARASHI",
+    "minute_checks": 153,
+    "cursor": "IRCTC",
     "hot_cursor": "UJINPHARMA"
   },
   "quotes": {}
