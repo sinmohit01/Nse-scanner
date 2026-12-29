@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "28 Dec 2026, 06:39 PM IST",
-  "updated_ist": "29 Dec 2026, 11:05:43 AM IST",
+  "updated_ist": "29 Dec 2026, 11:10:15 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -143,7 +143,7 @@
   "volume_scan": {
     "day": "2026-12-29",
     "as_of": "2026-12-28",
-    "checked_at": "11:05:43",
+    "checked_at": "11:10:15",
     "checked": 1529,
     "total": 1532,
     "hits": [
@@ -569,8 +569,8 @@
         "volume_pct": 1.0017
       }
     ],
-    "minute_checks": 147,
-    "cursor": "ASIANPAINT",
+    "minute_checks": 149,
+    "cursor": "CANFINHOME",
     "hot_cursor": "ZSARACOM"
   },
   "quotes": {}
