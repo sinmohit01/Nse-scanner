@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "28 Dec 2026, 06:39 PM IST",
-  "updated_ist": "29 Dec 2026, 02:21:02 PM IST",
+  "updated_ist": "29 Dec 2026, 03:08:22 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -169,7 +169,7 @@
   "volume_scan": {
     "day": "2026-12-29",
     "as_of": "2026-12-28",
-    "checked_at": "14:21:02",
+    "checked_at": "15:08:22",
     "checked": 1531,
     "total": 1532,
     "hits": [
@@ -304,7 +304,11 @@
         "volume_pct": 1.1143,
         "range_at": "09:46",
         "range_side": "High",
-        "range_price": 333.88
+        "range_price": 333.88,
+        "ten_at": "14:45",
+        "ten_price": 335.06,
+        "ten_volume": 5561457,
+        "ten_pct": 10.1572
       },
       {
         "symbol": "APOLLOPIPE",
@@ -365,7 +369,10 @@
         "volume_at": "09:34",
         "volume_price": 272.45,
         "volume": 632768,
-        "volume_pct": 1.0201
+        "volume_pct": 1.0201,
+        "range_at": "14:22",
+        "range_price": 266.3,
+        "range_side": "Low"
       },
       {
         "symbol": "ONEPOINT",
@@ -525,7 +532,10 @@
         "volume_at": "10:16",
         "volume_price": 440.6,
         "volume": 4417284,
-        "volume_pct": 1.012
+        "volume_pct": 1.012,
+        "range_at": "14:44",
+        "range_price": 443.8,
+        "range_side": "High"
       },
       {
         "symbol": "SYNCOMF",
@@ -975,7 +985,10 @@
         "volume_at": "13:34",
         "volume_price": 11.13,
         "volume": 68549914,
-        "volume_pct": 1.0002
+        "volume_pct": 1.0002,
+        "range_at": "15:00",
+        "range_price": 10.97,
+        "range_side": "Low"
       },
       {
         "symbol": "IKS",
@@ -1066,10 +1079,181 @@
         "range_at": "14:06",
         "range_side": "Low",
         "range_price": 2614.0
+      },
+      {
+        "symbol": "BELRISE",
+        "issue_size": 967151919,
+        "mcap_cr": 28004.85,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:22",
+        "volume_price": 290.2,
+        "volume": 9673891,
+        "volume_pct": 1.0002,
+        "range_at": "14:29",
+        "range_side": "Low",
+        "range_price": 288.56
+      },
+      {
+        "symbol": "BONDADA",
+        "issue_size": 111671485,
+        "mcap_cr": 2874.98,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:32",
+        "volume_price": 268.5,
+        "volume": 1131928,
+        "volume_pct": 1.0136,
+        "range_at": "14:34",
+        "range_side": "High",
+        "range_price": 271.1
+      },
+      {
+        "symbol": "TECHNOCRAF",
+        "issue_size": 39606200,
+        "mcap_cr": 1989.02,
+        "last_bulk": "2026-12-28",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "14:32",
+        "volume_price": 490.7,
+        "volume": 402580,
+        "volume_pct": 1.0165,
+        "range_at": "14:32",
+        "range_side": "Low",
+        "range_price": 490.7
+      },
+      {
+        "symbol": "MANAPPURAM",
+        "issue_size": 939336102,
+        "mcap_cr": 24042.31,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:38",
+        "volume_price": 246.05,
+        "volume": 9442519,
+        "volume_pct": 1.0052
+      },
+      {
+        "symbol": "OLECTRA",
+        "issue_size": 82080737,
+        "mcap_cr": 8333.66,
+        "last_bulk": "2026-12-28",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "14:39",
+        "volume_price": 1000.35,
+        "volume": 826709,
+        "volume_pct": 1.0072,
+        "range_at": "14:39",
+        "range_side": "High",
+        "range_price": 1000.35
+      },
+      {
+        "symbol": "SEDEMAC",
+        "issue_size": 44170500,
+        "mcap_cr": 15762.24,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:43",
+        "volume_price": 3817.3,
+        "volume": 441925,
+        "volume_pct": 1.0005
+      },
+      {
+        "symbol": "MILEGEARS",
+        "issue_size": 126036036,
+        "mcap_cr": 3245.18,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:49",
+        "volume_price": 263.05,
+        "volume": 1262139,
+        "volume_pct": 1.0014
+      },
+      {
+        "symbol": "TFCILTD",
+        "issue_size": 462977240,
+        "mcap_cr": 7456.25,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:49",
+        "volume_price": 155.66,
+        "volume": 4677406,
+        "volume_pct": 1.0103,
+        "range_at": "14:49",
+        "range_side": "Low",
+        "range_price": 155.66
+      },
+      {
+        "symbol": "SAMMAANCAP",
+        "issue_size": 1161543321,
+        "mcap_cr": 13578.44,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "14:53",
+        "volume_price": 117.76,
+        "volume": 11635007,
+        "volume_pct": 1.0017
+      },
+      {
+        "symbol": "PARAGMILK",
+        "issue_size": 125609554,
+        "mcap_cr": 4342.95,
+        "last_bulk": "2026-12-18",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "14:54",
+        "volume_price": 353.25,
+        "volume": 1258691,
+        "volume_pct": 1.0021
+      },
+      {
+        "symbol": "JUBLINGREA",
+        "issue_size": 159281139,
+        "mcap_cr": 10220.27,
+        "last_bulk": "2026-12-24",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "14:59",
+        "volume_price": 643.3,
+        "volume": 1597270,
+        "volume_pct": 1.0028
+      },
+      {
+        "symbol": "ARFIN",
+        "issue_size": 168722482,
+        "mcap_cr": 1989.07,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:05",
+        "volume_price": 113.51,
+        "volume": 1709578,
+        "volume_pct": 1.0132
+      },
+      {
+        "symbol": "BBL",
+        "issue_size": 11303120,
+        "mcap_cr": 3104.63,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "15:07",
+        "volume_price": 2869.5,
+        "volume": 114803,
+        "volume_pct": 1.0157
       }
     ],
     "minute_checks": 157,
-    "cursor": "GUJALKALI",
+    "cursor": "IGARASHI",
     "hot_cursor": "UJINPHARMA"
   },
   "quotes": {}
