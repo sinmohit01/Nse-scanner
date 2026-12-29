@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "28 Dec 2026, 06:39 PM IST",
-  "updated_ist": "29 Dec 2026, 12:25:16 PM IST",
+  "updated_ist": "29 Dec 2026, 01:30:01 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -169,8 +169,8 @@
   "volume_scan": {
     "day": "2026-12-29",
     "as_of": "2026-12-28",
-    "checked_at": "12:25:16",
-    "checked": 1530,
+    "checked_at": "13:30:01",
+    "checked": 1531,
     "total": 1532,
     "hits": [
       {
@@ -479,7 +479,10 @@
         "volume_at": "10:09",
         "volume_price": 14.82,
         "volume": 27041594,
-        "volume_pct": 1.0323
+        "volume_pct": 1.0323,
+        "range_at": "13:30",
+        "range_price": 14.32,
+        "range_side": "Low"
       },
       {
         "symbol": "ATOMBERG",
@@ -491,7 +494,10 @@
         "volume_at": "10:10",
         "volume_price": 178.39,
         "volume": 5501337,
-        "volume_pct": 1.0026
+        "volume_pct": 1.0026,
+        "range_at": "12:50",
+        "range_price": 176.42,
+        "range_side": "Low"
       },
       {
         "symbol": "ANJALILAB",
@@ -738,7 +744,10 @@
         "volume_at": "12:10",
         "volume_price": 12.98,
         "volume": 97533184,
-        "volume_pct": 1.0001
+        "volume_pct": 1.0001,
+        "range_at": "13:04",
+        "range_price": 12.9,
+        "range_side": "Low"
       },
       {
         "symbol": "SBC",
@@ -751,11 +760,191 @@
         "volume_price": 78.54,
         "volume": 4797537,
         "volume_pct": 1.0075
+      },
+      {
+        "symbol": "SMT",
+        "issue_size": 101646778,
+        "mcap_cr": 6711.23,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:33",
+        "volume_price": 678.2,
+        "volume": 1017169,
+        "volume_pct": 1.0007
+      },
+      {
+        "symbol": "STYLEBAAZA",
+        "issue_size": 76117353,
+        "mcap_cr": 4798.44,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "12:39",
+        "volume_price": 639.8,
+        "volume": 762361,
+        "volume_pct": 1.0016
+      },
+      {
+        "symbol": "GCSL",
+        "issue_size": 24159346,
+        "mcap_cr": 1698.52,
+        "last_bulk": "2026-12-28",
+        "bulk_days": 3,
+        "bulk_complete": true,
+        "volume_at": "12:41",
+        "volume_price": 575.5,
+        "volume": 301321,
+        "volume_pct": 1.2472,
+        "range_at": "12:41",
+        "range_side": "High",
+        "range_price": 575.5
+      },
+      {
+        "symbol": "BANDHANBNK",
+        "issue_size": 1611147348,
+        "mcap_cr": 24246.16,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:50",
+        "volume_price": 145.8,
+        "volume": 16172900,
+        "volume_pct": 1.0038
+      },
+      {
+        "symbol": "GALAPREC",
+        "issue_size": 12816200,
+        "mcap_cr": 1942.3,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "12:50",
+        "volume_price": 1495.0,
+        "volume": 128249,
+        "volume_pct": 1.0007
+      },
+      {
+        "symbol": "SHRINGARMS",
+        "issue_size": 96432080,
+        "mcap_cr": 1975.89,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:02",
+        "volume_price": 210.95,
+        "volume": 977324,
+        "volume_pct": 1.0135,
+        "range_at": "13:02",
+        "range_side": "High",
+        "range_price": 210.95
+      },
+      {
+        "symbol": "MOLBIO",
+        "issue_size": 115239996,
+        "mcap_cr": 16969.09,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:06",
+        "volume_price": 1479.9,
+        "volume": 1156363,
+        "volume_pct": 1.0034
+      },
+      {
+        "symbol": "SKYWAYS",
+        "issue_size": 145343544,
+        "mcap_cr": 1592.38,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:10",
+        "volume_price": 115.8,
+        "volume": 1476461,
+        "volume_pct": 1.0158,
+        "range_at": "13:16",
+        "range_side": "High",
+        "range_price": 117.5
+      },
+      {
+        "symbol": "DIFFNKG",
+        "issue_size": 37426259,
+        "mcap_cr": 1868.51,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:11",
+        "volume_price": 454.25,
+        "volume": 375510,
+        "volume_pct": 1.0033
+      },
+      {
+        "symbol": "OAL",
+        "issue_size": 33653576,
+        "mcap_cr": 1349.68,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:11",
+        "volume_price": 435.35,
+        "volume": 382053,
+        "volume_pct": 1.1353,
+        "range_at": "13:11",
+        "range_side": "High",
+        "range_price": 435.35
+      },
+      {
+        "symbol": "PAISALO",
+        "issue_size": 914149114,
+        "mcap_cr": 6456.64,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:14",
+        "volume_price": 71.93,
+        "volume": 9348321,
+        "volume_pct": 1.0226
+      },
+      {
+        "symbol": "AEROPLANE",
+        "issue_size": 103551556,
+        "mcap_cr": 2449.41,
+        "last_bulk": "2026-12-22",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "13:16",
+        "volume_price": 212.89,
+        "volume": 1043111,
+        "volume_pct": 1.0073
+      },
+      {
+        "symbol": "LUMAXTECH",
+        "issue_size": 68157705,
+        "mcap_cr": 18532.08,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:16",
+        "volume_price": 2779.1,
+        "volume": 682106,
+        "volume_pct": 1.0008
+      },
+      {
+        "symbol": "CYIENT",
+        "issue_size": 104752989,
+        "mcap_cr": 14666.47,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "13:22",
+        "volume_price": 1390.2,
+        "volume": 1047631,
+        "volume_pct": 1.0001
       }
     ],
-    "minute_checks": 152,
-    "cursor": "DISAQ",
-    "hot_cursor": "ZSARACOM"
+    "minute_checks": 153,
+    "cursor": "FORCEMOT",
+    "hot_cursor": "ZEEL"
   },
   "quotes": {}
 }
