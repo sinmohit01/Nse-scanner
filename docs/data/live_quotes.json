@@ -1,5 +1,5 @@
 {
-  "scan_updated_ist": "28 Dec 2026, 06:39 PM IST",
+  "scan_updated_ist": "29 Dec 2026, 07:14 PM IST",
   "updated_ist": "29 Dec 2026, 04:09:38 PM IST",
   "is_market_live": false,
   "source": "NONE",
@@ -169,7 +169,7 @@
   "volume_scan": {
     "day": "2026-12-29",
     "as_of": "2026-12-28",
-    "checked_at": "16:09:38",
+    "checked_at": "19:13:17",
     "checked": 1531,
     "total": 1532,
     "hits": [
@@ -1429,8 +1429,8 @@
         "volume_pct": 1.0054
       }
     ],
-    "minute_checks": 156,
-    "cursor": "JSWSTEEL",
+    "minute_checks": 154,
+    "cursor": "KOPRAN",
     "hot_cursor": "UJINPHARMA"
   },
   "quotes": {}
