@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "29 Dec 2026, 07:14 PM IST",
-  "updated_ist": "30 Dec 2026, 03:36:25 PM IST",
+  "updated_ist": "30 Dec 2026, 04:05:16 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -120,7 +120,7 @@
   "volume_scan": {
     "day": "2026-12-30",
     "as_of": "2026-12-29",
-    "checked_at": "15:36:25",
+    "checked_at": "16:05:16",
     "checked": 1527,
     "total": 1532,
     "hits": [
@@ -1111,7 +1111,10 @@
         "volume_at": "14:35",
         "volume_price": 202.43,
         "volume": 27618558,
-        "volume_pct": 1.0006
+        "volume_pct": 1.0006,
+        "range_at": "14:56",
+        "range_price": 201.12,
+        "range_side": "Low"
       },
       {
         "symbol": "PARAGMILK",
@@ -1567,9 +1570,9 @@
         "volume_pct": 1.0007
       }
     ],
-    "minute_checks": 154,
-    "cursor": "KEC",
-    "hot_cursor": "SAKSOFT"
+    "minute_checks": 153,
+    "cursor": "KWIL",
+    "hot_cursor": "MCLOUD"
   },
   "quotes": {}
 }
