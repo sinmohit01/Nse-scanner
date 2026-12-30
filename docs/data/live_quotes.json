@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "29 Dec 2026, 07:14 PM IST",
-  "updated_ist": "30 Dec 2026, 11:06:39 AM IST",
+  "updated_ist": "30 Dec 2026, 11:56:02 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -96,8 +96,8 @@
   "volume_scan": {
     "day": "2026-12-30",
     "as_of": "2026-12-29",
-    "checked_at": "11:06:39",
-    "checked": 1526,
+    "checked_at": "11:56:02",
+    "checked": 1527,
     "total": 1532,
     "hits": [
       {
@@ -574,7 +574,10 @@
         "volume_at": "10:42",
         "volume_price": 546.8,
         "volume": 3993745,
-        "volume_pct": 1.0134
+        "volume_pct": 1.0134,
+        "range_at": "11:52",
+        "range_price": 540.3,
+        "range_side": "Low"
       },
       {
         "symbol": "JISLJALEQS",
@@ -598,7 +601,10 @@
         "volume_at": "10:50",
         "volume_price": 108.97,
         "volume": 3660739,
-        "volume_pct": 1.0039
+        "volume_pct": 1.0039,
+        "range_at": "11:43",
+        "range_price": 106.85,
+        "range_side": "Low"
       },
       {
         "symbol": "PCJEWELLER",
@@ -622,11 +628,116 @@
         "volume_at": "11:05",
         "volume_price": 2269.1,
         "volume": 1626132,
-        "volume_pct": 1.0007
+        "volume_pct": 1.0007,
+        "range_at": "11:36",
+        "range_price": 2247.5,
+        "range_side": "Low"
+      },
+      {
+        "symbol": "ANJALILAB",
+        "issue_size": 167161410,
+        "mcap_cr": 13808.37,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:16",
+        "volume_price": 791.65,
+        "volume": 1675452,
+        "volume_pct": 1.0023
+      },
+      {
+        "symbol": "ABSLAMC",
+        "issue_size": 289358498,
+        "mcap_cr": 26014.78,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:17",
+        "volume_price": 923.5,
+        "volume": 2895759,
+        "volume_pct": 1.0008
+      },
+      {
+        "symbol": "BANDHANBNK",
+        "issue_size": 1611147348,
+        "mcap_cr": 23380.97,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:22",
+        "volume_price": 147.41,
+        "volume": 16142994,
+        "volume_pct": 1.002
+      },
+      {
+        "symbol": "FISCHER",
+        "issue_size": 654515470,
+        "mcap_cr": 1286.78,
+        "last_bulk": "2026-12-23",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "11:26",
+        "volume_price": 20.08,
+        "volume": 6605907,
+        "volume_pct": 1.0093
+      },
+      {
+        "symbol": "MUFIN",
+        "issue_size": 198162188,
+        "mcap_cr": 2374.78,
+        "last_bulk": "2026-12-24",
+        "bulk_days": 2,
+        "bulk_complete": true,
+        "volume_at": "11:29",
+        "volume_price": 117.99,
+        "volume": 2076661,
+        "volume_pct": 1.048
+      },
+      {
+        "symbol": "MONEYVIEW",
+        "issue_size": 1760231268,
+        "mcap_cr": 7864.71,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:32",
+        "volume_price": 42.4,
+        "volume": 17692059,
+        "volume_pct": 1.0051,
+        "range_at": "11:34",
+        "range_side": "Low",
+        "range_price": 42.34
+      },
+      {
+        "symbol": "PATANJALI",
+        "issue_size": 1088108595,
+        "mcap_cr": 32316.83,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:39",
+        "volume_price": 270.4,
+        "volume": 11002873,
+        "volume_pct": 1.0112,
+        "range_at": "11:54",
+        "range_side": "Low",
+        "range_price": 254.2
+      },
+      {
+        "symbol": "CGCL",
+        "issue_size": 962153962,
+        "mcap_cr": 20704.59,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "11:51",
+        "volume_price": 219.25,
+        "volume": 9655705,
+        "volume_pct": 1.0036
       }
     ],
-    "minute_checks": 152,
-    "cursor": "DPABHUSHAN",
+    "minute_checks": 150,
+    "cursor": "GATEWAY",
     "hot_cursor": "TCIEXP"
   },
   "quotes": {}
