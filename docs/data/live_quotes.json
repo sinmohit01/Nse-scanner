@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "29 Dec 2026, 07:14 PM IST",
-  "updated_ist": "30 Dec 2026, 10:04:37 AM IST",
+  "updated_ist": "30 Dec 2026, 10:13:29 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -96,8 +96,8 @@
   "volume_scan": {
     "day": "2026-12-30",
     "as_of": "2026-12-29",
-    "checked_at": "10:04:37",
-    "checked": 1519,
+    "checked_at": "10:13:29",
+    "checked": 1520,
     "total": 1532,
     "hits": [
       {
@@ -391,10 +391,22 @@
         "range_at": "10:02",
         "range_side": "Low",
         "range_price": 325.51
+      },
+      {
+        "symbol": "INOXWIND",
+        "issue_size": 1728237822,
+        "mcap_cr": 8554.78,
+        "last_bulk": "2026-12-28",
+        "bulk_days": 1,
+        "bulk_complete": true,
+        "volume_at": "10:10",
+        "volume_price": 49.9,
+        "volume": 17305807,
+        "volume_pct": 1.0014
       }
     ],
-    "minute_checks": 140,
-    "cursor": "ASTERDM",
+    "minute_checks": 142,
+    "cursor": "CAPLIPOINT",
     "hot_cursor": "TCIEXP"
   },
   "quotes": {}
