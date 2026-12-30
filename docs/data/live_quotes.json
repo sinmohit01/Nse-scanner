@@ -1,5 +1,5 @@
 {
-  "scan_updated_ist": "29 Dec 2026, 07:14 PM IST",
+  "scan_updated_ist": "30 Dec 2026, 06:31 PM IST",
   "updated_ist": "30 Dec 2026, 04:05:16 PM IST",
   "is_market_live": false,
   "source": "NONE",
@@ -120,8 +120,8 @@
   "volume_scan": {
     "day": "2026-12-30",
     "as_of": "2026-12-29",
-    "checked_at": "16:05:16",
-    "checked": 1527,
+    "checked_at": "18:30:29",
+    "checked": 1528,
     "total": 1532,
     "hits": [
       {
@@ -1570,9 +1570,9 @@
         "volume_pct": 1.0007
       }
     ],
-    "minute_checks": 153,
-    "cursor": "KWIL",
-    "hot_cursor": "MCLOUD"
+    "minute_checks": 151,
+    "cursor": "M&MFIN",
+    "hot_cursor": "LINCOLN"
   },
   "quotes": {}
 }

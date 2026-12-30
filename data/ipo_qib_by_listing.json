@@ -218,6 +218,10 @@
     "qib_sub": 159.59,
     "total_sub": 62.63
   },
+  "KBUILD|2026-12-30": {
+    "qib_sub": 1.9,
+    "total_sub": 6.4
+  },
   "KISSHT|2026-05-08": {
     "issue_price": 171.0,
     "qib_sub": 24.87,
@@ -380,6 +384,10 @@
     "qib_sub": 140.11,
     "total_sub": 41.66
   },
+  "SDE|2026-12-30": {
+    "qib_sub": 1.4,
+    "total_sub": 1.73
+  },
   "SEDEMAC|2026-03-11": {
     "issue_price": 1352.0,
     "qib_sub": 8.46,
@@ -433,6 +441,10 @@
     "issue_price": 360.0,
     "qib_sub": 123.52,
     "total_sub": 105.81
+  },
+  "SUPREET|2026-12-30": {
+    "qib_sub": 27.38,
+    "total_sub": 41.45
   },
   "SVATANTRA|2026-12-23": {
     "qib_sub": 5.06,
