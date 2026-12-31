@@ -1,20 +1,45 @@
 {
   "scan_updated_ist": "30 Dec 2026, 06:31 PM IST",
-  "updated_ist": "31 Dec 2026, 10:04:42 AM IST",
+  "updated_ist": "31 Dec 2026, 10:13:06 AM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
   "total_watched": 349,
   "trigger_date": "2026-12-31",
-  "live_triggers": [],
-  "live_triggers_count": 0,
+  "live_triggers": [
+    {
+      "symbol": "AJAXENGG",
+      "mcap_cr": 8418.6,
+      "indices": [],
+      "close": 735.85,
+      "rvol": 1.25,
+      "peak_rvol": 6.76,
+      "streak": 6,
+      "entry_above": 760.76,
+      "sl_below": 711.36,
+      "sl_pct": 6.49,
+      "turnover_cr": 11.3,
+      "pause_age": 3,
+      "red_date": "28 Dec",
+      "is_mid_small": true,
+      "w52_high": 770.0,
+      "pct_from_52w": -4.44,
+      "w52_date": "24-DEC-2026",
+      "breakout_at": "10:12 AM IST",
+      "breakout_high": 763.8,
+      "breakout_source": "Upstox 1m",
+      "triggered_at": null,
+      "trigger_price": null
+    }
+  ],
+  "live_triggers_count": 1,
   "uc_live_triggers": [],
   "uc_live_triggers_count": 0,
   "volume_scan": {
     "day": "2026-12-31",
     "as_of": "2026-12-30",
-    "checked_at": "10:04:42",
-    "checked": 1509,
+    "checked_at": "10:13:06",
+    "checked": 1514,
     "total": 1523,
     "hits": [
       {
@@ -254,10 +279,22 @@
         "volume_price": 29.38,
         "volume": 9424733,
         "volume_pct": 1.0026
+      },
+      {
+        "symbol": "YESBANK",
+        "issue_size": 31388445931,
+        "mcap_cr": 69117.36,
+        "last_bulk": null,
+        "bulk_days": 0,
+        "bulk_complete": true,
+        "volume_at": "10:05",
+        "volume_price": 20.89,
+        "volume": 315582905,
+        "volume_pct": 1.0054
       }
     ],
-    "minute_checks": 140,
-    "cursor": "ATHERENERG",
+    "minute_checks": 146,
+    "cursor": "CDSL",
     "hot_cursor": "YESBANK"
   },
   "quotes": {}
