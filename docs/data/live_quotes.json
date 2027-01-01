@@ -1,6 +1,6 @@
 {
   "scan_updated_ist": "31 Dec 2026, 07:14 PM IST",
-  "updated_ist": "01 Jan 2027, 05:20:00 PM IST",
+  "updated_ist": "01 Jan 2027, 05:29:42 PM IST",
   "is_market_live": false,
   "source": "NONE",
   "quoted_count": 0,
@@ -192,7 +192,7 @@
   "volume_scan": {
     "day": "2027-01-01",
     "as_of": "2026-12-31",
-    "checked_at": "17:20:00",
+    "checked_at": "17:29:42",
     "checked": 1529,
     "total": 1530,
     "hits": [
@@ -1258,9 +1258,9 @@
         "volume_pct": 1.0036
       }
     ],
-    "minute_checks": 152,
-    "cursor": "ALEMBICLTD",
-    "hot_cursor": "YESBANK"
+    "minute_checks": 150,
+    "cursor": "AVL",
+    "hot_cursor": "DLINKINDIA"
   },
   "quotes": {}
 }
